@@ -5,7 +5,7 @@ import { ColoringEngine } from './canvasEngine.js';
 import { sound } from './sound.js';
 import { BUILD_INFO } from './version.js';
 import { launchConfetti, showToast } from './celebration.js';
-import { MINI_GAMES } from './games/index.js';
+import { MINI_GAMES, GAME_CATEGORIES } from './games/index.js';
 import {
   PROFILE_AVATARS,
   getProfiles,
@@ -33,6 +33,7 @@ const launchGamesBtn = document.getElementById('launchGamesBtn');
 const coloringToHubBtn = document.getElementById('coloringToHubBtn');
 const gamesToHubBtn = document.getElementById('gamesToHubBtn');
 
+const gameCategoryTabs = document.getElementById('gameCategoryTabs');
 const gamesGrid = document.getElementById('gamesGrid');
 const gameBackBtn = document.getElementById('gameBackBtn');
 const gameRestartBtn = document.getElementById('gameRestartBtn');
@@ -155,6 +156,8 @@ let viewingArtwork = null;
 let fillPitchCounter = 0;
 let autoSaveTimer = null;
 let activeGameInstance = null;
+let activeGameCategory = 'all';
+let activeGameLoadToken = 0;
 
 // --- View Router (Hub <-> Coloring <-> Studio <-> Mini Games <-> Game Player) ---
 const ALL_VIEWS = [hubView, homeView, studioView, gamesHomeView, gamePlayView];
@@ -196,10 +199,33 @@ gamesToHubBtn.addEventListener('click', () => {
   showView(hubView);
 });
 
-// --- Mini Games Sub-App ---
+// --- Mini Games Sub-App (Category Pills + Lazy Loading) ---
+function renderGameCategoryTabs() {
+  gameCategoryTabs.innerHTML = '';
+  GAME_CATEGORIES.forEach((cat) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `mode-tab${cat.id === activeGameCategory ? ' active' : ''}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(cat.id === activeGameCategory));
+    btn.innerHTML = `<span aria-hidden="true">${cat.emoji}</span><span>${cat.label}</span>`;
+    btn.addEventListener('click', () => {
+      activeGameCategory = cat.id;
+      renderGameCategoryTabs();
+      renderGamesGrid();
+      sound.playPick(2);
+    });
+    gameCategoryTabs.appendChild(btn);
+  });
+}
+
 function renderGamesGrid() {
   gamesGrid.innerHTML = '';
-  MINI_GAMES.forEach((game) => {
+  const visible = activeGameCategory === 'all'
+    ? MINI_GAMES
+    : MINI_GAMES.filter((g) => g.category === activeGameCategory);
+
+  visible.forEach((game) => {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'game-card';
@@ -216,20 +242,30 @@ function renderGamesGrid() {
   });
 }
 
-function openMiniGame(game) {
+async function openMiniGame(game) {
+  const token = ++activeGameLoadToken;
   showView(gamePlayView);
   activeGameTitle.textContent = `${game.emoji} ${game.title}`;
   activeGameScore.textContent = '⭐ 0';
   tryLockLandscape();
   sound.playSparkle();
 
-  gameStage.innerHTML = '';
-  activeGameInstance = game.mount(gameStage, {
-    sound,
-    onScoreChange: (label) => {
-      activeGameScore.textContent = label;
+  gameStage.innerHTML = '<div class="game-loading">✨ Loading game...</div>';
+  try {
+    const mountFn = await game.load();
+    if (token !== activeGameLoadToken || gamePlayView.hidden) return;
+    gameStage.innerHTML = '';
+    activeGameInstance = mountFn(gameStage, {
+      sound,
+      onScoreChange: (label) => {
+        activeGameScore.textContent = label;
+      }
+    });
+  } catch {
+    if (token === activeGameLoadToken) {
+      gameStage.innerHTML = '<div class="game-loading">Oops! Tap 🔄 to try again.</div>';
     }
-  });
+  }
 }
 
 gameBackBtn.addEventListener('click', () => {
@@ -1131,5 +1167,6 @@ syncSoundUI();
 syncFullscreenUI();
 renderStickerGrid();
 renderHomeContent();
+renderGameCategoryTabs();
 renderGamesGrid();
 showView(hubView);

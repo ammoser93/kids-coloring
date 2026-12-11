@@ -43,11 +43,21 @@ A kid-safe, ad-free, offline-ready creative & play PWA designed for kids up to a
   - Cheerful top-level launcher screen where kids pick between sub-apps (**Coloring Book 🎨** and **Mini Games 🎮**)
   - Shared Kid Profiles, consistent Back-to-Hub navigation, and fixed sticky top tabs so navigation never collapses on scroll
 
-- [x] **10. Mini Games Sub-App**
-  - Six ad-free, touch-friendly mini-games designed for ages 3–6:
-    - **Rainbow Block Drop:** Kid-friendly Tetris with gentle speed, ghost block preview, big touch controls, sparkling row clears, and zero-stress replay
+- [x] **10. Mini Games Sub-App (16 Games + Category Pills + Lazy Loading)**
+  - Sixteen ad-free, touch-friendly mini-games tailored for ages 3–6, organized by **Action**, **Puzzles**, **2-Player**, and **Creative**:
+    - **Princess Jump ("Mini Mario"):** Fresh randomized side-scrolling courses with platforms, bouncy mushrooms, friendly slimes, stars, double-jump flutter, and a castle finish line
+    - **Rainbow Block Drop:** Kid-friendly Tetris with gentle speed, ghost block preview, magic 1×1 star blocks, big touch controls, and sparkling row clears
+    - **Rainbow Snake:** Cupcake-eating caterpillar with a growing rainbow tail and kid-friendly soft wrap-around walls
+    - **Unicorn vs. Crown Tic-Tac-Toe:** 1-Player gentle Magic Bot or 2-Player pass-and-play
+    - **Rainbow Connect 4:** 7×6 royal board with 1-Player Bot or 2-Player sibling mode
+    - **Dress-Up Studio:** Mix & match Unicorn or Princess crowns, wings, outfits, accessories, scenes, Surprise randomizer & Save to Gallery
+    - **Cupcake & Ice Cream Maker:** Customize wrappers/cones, scoops, frosting, rainbow sprinkles, toppers & funny chomp bites
+    - **Art Puzzles:** 4-piece & 9-piece picture puzzles using built-in fairytale art or your kid's own saved Gallery paintings
     - **Unicorn Memory Match:** Flip themed cards with Easy (2×3) and Big Kid (3×4) boards
+    - **Castle I-Spy:** Find 5 hidden fairytale treasures in randomized scenes with gentle shimmer hints
     - **Rainbow Bubble Pop:** Tap floating rainbow & golden star bubbles on a dreamy sky canvas
+    - **Fairy Lily-Pad Hop (Kid Frogger):** Hop across floating pond pads & rainbow bridges to the castle
+    - **Peek-a-Boo Pop (Whack-a-Mole):** Tap adorable friends popping out of fairy mushrooms
     - **Magic Shape Sorter:** Drag (or tap) glowing shapes to snap into matching silhouettes
     - **Castle Path Maze:** Finger-trace a path to guide the unicorn to the princess castle (Easy 5×5 & Big Kid 7×7)
     - **Sparkle Xylophone:** Free-play 8-bar rainbow xylophone + gentle Follow-Me memory melody game
