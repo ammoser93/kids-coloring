@@ -1,4 +1,5 @@
 import { launchConfetti, showToast } from '../celebration.js';
+import { bindHoldButton } from './touchInput.js';
 
 // Rainbow Snake (Cupcake Caterpillar with gentle wrap-around walls for ages 3-6!)
 const GRID = 14;
@@ -202,11 +203,11 @@ export function mountRainbowSnake(container, { sound, onScoreChange }) {
     rafId = requestAnimationFrame(tick);
   }
 
+  const unbinds = [];
   container.querySelectorAll('.dpad-btn').forEach((btn) => {
-    btn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      setDirection(btn.dataset.dir);
-    });
+    unbinds.push(bindHoldButton(btn, {
+      onPress: () => setDirection(btn.dataset.dir)
+    }));
   });
 
   container.querySelectorAll('.mini-pill[data-speed]').forEach((btn) => {
@@ -262,6 +263,7 @@ export function mountRainbowSnake(container, { sound, onScoreChange }) {
     },
     destroy() {
       cancelAnimationFrame(rafId);
+      unbinds.forEach((fn) => fn());
       window.removeEventListener('keydown', onKeyDown);
     }
   };

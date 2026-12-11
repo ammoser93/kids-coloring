@@ -43,9 +43,11 @@ A kid-safe, ad-free, offline-ready creative & play PWA designed for kids up to a
   - Cheerful top-level launcher screen where kids pick between sub-apps (**Coloring Book 🎨** and **Mini Games 🎮**)
   - Shared Kid Profiles, consistent Back-to-Hub navigation, and fixed sticky top tabs so navigation never collapses on scroll
 
-- [x] **10. Mini Games Sub-App (16 Games + Category Pills + Lazy Loading)**
-  - Sixteen ad-free, touch-friendly mini-games tailored for ages 3–6, organized by **Action**, **Puzzles**, **2-Player**, and **Creative**:
+- [x] **10. Mini Games Sub-App (18 Games + Category Pills + Lazy Loading)**
+  - Eighteen ad-free, touch-friendly mini-games tailored for ages 3–6, organized by **Action**, **Puzzles**, **2-Player**, and **Creative**:
     - **Princess Jump ("Mini Mario"):** Fresh randomized side-scrolling courses with platforms, bouncy mushrooms, friendly slimes, stars, double-jump flutter, and a castle finish line
+    - **Flappy Unicorn:** Gentle Easy & Big Kid Flappy-Bird-style sky flyer with switchable flyers (Unicorn, Bird, Butterfly, Fairy), rainbow pillars & floating stars
+    - **Magic Piano:** Warm 1-octave rainbow piano with Free Play + Guided Songs (Twinkle Star, Mary Had a Little Lamb, Happy Birthday, Jingle Bells, Old MacDonald) with glowing next-key star guides & Listen demo
     - **Rainbow Block Drop:** Kid-friendly Tetris with gentle speed, ghost block preview, magic 1×1 star blocks, big touch controls, and sparkling row clears
     - **Rainbow Snake:** Cupcake-eating caterpillar with a growing rainbow tail and kid-friendly soft wrap-around walls
     - **Unicorn vs. Crown Tic-Tac-Toe:** 1-Player gentle Magic Bot or 2-Player pass-and-play

@@ -1786,8 +1786,11 @@ body {
   font-size: 1.7rem;
   box-shadow: var(--shadow-btn);
   cursor: pointer;
-  touch-action: manipulation;
-  transition: transform 0.1s ease;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.1s ease, filter 0.1s ease;
 }
 
 .dpad-btn.rotate-btn {
@@ -1798,8 +1801,11 @@ body {
   background: linear-gradient(135deg, #dff5ff, #e6ffef);
 }
 
-.dpad-btn:active {
+.dpad-btn:active,
+.dpad-btn.held {
   transform: scale(0.92);
+  filter: brightness(0.94);
+  box-shadow: 0 2px 6px rgba(76, 36, 120, 0.25), 0 0 0 3px rgba(255, 92, 168, 0.45);
 }
 
 @media (min-aspect-ratio: 11 / 10) {
@@ -2172,9 +2178,11 @@ body {
 
 .ttt-board {
   width: min(360px, 84vw, calc(100dvh - 190px));
+  height: min(360px, 84vw, calc(100dvh - 190px));
   aspect-ratio: 1 / 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 10px;
   padding: 12px;
   background: rgba(255, 255, 255, 0.78);
@@ -2185,14 +2193,20 @@ body {
 
 .ttt-cell {
   appearance: none;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+  overflow: hidden;
   border: 3px solid #f0ddff;
   border-radius: 20px;
   background: #ffffff;
-  font-size: clamp(2.1rem, 8vw, 3.6rem);
+  font-size: clamp(2rem, 7vw, 3.4rem);
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   transition: transform 0.14s ease, background 0.15s ease;
 }
 
@@ -2208,10 +2222,12 @@ body {
 
 /* Rainbow Connect 4 */
 .c4-board {
-  width: min(500px, 94vw, calc((100dvh - 185px) * 7 / 6));
+  width: min(490px, 94vw, calc((100dvh - 185px) * 7 / 6));
+  height: min(420px, calc(94vw * 6 / 7), calc(100dvh - 185px));
   aspect-ratio: 7 / 6;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
   gap: 6px;
   padding: 10px;
   background: linear-gradient(155deg, #8c52ff, #6b38d9);
@@ -2222,15 +2238,21 @@ body {
 
 .c4-cell {
   appearance: none;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+  overflow: hidden;
   border: none;
   border-radius: 50%;
   background: #f5ecff;
   box-shadow: inset 0 4px 8px rgba(53, 35, 74, 0.22);
-  font-size: clamp(1rem, 3.6vw, 1.85rem);
+  font-size: clamp(0.95rem, 3.4vw, 1.75rem);
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
 }
 
 .c4-cell.p1 {
@@ -2423,9 +2445,11 @@ body {
 
 .peekaboo-grid {
   width: min(400px, 90vw, calc(100dvh - 170px));
+  height: min(400px, 90vw, calc(100dvh - 170px));
   aspect-ratio: 1 / 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 12px;
   padding: 14px;
   background: linear-gradient(160deg, #b8f5cf, #7bed9f);
@@ -2436,6 +2460,11 @@ body {
 
 .peek-hole {
   appearance: none;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
   border: 3px solid rgba(255, 255, 255, 0.8);
   border-radius: 22px;
   background: radial-gradient(circle at 50% 72%, #6d4c41 34%, #d7f9e3 36%);
@@ -2495,6 +2524,7 @@ body {
   height: 100%;
   display: grid;
   grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 2), minmax(0, 1fr));
   gap: 6px;
   padding: 8px;
   background: #ffffff;
@@ -2504,6 +2534,11 @@ body {
 
 .puzzle-tile {
   appearance: none;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
   border: 3px solid #f0e4ff;
   border-radius: 14px;
   background-repeat: no-repeat;
@@ -2729,6 +2764,267 @@ body {
     max-height: 100%;
     overflow-y: auto;
   }
+}
+
+/* ---------- FLAPPY UNICORN & MAGIC PIANO ---------- */
+
+.flappy-layout {
+  width: 100%;
+  height: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.flappy-stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flappy-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 800 / 480;
+  border-radius: 22px;
+  border: 4px solid #ffffff;
+  box-shadow: var(--shadow-soft);
+  touch-action: none;
+  cursor: pointer;
+}
+
+@media (max-aspect-ratio: 800 / 480) {
+  .flappy-canvas {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Magic Rainbow Piano */
+.piano-layout {
+  width: 100%;
+  height: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.song-picker {
+  flex-shrink: 0;
+  max-width: 100%;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 4px;
+  scrollbar-width: none;
+}
+
+.song-picker[hidden] {
+  display: none !important;
+}
+
+.song-picker::-webkit-scrollbar {
+  display: none;
+}
+
+.song-chip {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 2px solid #ffffff;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 3px 8px rgba(102, 51, 153, 0.1);
+  cursor: pointer;
+}
+
+.song-chip.active {
+  background: linear-gradient(135deg, #ffe26a, #ff85c0);
+  color: #35234a;
+}
+
+.piano-guide-strip {
+  flex-shrink: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.piano-free-hint {
+  font-weight: 800;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.note-bubble {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--note-color, #ff5ca8);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.note-bubble.done {
+  opacity: 0.35;
+  transform: scale(0.84);
+}
+
+.note-bubble.current {
+  background: var(--note-color, #ff5ca8);
+  color: #ffffff;
+  transform: scale(1.18);
+  box-shadow: 0 4px 12px rgba(255, 92, 168, 0.35);
+}
+
+.piano-keyboard {
+  position: relative;
+  flex: 1;
+  min-height: 155px;
+  max-height: 310px;
+  width: 100%;
+  background: linear-gradient(180deg, #4b2d7a, #35234a);
+  border-radius: 24px;
+  border: 4px solid #ffffff;
+  padding: 10px 8px 12px;
+  box-shadow: 0 14px 32px rgba(53, 35, 74, 0.25);
+}
+
+.piano-white-row {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.piano-black-layer {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  right: 8px;
+  height: 56%;
+  pointer-events: none;
+}
+
+.piano-key {
+  appearance: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.08s ease, box-shadow 0.1s ease, background 0.12s ease;
+}
+
+.white-key {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border: 2px solid #e7d8ff;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #fff8fe 86%, #f4e8ff 100%);
+  box-shadow: 0 6px 0 rgba(53, 35, 74, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  gap: 6px;
+  position: relative;
+}
+
+.piano-key-ribbon {
+  width: 78%;
+  max-width: 44px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--key-color, #ff5ca8);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: clamp(0.8rem, 2.4vw, 1.08rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.piano-guide-star {
+  display: none;
+  font-size: clamp(1.2rem, 3.2vw, 1.8rem);
+  animation: pianoStarBounce 0.65s ease-in-out infinite;
+}
+
+.white-key.guide-next {
+  background: linear-gradient(180deg, #fffbe0 0%, #ffe999 100%);
+  border-color: #ff5ca8;
+  box-shadow: 0 0 0 3px #ffd43b, 0 6px 0 rgba(53, 35, 74, 0.22);
+}
+
+.white-key.guide-next .piano-guide-star {
+  display: block;
+}
+
+.white-key.pressed,
+.white-key:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(53, 35, 74, 0.22);
+  background: linear-gradient(180deg, #fff0f8 0%, #ffe0f2 100%);
+}
+
+.black-key {
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  width: 7.4%;
+  height: 100%;
+  transform: translateX(-50%);
+  border: 2px solid #2b2236;
+  border-radius: 0 0 11px 11px;
+  background: linear-gradient(180deg, #4d3b66 0%, #261b38 100%);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+  z-index: 3;
+}
+
+.black-key.pressed,
+.black-key:active {
+  transform: translateX(-50%) translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, #74569e 0%, #3b2a54 100%);
+}
+
+@keyframes pianoStarBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.18); }
 }
 
 /* ---------- CLEAN PRINT VIEW (Prints ONLY the coloring page!) ---------- */

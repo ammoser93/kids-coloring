@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sparkle-color-v7';
+const CACHE_NAME = 'sparkle-color-v8';
 
 const ASSETS = [
   './',
@@ -23,13 +23,16 @@ const ASSETS = [
   './js/games/connectFour.js',
   './js/games/cupcakeMaker.js',
   './js/games/dressUp.js',
+  './js/games/flappyUnicorn.js',
   './js/games/lilyHop.js',
+  './js/games/magicPiano.js',
   './js/games/memoryMatch.js',
   './js/games/peekabooPop.js',
   './js/games/princessJump.js',
   './js/games/rainbowSnake.js',
   './js/games/shapeSorter.js',
   './js/games/ticTacToe.js',
+  './js/games/touchInput.js',
   './js/games/xylophone.js',
   './icons/icon.svg',
   './icons/icon-192.png',

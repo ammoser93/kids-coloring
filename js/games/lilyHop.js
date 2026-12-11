@@ -1,4 +1,5 @@
 import { launchConfetti, showToast } from '../celebration.js';
+import { bindRepeatButton } from './touchInput.js';
 
 // Fairy Lily-Pad Hop (Gentle Kid Frogger across a sparkling fairytale pond!)
 const COLS = 7;
@@ -156,11 +157,9 @@ export function mountLilyHop(container, { sound, onScoreChange }) {
     rafId = requestAnimationFrame(loop);
   }
 
+  const unbinds = [];
   container.querySelectorAll('[data-hop]').forEach((btn) => {
-    btn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      hop(btn.dataset.hop);
-    });
+    unbinds.push(bindRepeatButton(btn, () => hop(btn.dataset.hop), { initialDelay: 250, repeatMs: 180 }));
   });
 
   // Swipe or tap on canvas to hop
@@ -199,6 +198,7 @@ export function mountLilyHop(container, { sound, onScoreChange }) {
     },
     destroy() {
       cancelAnimationFrame(rafId);
+      unbinds.forEach((fn) => fn());
       window.removeEventListener('keydown', onKeyDown);
     }
   };

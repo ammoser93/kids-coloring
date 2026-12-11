@@ -1,4 +1,5 @@
 import { launchConfetti, showToast } from '../celebration.js';
+import { bindHoldButton } from './touchInput.js';
 
 // Princess Jump: Randomized kid-friendly "Mini Mario" side-scrolling platformer!
 const VIEW_W = 860;
@@ -434,22 +435,20 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     rafId = requestAnimationFrame(loop);
   }
 
-  // Multi-touch friendly hold buttons
+  // Multi-touch friendly hold buttons (pointer-captured, immune to mobile long-press drop!)
+  const unbinds = [];
   container.querySelectorAll('[data-hold]').forEach((btn) => {
     const dir = btn.dataset.hold;
-    const start = (e) => { e.preventDefault(); keys[dir] = true; };
-    const end = (e) => { e.preventDefault(); keys[dir] = false; };
-    btn.addEventListener('pointerdown', start);
-    btn.addEventListener('pointerup', end);
-    btn.addEventListener('pointerleave', end);
-    btn.addEventListener('pointercancel', end);
+    unbinds.push(bindHoldButton(btn, {
+      onPress: () => { keys[dir] = true; },
+      onRelease: () => { keys[dir] = false; }
+    }));
   });
 
   const jumpBtn = container.querySelector('[data-jump]');
-  jumpBtn.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    doJump();
-  });
+  unbinds.push(bindHoldButton(jumpBtn, {
+    onPress: () => doJump()
+  }));
 
   function onKeyDown(e) {
     if (e.key === 'ArrowLeft' || e.key === 'a') { e.preventDefault(); keys.left = true; }
@@ -481,6 +480,7 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     },
     destroy() {
       cancelAnimationFrame(rafId);
+      unbinds.forEach((fn) => fn());
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     }

@@ -1,4 +1,5 @@
 import { launchConfetti, showToast } from '../celebration.js';
+import { bindHoldButton, bindRepeatButton } from './touchInput.js';
 
 // Kid-Friendly Rainbow Block Drop (Gentle Tetris for ages 3-6)
 const COLS = 8;
@@ -340,16 +341,19 @@ export function mountBlockDrop(container, { sound, onScoreChange }) {
     rafId = requestAnimationFrame(tick);
   }
 
-  // Controls wiring
+  // Controls wiring (supports holding Left/Right/Drop for smooth auto-repeat!)
+  const unbinds = [];
   container.querySelectorAll('.dpad-btn').forEach((btn) => {
-    btn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      const act = btn.dataset.act;
-      if (act === 'left') move(-1);
-      else if (act === 'right') move(1);
-      else if (act === 'rotate') rotate();
-      else if (act === 'drop') stepDown(true);
-    });
+    const act = btn.dataset.act;
+    if (act === 'rotate') {
+      unbinds.push(bindHoldButton(btn, { onPress: () => rotate() }));
+    } else if (act === 'left') {
+      unbinds.push(bindRepeatButton(btn, () => move(-1), { initialDelay: 210, repeatMs: 95 }));
+    } else if (act === 'right') {
+      unbinds.push(bindRepeatButton(btn, () => move(1), { initialDelay: 210, repeatMs: 95 }));
+    } else if (act === 'drop') {
+      unbinds.push(bindRepeatButton(btn, () => stepDown(true), { initialDelay: 160, repeatMs: 75 }));
+    }
   });
 
   container.querySelectorAll('.mini-pill[data-speed]').forEach((btn) => {
@@ -404,6 +408,7 @@ export function mountBlockDrop(container, { sound, onScoreChange }) {
     },
     destroy() {
       cancelAnimationFrame(rafId);
+      unbinds.forEach((fn) => fn());
       window.removeEventListener('keydown', onKeyDown);
     }
   };

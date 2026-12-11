@@ -157,6 +157,35 @@ class SoundFX {
     overtone.stop(now + duration * 0.5);
   }
 
+  // Warm multi-harmonic acoustic piano note (distinct from the bright xylophone)
+  playPianoNote(freq, duration = 0.75) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const partials = [
+      { mult: 1, type: 'triangle', vol: 0.22, decay: duration },
+      { mult: 2, type: 'sine', vol: 0.09, decay: duration * 0.6 },
+      { mult: 3, type: 'sine', vol: 0.035, decay: duration * 0.35 }
+    ];
+
+    partials.forEach((p) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = p.type;
+      osc.frequency.setValueAtTime(freq * p.mult, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(p.vol, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + p.decay);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + p.decay + 0.02);
+    });
+  }
+
   // Soft swoosh for undo
   playUndo() {
     const ctx = this.ensureContext();

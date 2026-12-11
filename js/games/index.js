@@ -20,6 +20,26 @@ export const MINI_GAMES = [
     load: () => import('./princessJump.js').then((m) => m.mountPrincessJump)
   },
   {
+    id: 'flappy-unicorn',
+    category: 'action',
+    title: 'Flappy Unicorn',
+    subtitle: 'Tap to fly through rainbow skies!',
+    emoji: '🪽',
+    accent: '#bae6ff',
+    bg: 'linear-gradient(135deg, #e0f4ff, #ffe8f6)',
+    load: () => import('./flappyUnicorn.js').then((m) => m.mountFlappyUnicorn)
+  },
+  {
+    id: 'magic-piano',
+    category: 'creative',
+    title: 'Magic Piano',
+    subtitle: 'Play guided songs or make your own!',
+    emoji: '🎹',
+    accent: '#ffd0e6',
+    bg: 'linear-gradient(135deg, #fff0f8, #f2e8ff)',
+    load: () => import('./magicPiano.js').then((m) => m.mountMagicPiano)
+  },
+  {
     id: 'block-drop',
     category: 'action',
     title: 'Rainbow Block Drop',
@@ -163,8 +183,8 @@ export const MINI_GAMES = [
     id: 'xylophone',
     category: 'creative',
     title: 'Sparkle Xylophone',
-    subtitle: 'Play rainbow songs & follow notes!',
-    emoji: '🎹',
+    subtitle: 'Rainbow bars & follow-the-notes!',
+    emoji: '🎶',
     accent: '#ffc4e8',
     bg: 'linear-gradient(135deg, #fff2f8, #fff8e1)',
     load: () => import('./xylophone.js').then((m) => m.mountXylophone)
