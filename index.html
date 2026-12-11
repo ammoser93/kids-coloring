@@ -15,24 +15,45 @@
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- HOME / PAGE PICKER VIEW -->
-    <section id="homeView" class="view home-view active" aria-label="Choose a coloring page">
+    <!-- HOME / MODE & PAGE PICKER VIEW -->
+    <section id="homeView" class="view home-view active" aria-label="Sparkle Color home">
       <header class="home-header">
         <div class="brand">
           <img src="./icons/icon.svg" alt="" class="brand-icon" />
           <div>
             <h1>Sparkle Color</h1>
-            <p class="subtitle">Tap a picture to start coloring!</p>
+            <p class="subtitle">Pick a picture or magic canvas!</p>
           </div>
         </div>
-        <button id="homeSoundBtn" class="icon-btn sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
-          <span class="sound-icon" aria-hidden="true">🔊</span>
-        </button>
+        <div class="header-actions">
+          <button id="profileBtn" class="profile-pill" type="button" aria-label="Switch kid profile" title="Switch kid profile">
+            <span id="profileAvatar" aria-hidden="true">🦄</span>
+            <span id="profileName">Unicorn</span>
+          </button>
+          <button id="homeSoundBtn" class="icon-btn sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
       </header>
 
-      <main class="page-grid" id="pageGrid" role="list">
-        <!-- Populated dynamically from pages.js -->
-      </main>
+      <!-- Cheerful Mode Tabs -->
+      <nav class="mode-tabs" role="tablist" aria-label="Coloring modes">
+        <button class="mode-tab active" type="button" role="tab" data-tab="coloring" aria-selected="true">
+          <span aria-hidden="true">🎨</span><span>Coloring</span>
+        </button>
+        <button class="mode-tab" type="button" role="tab" data-tab="numbers" aria-selected="false">
+          <span aria-hidden="true">🔢</span><span>Color by #</span>
+        </button>
+        <button class="mode-tab" type="button" role="tab" data-tab="draw" aria-selected="false">
+          <span aria-hidden="true">✨</span><span>Glow &amp; Draw</span>
+        </button>
+        <button class="mode-tab" type="button" role="tab" data-tab="gallery" aria-selected="false">
+          <span aria-hidden="true">🖼️</span><span>Gallery</span>
+        </button>
+      </nav>
+
+      <!-- Dynamic Grid (Coloring pages / Color by Number / Glow & Draw / Saved Gallery) -->
+      <main class="page-grid" id="pageGrid" role="list"></main>
 
       <footer class="home-footer" aria-label="App version and updates">
         <span id="versionFooter" class="version-text"></span>
@@ -43,13 +64,14 @@
       </footer>
     </section>
 
-    <!-- FULL-SCREEN COLORING WORKSPACE VIEW -->
+    <!-- FULL-SCREEN COLORING STUDIO VIEW -->
     <section id="studioView" class="view studio-view" aria-label="Coloring studio" hidden>
       <!-- Edge-to-edge canvas stage -->
       <main class="canvas-stage" aria-label="Coloring area">
         <div class="canvas-frame" id="canvasFrame">
           <canvas id="paintCanvas" width="1000" height="800" aria-label="Coloring canvas"></canvas>
           <canvas id="lineCanvas" width="1000" height="800" aria-hidden="true"></canvas>
+          <canvas id="overlayCanvas" width="1000" height="800" aria-hidden="true"></canvas>
           <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
         </div>
       </main>
@@ -61,13 +83,16 @@
         </button>
       </div>
 
-      <!-- Floating Top-Right: Undo, Redo (when available), and Options Menu -->
+      <!-- Floating Top-Right: Undo, Redo, Celebrate, More -->
       <div class="float-top-right">
         <button id="undoBtn" class="icon-btn" type="button" aria-label="Undo" title="Undo" disabled>
           <span aria-hidden="true">↩️</span>
         </button>
         <button id="redoBtn" class="icon-btn" type="button" aria-label="Redo" title="Redo" hidden>
           <span aria-hidden="true">↪️</span>
+        </button>
+        <button id="celebrateBtn" class="icon-btn celebrate-btn" type="button" aria-label="Ta-Da! Celebrate and Save" title="Ta-Da! Celebrate & Save">
+          <span aria-hidden="true">🎉</span>
         </button>
         <button id="optionsMenuBtn" class="icon-btn" type="button" aria-label="More options" aria-expanded="false" aria-controls="optionsPopover" title="More">
           <span aria-hidden="true">⋯</span>
@@ -76,6 +101,14 @@
 
       <!-- Clickable Options Popover -->
       <div id="optionsPopover" class="floating-popover options-popover" hidden role="menu" aria-label="Options">
+        <button id="saveGalleryBtn" class="menu-item-btn" type="button" role="menuitem">
+          <span aria-hidden="true">💾</span>
+          <span>Save to Gallery</span>
+        </button>
+        <button id="printBtn" class="menu-item-btn" type="button" role="menuitem">
+          <span aria-hidden="true">🖨️</span>
+          <span>Print Page</span>
+        </button>
         <button id="clearBtn" class="menu-item-btn" type="button" role="menuitem">
           <span aria-hidden="true">✨</span>
           <span>Fresh Page</span>
@@ -90,8 +123,68 @@
         </button>
       </div>
 
+      <!-- Floating Bottom-Left: Clickable Tools & Stickers Menu Button -->
+      <div class="float-bottom-left" id="toolFabWrap">
+        <button
+          id="toolMenuBtn"
+          class="tool-fab"
+          type="button"
+          aria-label="Pick a tool"
+          aria-expanded="false"
+          aria-controls="toolPopover"
+          title="Tools"
+        >
+          <span id="activeToolEmoji" aria-hidden="true">🪣</span>
+          <span id="stayLinesBadge" class="mini-lock-badge" aria-hidden="true" hidden>🔒</span>
+        </button>
+      </div>
+
+      <!-- Clickable Tools Popover -->
+      <div id="toolPopover" class="floating-popover tool-popover" hidden role="dialog" aria-label="Choose a tool">
+        <div class="popover-header">
+          <span class="popover-title" id="activeToolTitle">Paint Bucket</span>
+          <button id="closeToolBtn" class="mini-close-btn" type="button" aria-label="Close tools">✕</button>
+        </div>
+
+        <div class="tool-grid" id="toolGrid"></div>
+
+        <!-- Brush / Sticker Size Selector -->
+        <div class="tool-subrow" id="sizeRow">
+          <span class="subrow-label">Size</span>
+          <div class="size-pills" id="sizePills">
+            <button type="button" class="size-pill" data-size="sm" aria-label="Small"><span class="dot sm"></span></button>
+            <button type="button" class="size-pill selected" data-size="md" aria-label="Medium"><span class="dot md"></span></button>
+            <button type="button" class="size-pill" data-size="lg" aria-label="Big"><span class="dot lg"></span></button>
+          </div>
+        </div>
+
+        <!-- Stay Inside the Lines Toggle (Coloring mode only) -->
+        <div class="tool-subrow" id="stayLinesRow">
+          <label class="toggle-row" for="stayLinesCheckbox">
+            <span>🛡️ Stay Inside Lines</span>
+            <input type="checkbox" id="stayLinesCheckbox" checked />
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <!-- Glow Symmetry Mode (Glow mode only) -->
+        <div class="tool-subrow" id="symmetryRow" hidden>
+          <span class="subrow-label">Magic Mirror</span>
+          <div class="sym-pills" id="symmetryPills">
+            <button type="button" class="sym-pill selected" data-sym="1">1×</button>
+            <button type="button" class="sym-pill" data-sym="2">🦋 2×</button>
+            <button type="button" class="sym-pill" data-sym="6">❄️ 6×</button>
+          </div>
+        </div>
+
+        <!-- Sticker Picker Grid (shown when Sticker tool is active) -->
+        <div class="sticker-section" id="stickerSection" hidden>
+          <div class="sticker-grid" id="stickerGrid"></div>
+        </div>
+      </div>
+
       <!-- Floating Bottom-Right: Clickable Color Menu Button -->
-      <div class="float-bottom-right">
+      <div class="float-bottom-right" id="colorFabWrap">
         <button
           id="colorMenuBtn"
           class="color-fab"
@@ -106,22 +199,30 @@
         </button>
       </div>
 
-      <!-- Clickable Color Picker Popover -->
+      <!-- Clickable Color / Glitter / Pattern Picker Popover -->
       <div id="colorPopover" class="floating-popover color-popover" hidden role="dialog" aria-label="Choose a color">
         <div class="popover-header">
           <span class="popover-title" id="activeColorName">Princess Pink</span>
           <button id="closeColorBtn" class="mini-close-btn" type="button" aria-label="Close colors">✕</button>
         </div>
-        <div class="palette-grid" id="paletteContainer" role="radiogroup" aria-label="Colors">
-          <!-- Populated dynamically from palette.js -->
+
+        <div class="swatch-tabs" id="swatchTabs" role="tablist">
+          <button type="button" class="swatch-tab active" data-swatch-tab="solid">🎨 Colors</button>
+          <button type="button" class="swatch-tab" data-swatch-tab="glitter">✨ Glitter</button>
+          <button type="button" class="swatch-tab" data-swatch-tab="pattern">💖 Patterns</button>
         </div>
+
+        <div class="palette-grid" id="paletteContainer" role="radiogroup" aria-label="Colors"></div>
       </div>
+
+      <!-- Floating Bottom Center: Numbered Color Bar (Color-by-Number mode only) -->
+      <div id="cbnBar" class="cbn-bar" hidden role="radiogroup" aria-label="Pick a number color"></div>
 
       <!-- Invisible click-away scrim when any floating menu is open -->
       <div id="popoverScrim" class="popover-scrim" hidden></div>
     </section>
 
-    <!-- KID-FRIENDLY CLEAR CONFIRMATION MODAL -->
+    <!-- CLEAR CONFIRMATION MODAL -->
     <div id="clearModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
       <div class="modal-card">
         <div class="modal-emoji" aria-hidden="true">🌈✨</div>
@@ -129,6 +230,39 @@
         <div class="modal-actions">
           <button id="cancelClearBtn" class="pill-btn secondary-btn" type="button">Keep Coloring</button>
           <button id="confirmClearBtn" class="pill-btn primary-btn" type="button">Yes, Fresh Page!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KID PROFILES MODAL -->
+    <div id="profileModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="modal-card profile-modal-card">
+        <h2 id="profileModalTitle">Who is Coloring? 🎨</h2>
+        <div class="profile-list" id="profileList"></div>
+
+        <form id="addProfileForm" class="add-profile-form">
+          <div class="avatar-picker" id="avatarPicker"></div>
+          <div class="profile-input-row">
+            <input id="newProfileName" type="text" maxlength="16" placeholder="Add kid's name..." aria-label="Kid's name" />
+            <button type="submit" class="pill-btn primary-btn compact-btn">+ Add</button>
+          </div>
+        </form>
+
+        <div class="modal-actions">
+          <button id="closeProfileModalBtn" class="pill-btn secondary-btn" type="button">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARTWORK LIGHTBOX MODAL (for viewing/downloading/deleting saved art) -->
+    <div id="artModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="artModalTitle">
+      <div class="modal-card art-modal-card">
+        <h2 id="artModalTitle">My Painting</h2>
+        <img id="artModalImg" class="art-modal-img" alt="Saved coloring artwork" />
+        <div class="modal-actions">
+          <button id="downloadArtBtn" class="pill-btn primary-btn" type="button">💾 Download</button>
+          <button id="deleteArtBtn" class="pill-btn danger-btn" type="button">🗑️ Delete</button>
+          <button id="closeArtModalBtn" class="pill-btn secondary-btn" type="button">Close</button>
         </div>
       </div>
     </div>

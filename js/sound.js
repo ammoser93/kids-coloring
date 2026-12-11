@@ -53,13 +53,56 @@ class SoundFX {
     osc.stop(now + 0.23);
   }
 
-  // Soft xylophone note when picking a color
+  // Bouncy pop for stamping a sticker
+  playSticker() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(340, now);
+    osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.18);
+  }
+
+  // Soft friendly boop (never harsh!) when tapping a mismatched number in Color-by-Number
+  playGentleBoop() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(290, now);
+    osc.frequency.exponentialRampToValueAtTime(220, now + 0.12);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.15);
+  }
+
+  // Soft xylophone note when picking a color or tool
   playPick(index = 0) {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
 
-    // Pentatonic major scale so every tap sounds musical
     const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
     const freq = notes[index % notes.length];
 
@@ -78,7 +121,7 @@ class SoundFX {
     osc.stop(now + 0.2);
   }
 
-  // Soft swoosh for undo/redo
+  // Soft swoosh for undo
   playUndo() {
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -121,6 +164,37 @@ class SoundFX {
       gain.connect(ctx.destination);
       osc.start(t);
       osc.stop(t + 0.24);
+    });
+  }
+
+  // Cheerful "Ta-Da!" musical fanfare for finishing a masterpiece
+  playFanfare() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const melody = [
+      { f: 523.25, t: 0.0, d: 0.14 },
+      { f: 659.25, t: 0.11, d: 0.14 },
+      { f: 783.99, t: 0.22, d: 0.14 },
+      { f: 1046.5, t: 0.34, d: 0.45 },
+      { f: 783.99, t: 0.34, d: 0.42 },
+      { f: 1318.5, t: 0.46, d: 0.45 }
+    ];
+
+    melody.forEach((n) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(n.f, now + n.t);
+
+      gain.gain.setValueAtTime(0.001, now + n.t);
+      gain.gain.linearRampToValueAtTime(0.16, now + n.t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + n.t);
+      osc.stop(now + n.t + n.d + 0.02);
     });
   }
 }
