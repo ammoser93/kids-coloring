@@ -14,77 +14,126 @@ export const GABBY_PAGES = [
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
       <!-- Decorative hearts and sparkles -->
-      <path d="M 118 208 C 118 182 154 178 162 202 C 170 178 206 182 206 208 C 206 238 162 268 162 268 C 162 268 118 238 118 208 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 812 186 C 812 166 840 162 846 180 C 852 162 880 166 880 186 C 880 210 846 232 846 232 C 846 232 812 210 812 186 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 164 402 L 176 434 L 210 442 L 176 452 L 164 484 L 152 452 L 118 442 L 152 434 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 852 444 L 864 474 L 896 482 L 864 492 L 852 522 L 840 492 L 808 482 L 840 474 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 108 188 C 108 162 144 158 152 182 C 160 158 196 162 196 188 C 196 218 152 248 152 248 C 152 248 108 218 108 188 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 816 174 C 816 152 846 148 852 168 C 858 148 888 152 888 174 C 888 198 852 222 852 222 C 852 222 816 198 816 174 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 148 396 L 160 428 L 194 436 L 160 446 L 148 478 L 136 446 L 102 436 L 136 428 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 862 432 L 874 462 L 906 470 L 874 480 L 862 510 L 850 480 L 818 470 L 850 462 Z" fill="#ffffff" ${THIN}/>
 
       <!-- Cozy floor mat -->
-      <ellipse cx="500" cy="734" rx="280" ry="38" fill="#ffffff" ${LINE}/>
+      <ellipse cx="500" cy="738" rx="284" ry="36" fill="#ffffff" ${LINE}/>
 
-      <!-- Big curly hair puffs behind head -->
-      <path d="M 332 232 C 268 202 214 252 234 316 C 194 344 210 412 268 418 C 282 458 346 462 376 426 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 668 232 C 732 202 786 252 766 316 C 806 344 790 412 732 418 C 718 458 654 462 624 426 Z" fill="#ffffff" ${LINE}/>
+      <!-- Continuous voluminous curly hair framing head smoothly (single cohesive silhouette!) -->
+      <path d="M 350 202
+               C 316 188 278 216 286 254
+               C 242 260 226 306 252 340
+               C 226 376 248 424 294 428
+               C 302 464 348 478 384 454
+               L 616 454
+               C 652 478 698 464 706 428
+               C 752 424 774 376 748 340
+               C 774 306 758 260 714 254
+               C 722 216 684 188 650 202
+               C 626 154 558 146 500 156
+               C 442 146 374 154 350 202 Z" fill="#ffffff" ${LINE}/>
+      <!-- Subtle curl texture arcs inside hair silhouette -->
+      <path d="M 284 304 C 304 296 314 316 300 330 M 280 382 C 300 374 316 392 302 408 M 716 304 C 696 296 686 316 700 330 M 720 382 C 700 374 684 392 698 408" fill="none" ${THIN}/>
 
-      <!-- Waving right arm and left arm (striped sleeves) -->
-      <path d="M 594 460 C 668 442 720 398 750 338 L 798 364 C 758 442 692 496 604 514 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 642 442 L 664 492 M 686 414 L 718 456 M 724 378 L 764 410" fill="none" ${THIN}/>
-      <path d="M 754 332 C 742 300 762 276 782 288 C 792 268 820 276 818 302 C 836 300 842 326 822 338 C 828 358 806 376 786 368 L 750 348 Z" fill="#ffffff" ${LINE}/>
+      <!-- Energetic Waving Right Arm (striped long sleeve) -->
+      <path d="M 594 470 C 668 450 726 404 762 332 L 808 358 C 766 444 698 498 604 518 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 634 456 L 656 504 M 676 432 L 708 474 M 714 396 L 754 430 M 744 360 L 788 388" fill="none" ${THIN}/>
+      <!-- Open waving hand with cute fingers -->
+      <path d="M 758 332 C 742 306 756 280 776 288 C 782 264 808 264 812 290 C 826 276 850 290 836 312 C 852 318 850 342 828 346 C 830 364 808 378 788 368 L 756 350 Z" fill="#ffffff" ${LINE}/>
 
-      <path d="M 406 460 C 336 480 288 522 254 574 L 298 604 C 332 558 366 530 412 512 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 366 474 L 386 524 M 326 502 L 354 544 M 288 536 L 322 572" fill="none" ${THIN}/>
-      <circle cx="266" cy="596" r="30" fill="#ffffff" ${LINE}/>
+      <!-- Left Arm on Hip (striped long sleeve) -->
+      <path d="M 406 470 C 330 482 282 526 296 576 C 308 614 358 618 398 598 L 402 556 C 374 566 350 560 346 546 C 342 530 368 514 412 508 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 364 480 L 380 522 M 322 504 L 352 538 M 302 556 L 348 554 M 328 606 L 354 564" fill="none" ${THIN}/>
+      <ellipse cx="394" cy="576" rx="22" ry="18" fill="#ffffff" ${LINE}/>
 
-      <!-- Legs and sneakers -->
-      <path d="M 416 616 L 408 706 L 478 706 L 484 616 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 516 616 L 522 706 L 592 706 L 584 616 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 390 704 C 378 704 372 738 394 742 L 480 742 C 492 742 494 704 476 704 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 382 726 L 488 726" fill="none" ${THIN}/>
-      <path d="M 524 704 C 506 704 508 742 520 742 L 606 742 C 628 738 622 704 610 704 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 512 726 L 618 726" fill="none" ${THIN}/>
+      <!-- Legs and High-Top Sneakers -->
+      <path d="M 418 620 L 410 704 L 478 704 L 484 620 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 516 620 L 522 704 L 590 704 L 582 620 Z" fill="#ffffff" ${LINE}/>
+      <!-- Rolled denim cuffs -->
+      <rect x="404" y="676" width="80" height="28" rx="10" fill="#ffffff" ${THIN}/>
+      <rect x="516" y="676" width="80" height="28" rx="10" fill="#ffffff" ${THIN}/>
+      <!-- Sneakers -->
+      <path d="M 384 704 C 368 706 364 744 392 746 L 478 746 C 492 746 494 704 476 704 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 374 730 L 486 730" fill="none" ${THIN}/>
+      <path d="M 524 704 C 506 704 508 746 522 746 L 608 746 C 636 744 632 706 616 704 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 514 730 L 626 730" fill="none" ${THIN}/>
 
-      <!-- Striped shirt torso -->
-      <path d="M 400 442 C 436 426 564 426 600 442 L 614 624 C 556 640 444 640 386 624 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 398 486 L 602 486 M 394 526 L 606 526" fill="none" ${THIN}/>
+      <!-- Striped Long-Sleeve Shirt Torso -->
+      <path d="M 402 448 C 440 434 560 434 598 448 L 614 626 C 556 642 444 642 386 626 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 400 480 L 600 480 M 396 512 L 604 512 M 392 544 L 608 544" fill="none" ${THIN}/>
 
-      <!-- Denim overalls over shirt -->
-      <path d="M 426 436 L 456 436 L 456 506 L 426 506 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 544 436 L 574 436 L 574 506 L 544 506 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 412 500 L 588 500 L 604 626 C 550 640 450 640 396 626 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="441" cy="518" r="10" fill="#ffffff" ${THIN}/>
-      <circle cx="559" cy="518" r="10" fill="#ffffff" ${THIN}/>
-
-      <!-- Cute cat pocket on overalls -->
-      <path d="M 464 552 L 468 532 L 486 544 L 514 544 L 532 532 L 536 552 L 536 594 C 536 608 464 608 464 594 Z" fill="#ffffff" ${THIN}/>
-      <circle cx="486" cy="568" r="5" fill="#2b2236"/>
-      <circle cx="514" cy="568" r="5" fill="#2b2236"/>
-      <path d="M 490 582 Q 500 590 510 582" fill="none" stroke="#2b2236" stroke-width="5" stroke-linecap="round"/>
+      <!-- Denim Overalls with Straps & Cute Kitty Pocket -->
+      <path d="M 426 442 L 456 442 L 456 516 L 426 516 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 544 442 L 574 442 L 574 516 L 544 516 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 406 508 L 594 508 L 610 628 C 552 642 448 642 390 628 Z" fill="#ffffff" ${LINE}/>
+      <!-- Denim Jacket Lapels framing overalls -->
+      <path d="M 398 446 L 428 442 L 418 544 L 388 534 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 602 446 L 572 442 L 582 544 L 612 534 Z" fill="#ffffff" ${LINE}/>
+      <!-- Overall Buttons -->
+      <circle cx="441" cy="524" r="10" fill="#ffffff" ${THIN}/>
+      <circle cx="559" cy="524" r="10" fill="#ffffff" ${THIN}/>
+      <!-- Cute Cat-Face Pocket on Overalls -->
+      <path d="M 462 558 L 468 536 L 486 550 L 514 550 L 532 536 L 538 558 L 538 600 C 538 614 462 614 462 600 Z" fill="#ffffff" ${THIN}/>
+      <circle cx="486" cy="574" r="5" fill="#2b2236"/>
+      <circle cx="514" cy="574" r="5" fill="#2b2236"/>
+      <polygon points="495,582 505,582 500,588" fill="#2b2236"/>
+      <path d="M 490 594 Q 500 602 510 594" fill="none" stroke="#2b2236" stroke-width="5" stroke-linecap="round"/>
 
       <!-- Neck -->
-      <rect x="470" y="394" width="60" height="52" rx="20" fill="#ffffff" ${LINE}/>
+      <rect x="472" y="400" width="56" height="50" rx="18" fill="#ffffff" ${LINE}/>
 
-      <!-- Iconic Cat-Ear Headband -->
-      <path d="M 358 258 C 362 152 638 152 642 258 L 616 266 C 612 184 388 184 384 266 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 362 204 L 336 92 L 444 166 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 372 186 L 358 124 L 420 166 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 638 204 L 664 92 L 556 166 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 628 186 L 642 124 L 580 166 Z" fill="#ffffff" ${THIN}/>
+      <!-- Signature Striped Cat-Ear Headband -->
+      <path d="M 352 248 C 362 146 638 146 648 248 L 620 256 C 614 176 386 176 380 256 Z" fill="#ffffff" ${LINE}/>
+      <!-- Left Cat Ear with Signature Stripes -->
+      <path d="M 358 198 L 330 78 L 444 156 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 348 152 L 408 134 M 340 116 L 376 106" fill="none" ${THIN}/>
+      <path d="M 372 184 L 358 122 L 418 162 Z" fill="#ffffff" ${THIN}/>
+      <!-- Right Cat Ear with Signature Stripes -->
+      <path d="M 642 198 L 670 78 L 556 156 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 652 152 L 592 134 M 660 116 L 624 106" fill="none" ${THIN}/>
+      <path d="M 628 184 L 642 122 L 582 162 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Gabby's Head -->
-      <ellipse cx="500" cy="306" rx="134" ry="122" fill="#ffffff" ${LINE}/>
+      <!-- Gabby's Head & Cute Ears -->
+      <circle cx="364" cy="332" r="24" fill="#ffffff" ${LINE}/>
+      <circle cx="636" cy="332" r="24" fill="#ffffff" ${LINE}/>
+      <ellipse cx="500" cy="312" rx="134" ry="122" fill="#ffffff" ${LINE}/>
 
-      <!-- Curly bangs -->
-      <path d="M 374 274 C 378 214 432 186 488 192 C 516 176 576 184 608 220 C 626 240 632 266 626 286 C 594 268 564 276 536 254 C 504 272 470 250 442 268 C 414 278 392 282 374 274 Z" fill="#ffffff" ${LINE}/>
+      <!-- Curly Forehead Bangs seamlessly connecting to hair silhouette -->
+      <path d="M 366 296
+               C 366 220 426 184 494 188
+               C 534 174 596 192 624 238
+               C 636 258 638 282 634 298
+               C 608 284 584 268 558 264
+               C 534 282 504 264 476 258
+               C 448 280 416 266 392 284
+               C 380 292 372 296 366 296 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Expressive Kawaii Face -->
-      <ellipse cx="412" cy="346" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="588" cy="346" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="446" cy="316" rx="16" ry="20" fill="#2b2236"/>
-      <circle cx="440" cy="308" r="6" fill="#ffffff"/>
-      <ellipse cx="554" cy="316" rx="16" ry="20" fill="#2b2236"/>
-      <circle cx="548" cy="308" r="6" fill="#ffffff"/>
-      <path d="M 426 296 L 414 286 M 574 296 L 586 286" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
-      <path d="M 464 360 Q 500 398 536 360 Z" fill="#ffffff" ${THIN}/>
+      <!-- Expressive Big Cartoon Eyes with Lashes & Eyebrows -->
+      <path d="M 418 282 Q 444 266 470 280" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 530 280 Q 556 266 582 282" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- Left Eye -->
+      <ellipse cx="444" cy="322" rx="28" ry="30" fill="#ffffff" ${THIN}/>
+      <ellipse cx="448" cy="324" rx="18" ry="22" fill="#2b2236"/>
+      <circle cx="440" cy="314" r="7" fill="#ffffff"/>
+      <circle cx="456" cy="334" r="4" fill="#ffffff"/>
+      <path d="M 416 308 L 400 296 M 422 298 L 412 284" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Right Eye -->
+      <ellipse cx="556" cy="322" rx="28" ry="30" fill="#ffffff" ${THIN}/>
+      <ellipse cx="552" cy="324" rx="18" ry="22" fill="#2b2236"/>
+      <circle cx="544" cy="314" r="7" fill="#ffffff"/>
+      <circle cx="560" cy="334" r="4" fill="#ffffff"/>
+      <path d="M 584 308 L 600 296 M 578 298 L 588 284" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Cute Nose, Cheeks & Joyful Open Smile -->
+      <ellipse cx="404" cy="360" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+      <ellipse cx="596" cy="360" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+      <path d="M 494 348 Q 500 356 506 348" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 456 368 Q 500 416 544 368 Q 500 378 456 368 Z" fill="#ffffff" ${THIN}/>
     </svg>`
   },
 
@@ -97,82 +146,121 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Fluffy clouds and sparkle stars -->
-      <path d="M 76 182 C 56 182 48 152 72 140 C 70 108 110 92 138 110 C 160 88 210 98 214 130 C 240 134 248 168 226 182 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 776 196 C 756 196 748 166 772 154 C 770 122 810 106 838 124 C 860 102 910 112 914 144 C 940 148 948 182 926 196 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 142 320 L 154 352 L 188 358 L 154 368 L 142 400 L 130 368 L 96 358 L 130 352 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 862 326 L 874 358 L 908 364 L 874 374 L 862 406 L 850 374 L 816 364 L 850 358 Z" fill="#ffffff" ${THIN}/>
+      <!-- Fluffy clouds and sparkles -->
+      <path d="M 70 166 C 50 166 44 138 66 128 C 66 98 104 86 130 102 C 152 82 198 92 202 122 C 226 126 232 156 212 166 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 786 168 C 766 168 760 140 782 130 C 782 100 820 88 846 104 C 868 84 914 94 918 124 C 942 128 948 158 928 168 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 116 296 L 128 326 L 160 332 L 128 342 L 116 372 L 104 342 L 72 332 L 104 326 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 884 280 L 896 310 L 928 316 L 896 326 L 884 356 L 872 326 L 840 316 L 872 310 Z" fill="#ffffff" ${THIN}/>
 
       <!-- Rolling garden hill -->
-      <path d="M -10 694 Q 250 650 500 684 Q 750 716 1010 676 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <path d="M -10 704 Q 250 666 500 694 Q 750 720 1010 684 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Chimney and heart smoke -->
-      <rect x="652" y="182" width="66" height="92" rx="10" fill="#ffffff" ${LINE}/>
-      <path d="M 664 132 C 664 114 686 112 692 126 C 698 112 720 114 720 132 C 720 152 692 170 692 170 C 692 170 664 152 664 132 Z" fill="#ffffff" ${THIN}/>
+      <!-- Tall Whimsical Dollhouse Side Wings (gives true tiered fairytale silhouette!) -->
+      <path d="M 184 446 C 184 402 222 384 260 384 L 260 712 L 184 712 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 740 384 C 778 384 816 402 816 446 L 816 712 L 740 712 Z" fill="#ffffff" ${LINE}/>
+      <!-- Side Wing Scalloped Roofs -->
+      <path d="M 168 446 C 176 382 222 362 268 368 L 268 446 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 832 446 C 824 382 778 362 732 368 L 732 446 Z" fill="#ffffff" ${LINE}/>
+      <!-- Side Wing Arched Windows -->
+      <path d="M 204 544 L 204 494 A 22 22 0 0 1 248 494 L 248 544 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 204 652 L 204 602 A 22 22 0 0 1 248 602 L 248 652 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 752 544 L 752 494 A 22 22 0 0 1 796 494 L 796 544 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 752 652 L 752 602 A 22 22 0 0 1 796 602 L 796 652 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Giant Pointy Cat Ears on Roof -->
-      <path d="M 284 264 L 254 76 L 424 190 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 304 234 L 284 120 L 392 194 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 716 264 L 746 76 L 576 190 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 696 234 L 716 120 L 608 194 Z" fill="#ffffff" ${THIN}/>
+      <!-- Chimney with Heart Puff -->
+      <rect x="646" y="168" width="54" height="86" rx="10" fill="#ffffff" ${LINE}/>
+      <path d="M 656 122 C 656 104 676 102 682 116 C 688 102 708 104 708 122 C 708 140 682 156 682 156 C 682 156 656 140 656 122 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Dollhouse Main Walls with Rainbow Stripes -->
-      <rect x="230" y="346" width="540" height="366" rx="22" fill="#ffffff" ${LINE}/>
-      <path d="M 230 436 L 770 436 M 230 526 L 770 526 M 230 616 L 770 616" fill="none" ${THIN}/>
+      <!-- Big Pointy Cat Ears on Top of Attic Dome -->
+      <path d="M 294 242 L 264 62 L 424 162 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 312 214 L 292 106 L 392 168 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 706 242 L 736 62 L 576 162 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 688 214 L 708 106 L 608 168 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Cat-Head Roof Dome -->
-      <path d="M 206 364 C 216 218 336 164 500 164 C 664 164 784 218 794 364 Z" fill="#ffffff" ${LINE}/>
+      <!-- Main Tall 3-Level Dollhouse Facade -->
+      <rect x="256" y="330" width="488" height="384" rx="18" fill="#ffffff" ${LINE}/>
+      <!-- Floor Divider Cornices -->
+      <rect x="242" y="450" width="516" height="22" rx="10" fill="#ffffff" ${THIN}/>
+      <rect x="242" y="572" width="516" height="22" rx="10" fill="#ffffff" ${THIN}/>
 
-      <!-- Scalloped Roof Trim -->
-      <path d="M 196 352 Q 246 392 296 352 Q 346 392 396 352 Q 446 392 496 352 Q 546 392 596 352 Q 646 392 696 352 Q 746 392 804 352 L 804 334 L 196 334 Z" fill="#ffffff" ${LINE}/>
+      <!-- Rounded Domed Cat-Face Attic Roof -->
+      <path d="M 218 340 C 228 192 340 138 500 138 C 660 138 772 192 782 340 Z" fill="#ffffff" ${LINE}/>
+      <!-- Scalloped Roof Eave Trim -->
+      <path d="M 206 334 Q 248 370 290 334 Q 332 370 374 334 Q 416 370 458 334 Q 500 370 542 334 Q 584 370 626 334 Q 668 370 710 334 Q 752 370 794 334 L 794 316 L 206 316 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cozy Attic Window and Cat Face Details on Roof -->
-      <circle cx="500" cy="250" r="56" fill="#ffffff" ${LINE}/>
-      <path d="M 500 194 L 500 306 M 444 250 L 556 250" fill="none" ${THIN}/>
-      <polygon points="482,316 518,316 500,334" fill="#ffffff" ${THIN}/>
-      <path d="M 294 252 L 384 264 M 286 286 L 382 288 M 706 252 L 616 264 M 714 286 L 618 288" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Cat-Face Attic Windows (Two Cat-Eye Windows + Nose Emblem + Whisker Bars!) -->
+      <path d="M 382 268 C 382 218 454 218 454 268 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 418 230 L 418 268" fill="none" ${THIN}/>
+      <path d="M 546 268 C 546 218 618 218 618 268 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 582 230 L 582 268" fill="none" ${THIN}/>
+      <!-- Cat Nose Roof Emblem & Smile -->
+      <polygon points="480,276 520,276 500,298" fill="#ffffff" ${THIN}/>
+      <path d="M 476 306 Q 488 318 500 306 Q 512 318 524 306" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <!-- Cat-Whisker Attic Bars -->
+      <path d="M 264 246 L 348 258 M 256 276 L 346 280 M 266 304 L 348 298" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 736 246 L 652 258 M 744 276 L 654 280 M 734 304 L 652 298" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
 
-      <!-- Upper Floor Windows -->
-      <path d="M 280 510 L 280 430 A 48 48 0 0 1 376 430 L 376 510 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 328 382 L 328 510 M 280 448 L 376 448" fill="none" ${THIN}/>
-      <path d="M 624 510 L 624 430 A 48 48 0 0 1 720 430 L 720 510 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 672 382 L 672 510 M 624 448 L 720 448" fill="none" ${THIN}/>
+      <!-- 3rd Floor Arched Rooms & Center Balcony with Scalloped Railing -->
+      <path d="M 284 446 L 284 398 A 34 34 0 0 1 352 398 L 352 446 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 648 446 L 648 398 A 34 34 0 0 1 716 398 L 716 446 Z" fill="#ffffff" ${LINE}/>
+      <!-- Center Arched Balcony Door -->
+      <path d="M 432 450 L 432 396 A 68 50 0 0 1 568 396 L 568 450 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 500 346 L 500 450" fill="none" ${THIN}/>
+      <!-- Scalloped Balcony Railing -->
+      <path d="M 412 426 Q 434 446 456 426 Q 478 446 500 426 Q 522 446 544 426 Q 566 446 588 426 L 588 454 L 412 454 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Center Balcony Window -->
-      <rect x="444" y="408" width="112" height="96" rx="16" fill="#ffffff" ${LINE}/>
-      <path d="M 500 408 L 500 504 M 444 456 L 556 456" fill="none" ${THIN}/>
+      <!-- 2nd Floor Arched Windows & Scalloped Awnings -->
+      <path d="M 282 568 L 282 518 A 36 36 0 0 1 354 518 L 354 568 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 318 482 L 318 568 M 282 532 L 354 532" fill="none" ${THIN}/>
+      <path d="M 442 568 L 442 518 A 58 42 0 0 1 558 518 L 558 568 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 500 476 L 500 568 M 442 530 L 558 530" fill="none" ${THIN}/>
+      <path d="M 646 568 L 646 518 A 36 36 0 0 1 718 518 L 718 568 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 682 482 L 682 568 M 646 532 L 718 532" fill="none" ${THIN}/>
 
-      <!-- Lower Side Windows with Flower Boxes -->
-      <rect x="282" y="564" width="92" height="86" rx="14" fill="#ffffff" ${LINE}/>
-      <path d="M 328 564 L 328 650 M 282 607 L 374 607" fill="none" ${THIN}/>
-      <rect x="272" y="644" width="112" height="28" rx="8" fill="#ffffff" ${THIN}/>
+      <!-- 1st Floor Side Windows with Flower Boxes -->
+      <rect x="284" y="612" width="84" height="68" rx="14" fill="#ffffff" ${LINE}/>
+      <path d="M 326 612 L 326 680 M 284 646 L 368 646" fill="none" ${THIN}/>
+      <rect x="274" y="672" width="104" height="24" rx="8" fill="#ffffff" ${THIN}/>
 
-      <rect x="626" y="564" width="92" height="86" rx="14" fill="#ffffff" ${LINE}/>
-      <path d="M 672 564 L 672 650 M 626 607 L 718 607" fill="none" ${THIN}/>
-      <rect x="616" y="644" width="112" height="28" rx="8" fill="#ffffff" ${THIN}/>
+      <rect x="632" y="612" width="84" height="68" rx="14" fill="#ffffff" ${LINE}/>
+      <path d="M 674 612 L 674 680 M 632 646 L 716 646" fill="none" ${THIN}/>
+      <rect x="622" y="672" width="104" height="24" rx="8" fill="#ffffff" ${THIN}/>
 
-      <!-- Big Arched Front Door with Heart Window -->
-      <path d="M 436 712 L 436 592 A 64 64 0 0 1 564 592 L 564 712 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 472 598 C 472 580 496 576 500 592 C 504 576 528 580 528 598 C 528 618 500 638 500 638 C 500 638 472 618 472 598 Z" fill="#ffffff" ${THIN}/>
-      <circle cx="540" cy="654" r="10" fill="#ffffff" ${THIN}/>
+      <!-- Big Cat-Ear / Heart Arched Front Doorway -->
+      <path d="M 436 604 L 424 552 L 474 584 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 564 604 L 576 552 L 526 584 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 432 714 L 432 616 A 68 60 0 0 1 568 616 L 568 714 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 472 624 C 472 606 496 602 500 618 C 504 602 528 606 528 624 C 528 644 500 662 500 662 C 500 662 472 644 472 624 Z" fill="#ffffff" ${THIN}/>
+      <circle cx="542" cy="672" r="9" fill="#ffffff" ${THIN}/>
 
       <!-- Stepping Stone Path -->
-      <ellipse cx="500" cy="744" rx="82" ry="22" fill="#ffffff" ${LINE}/>
+      <ellipse cx="500" cy="748" rx="86" ry="22" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Garden Flowers -->
+      <!-- Cute Cat-Ear Meow-Mail Mailbox on the Right Side! -->
       <g>
-        <circle cx="116" cy="718" r="18" fill="#ffffff" ${THIN}/>
-        <circle cx="150" cy="718" r="18" fill="#ffffff" ${THIN}/>
-        <circle cx="133" cy="696" r="18" fill="#ffffff" ${THIN}/>
-        <circle cx="133" cy="740" r="18" fill="#ffffff" ${THIN}/>
-        <circle cx="133" cy="718" r="14" fill="#ffffff" ${THIN}/>
+        <rect x="874" y="622" width="24" height="106" rx="10" fill="#ffffff" ${LINE}/>
+        <!-- Raised Flag -->
+        <path d="M 930 582 L 950 582 L 950 524 L 982 524 L 982 552 L 950 552" fill="none" ${THIN}/>
+        <rect x="950" y="524" width="32" height="28" rx="4" fill="#ffffff" ${THIN}/>
+        <!-- Mailbox Cat Ears -->
+        <path d="M 852 544 L 844 494 L 886 528 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 922 544 L 930 494 L 888 528 Z" fill="#ffffff" ${LINE}/>
+        <!-- Mailbox Body -->
+        <path d="M 842 626 L 842 562 A 44 40 0 0 1 930 562 L 930 626 Z" fill="#ffffff" ${LINE}/>
+        <!-- Cute Cat Face on Mailbox -->
+        <circle cx="870" cy="576" r="6" fill="#2b2236"/>
+        <circle cx="902" cy="576" r="6" fill="#2b2236"/>
+        <polygon points="880,588 892,588 886,596" fill="#2b2236"/>
+        <path d="M 874 604 Q 886 614 898 604" fill="none" stroke="#2b2236" stroke-width="5" stroke-linecap="round"/>
       </g>
+
+      <!-- Garden Flower on Left -->
       <g>
-        <circle cx="850" cy="718" r="18" fill="#ffffff" ${THIN}/>
-        <circle cx="884" cy="718" r="18" fill="#ffffff" ${THIN}/>
-        <circle cx="867" cy="696" r="18" fill="#ffffff" ${THIN}/>
-        <circle cx="867" cy="740" r="18" fill="#ffffff" ${THIN}/>
-        <circle cx="867" cy="718" r="14" fill="#ffffff" ${THIN}/>
+        <circle cx="88" cy="722" r="18" fill="#ffffff" ${THIN}/>
+        <circle cx="122" cy="722" r="18" fill="#ffffff" ${THIN}/>
+        <circle cx="105" cy="702" r="18" fill="#ffffff" ${THIN}/>
+        <circle cx="105" cy="742" r="18" fill="#ffffff" ${THIN}/>
+        <circle cx="105" cy="722" r="14" fill="#ffffff" ${THIN}/>
       </g>
     </svg>`
   },
@@ -186,64 +274,76 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Floating stars and hearts -->
-      <path d="M 156 170 L 172 212 L 216 218 L 182 246 L 192 290 L 156 266 L 120 290 L 130 246 L 96 218 L 140 212 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 838 164 L 854 206 L 898 212 L 864 240 L 874 284 L 838 260 L 802 284 L 812 240 L 778 212 L 822 206 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 792 436 C 792 414 824 410 830 430 C 836 410 868 414 868 436 C 868 462 830 488 830 488 C 830 488 792 462 792 436 Z" fill="#ffffff" ${LINE}/>
+      <!-- Floating stars & hearts -->
+      <path d="M 152 168 L 166 206 L 208 212 L 176 238 L 184 280 L 152 258 L 120 280 L 128 238 L 96 212 L 138 206 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 848 164 L 862 202 L 904 208 L 872 234 L 880 276 L 848 254 L 816 276 L 824 234 L 792 208 L 834 202 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 796 426 C 796 404 828 400 834 420 C 840 400 872 404 872 426 C 872 452 834 476 834 476 C 834 476 796 452 796 426 Z" fill="#ffffff" ${LINE}/>
 
       <!-- Ground cushion -->
-      <ellipse cx="500" cy="726" rx="260" ry="38" fill="#ffffff" ${LINE}/>
+      <ellipse cx="500" cy="730" rx="258" ry="36" fill="#ffffff" ${LINE}/>
 
-      <!-- Curled Cat Tail -->
-      <path d="M 612 612 C 696 610 762 560 756 500 C 750 452 702 448 696 486 C 692 512 718 518 712 544 C 706 568 666 574 614 570 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cute Slender Cat Tail curling up behind -->
+      <path d="M 608 614 C 696 618 764 574 762 512 C 760 468 716 462 708 496 C 702 520 726 528 718 552 C 708 576 664 584 610 578 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Waving Paws (Hug Attack!) -->
-      <path d="M 384 468 C 308 446 254 402 224 340 C 204 300 248 274 278 308 C 306 340 342 384 398 416 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="246" cy="316" rx="18" ry="14" fill="#ffffff" ${THIN}/>
-      <path d="M 616 468 C 692 446 746 402 776 340 C 796 300 752 274 722 308 C 694 340 658 384 602 416 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="754" cy="316" rx="18" ry="14" fill="#ffffff" ${THIN}/>
+      <!-- Open "Hug Attack!" Plush Arms with Paw Pads -->
+      <path d="M 382 478 C 304 452 248 408 218 344 C 200 306 244 280 274 312 C 304 344 340 388 398 422 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="242" cy="322" rx="18" ry="14" fill="#ffffff" ${THIN}/>
+      <path d="M 618 478 C 696 452 752 408 782 344 C 800 306 756 280 726 312 C 696 344 660 388 602 422 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="758" cy="322" rx="18" ry="14" fill="#ffffff" ${THIN}/>
 
-      <!-- Chubby Legs and Feet -->
-      <path d="M 404 618 C 386 672 396 728 446 728 C 482 728 492 692 486 626 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="442" cy="694" rx="24" ry="18" fill="#ffffff" ${THIN}/>
-      <path d="M 596 618 C 614 672 604 728 554 728 C 518 728 508 692 514 626 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="558" cy="694" rx="24" ry="18" fill="#ffffff" ${THIN}/>
+      <!-- Chubby Plush Legs & Feet with Paw Pads -->
+      <path d="M 402 624 C 384 676 394 732 444 732 C 480 732 490 696 484 632 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="440" cy="696" rx="24" ry="18" fill="#ffffff" ${THIN}/>
+      <path d="M 598 624 C 616 676 606 732 556 732 C 520 732 510 696 516 632 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="560" cy="696" rx="24" ry="18" fill="#ffffff" ${THIN}/>
 
-      <!-- Plush Panda-Cat Body -->
-      <path d="M 380 426 C 346 508 352 624 416 664 C 468 684 532 684 584 664 C 648 624 654 508 620 426 Z" fill="#ffffff" ${LINE}/>
+      <!-- Plush Half-Panda Half-Cat Body -->
+      <path d="M 380 426 C 344 504 350 622 414 664 C 466 686 534 686 586 664 C 650 622 656 504 620 426 Z" fill="#ffffff" ${LINE}/>
+      <!-- Classic Panda Shoulder Band smoothly following body contour -->
+      <path d="M 380 426 Q 500 462 620 426 C 626 444 632 464 635 484 Q 500 518 365 484 C 368 464 374 444 380 426 Z" fill="#ffffff" ${LINE}/>
+      <!-- Soft Round Tummy Patch -->
+      <ellipse cx="500" cy="574" rx="92" ry="74" fill="#ffffff" ${THIN}/>
 
-      <!-- Heart Tummy Patch -->
-      <path d="M 442 522 C 442 490 492 484 500 514 C 508 484 558 490 558 522 C 558 564 500 606 500 606 C 500 606 442 564 442 522 Z" fill="#ffffff" ${LINE}/>
+      <!-- Signature Striped Waist Pandy Pack (Fanny Pack buckled around waist!) -->
+      <!-- Waist Belt -->
+      <path d="M 358 552 Q 500 584 642 552 L 644 584 Q 500 616 356 584 Z" fill="#ffffff" ${LINE}/>
+      <!-- Pandy Pack Pouch centered on waist -->
+      <path d="M 412 544 L 588 544 C 600 544 606 558 602 582 C 596 618 564 636 500 636 C 436 636 404 618 398 582 C 394 558 400 544 412 544 Z" fill="#ffffff" ${LINE}/>
+      <!-- Stripes across the Pandy Pack -->
+      <path d="M 440 578 L 444 628 M 478 584 L 478 635 M 522 584 L 522 635 M 560 578 L 556 628" fill="none" ${THIN}/>
+      <!-- Curved Top Flap & Cute Paw Buckle -->
+      <path d="M 404 544 L 596 544 L 594 568 Q 500 598 406 568 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="500" cy="576" r="14" fill="#ffffff" ${THIN}/>
 
-      <!-- Iconic Satchel Strap Across Chest and Pouch -->
-      <path d="M 398 426 L 434 426 L 622 574 L 604 612 Z" fill="#ffffff" ${LINE}/>
-      <rect x="576" y="544" width="106" height="94" rx="24" fill="#ffffff" ${LINE}/>
-      <path d="M 576 572 Q 629 606 682 572 L 682 564 C 682 550 670 544 656 544 L 602 544 C 588 544 576 550 576 564 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="629" cy="596" r="14" fill="#ffffff" ${THIN}/>
+      <!-- Round Plush Panda Ears (distinctly rounded!) -->
+      <circle cx="364" cy="184" r="56" fill="#ffffff" ${LINE}/>
+      <circle cx="368" cy="188" r="28" fill="#ffffff" ${THIN}/>
+      <circle cx="636" cy="184" r="56" fill="#ffffff" ${LINE}/>
+      <circle cx="632" cy="188" r="28" fill="#ffffff" ${THIN}/>
 
-      <!-- Cute Panda-Cat Ears -->
-      <path d="M 346 254 C 314 176 346 118 416 144 C 442 154 452 184 444 214 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 362 232 C 344 184 362 152 402 166 C 418 172 424 190 418 208 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 654 254 C 686 176 654 118 584 144 C 558 154 548 184 556 214 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 638 232 C 656 184 638 152 598 166 C 582 172 576 190 582 208 Z" fill="#ffffff" ${THIN}/>
+      <!-- Big Plush Rounded Head with Soft Cheek Curves -->
+      <path d="M 500 162 C 594 162 666 216 666 300 C 666 382 598 438 500 438 C 402 438 334 382 334 300 C 334 216 406 162 500 162 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cute Top Hair Tuft -->
+      <path d="M 474 166 C 482 132 508 130 512 162 C 524 140 544 150 532 170 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Big Round Panda-Cat Head -->
-      <ellipse cx="500" cy="302" rx="164" ry="138" fill="#ffffff" ${LINE}/>
+      <!-- Soft Organic Teardrop/Angled Panda Eye Patches (clearly panda patches, NOT round spectacles!) -->
+      <path d="M 454 252 C 426 244 384 268 378 308 C 374 338 398 356 426 352 C 454 348 474 322 474 290 C 474 268 468 256 454 252 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 546 252 C 574 244 616 268 622 308 C 626 338 602 356 574 352 C 546 348 526 322 526 290 C 526 268 532 256 546 252 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Iconic Panda Eye Patches -->
-      <ellipse cx="430" cy="296" rx="46" ry="52" transform="rotate(-14 430 296)" fill="#ffffff" ${LINE}/>
-      <ellipse cx="570" cy="296" rx="46" ry="52" transform="rotate(14 570 296)" fill="#ffffff" ${LINE}/>
+      <!-- Sparkling Eyes inside the Panda Patches -->
+      <ellipse cx="432" cy="298" rx="18" ry="22" fill="#2b2236"/>
+      <circle cx="426" cy="288" r="7" fill="#ffffff"/>
+      <circle cx="438" cy="308" r="4" fill="#ffffff"/>
+      <ellipse cx="568" cy="298" rx="18" ry="22" fill="#2b2236"/>
+      <circle cx="562" cy="288" r="7" fill="#ffffff"/>
+      <circle cx="574" cy="308" r="4" fill="#ffffff"/>
 
-      <!-- Big Kawaii Eyes, Nose, Cheeks, Smile & Whiskers -->
-      <ellipse cx="436" cy="296" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="430" cy="288" r="6" fill="#ffffff"/>
-      <ellipse cx="564" cy="296" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="558" cy="288" r="6" fill="#ffffff"/>
-      <ellipse cx="386" cy="348" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="614" cy="348" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <polygon points="482,326 518,326 500,348" fill="#ffffff" ${THIN}/>
-      <path d="M 468 364 Q 484 384 500 364 Q 516 384 532 364" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <path d="M 322 318 L 368 326 M 318 348 L 366 348 M 678 318 L 632 326 M 682 348 L 634 348" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <!-- Cute Triangular Cat Nose, Rosy Cheeks, :3 Smile & Whiskers -->
+      <ellipse cx="384" cy="364" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+      <ellipse cx="616" cy="364" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+      <polygon points="482,332 518,332 500,352" fill="#ffffff" ${THIN}/>
+      <path d="M 468 368 Q 484 388 500 368 Q 516 388 532 368" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 320 326 L 364 334 M 316 356 L 362 356 M 680 326 L 636 334 M 684 356 L 638 356" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
     </svg>`
   },
 
@@ -256,58 +356,79 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Floating candy sprinkles and stars -->
-      <rect x="136" y="168" width="56" height="22" rx="11" transform="rotate(-28 164 179)" fill="#ffffff" ${THIN}/>
-      <rect x="816" y="176" width="56" height="22" rx="11" transform="rotate(24 844 187)" fill="#ffffff" ${THIN}/>
-      <rect x="122" y="458" width="52" height="20" rx="10" transform="rotate(32 148 468)" fill="#ffffff" ${THIN}/>
-      <rect x="826" y="472" width="52" height="20" rx="10" transform="rotate(-30 852 482)" fill="#ffffff" ${THIN}/>
-      <path d="M 196 292 L 208 322 L 240 328 L 208 338 L 196 368 L 184 338 L 152 328 L 184 322 Z" fill="#ffffff" ${THIN}/>
+      <!-- Floating candy sprinkles & sparkles -->
+      <rect x="134" y="168" width="54" height="20" rx="10" transform="rotate(-26 161 178)" fill="#ffffff" ${THIN}/>
+      <rect x="818" y="176" width="54" height="20" rx="10" transform="rotate(24 845 186)" fill="#ffffff" ${THIN}/>
+      <rect x="116" y="458" width="50" height="20" rx="10" transform="rotate(30 141 468)" fill="#ffffff" ${THIN}/>
+      <rect x="832" y="470" width="50" height="20" rx="10" transform="rotate(-28 857 480)" fill="#ffffff" ${THIN}/>
+      <path d="M 192 294 L 204 324 L 236 330 L 204 340 L 192 370 L 180 340 L 148 330 L 180 324 Z" fill="#ffffff" ${THIN}/>
       <path d="M 812 310 L 824 340 L 856 346 L 824 356 L 812 386 L 800 356 L 768 346 L 800 340 Z" fill="#ffffff" ${THIN}/>
 
       <!-- Scalloped dessert plate -->
-      <ellipse cx="500" cy="716" rx="286" ry="44" fill="#ffffff" ${LINE}/>
+      <ellipse cx="500" cy="722" rx="284" ry="42" fill="#ffffff" ${LINE}/>
 
-      <!-- Tiny joyful arms and little feet -->
-      <path d="M 332 522 C 272 496 244 456 266 432 C 288 408 326 440 354 476 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 668 522 C 728 496 756 456 734 432 C 712 408 674 440 646 476 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="430" cy="708" rx="44" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="570" cy="708" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Tiny Stubby Joyful Cat Paws & Little Feet -->
+      <path d="M 346 534 C 288 514 260 476 280 452 C 300 428 334 456 362 490 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 654 534 C 712 514 740 476 720 452 C 700 428 666 456 638 490 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="434" cy="712" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+      <ellipse cx="566" cy="712" rx="44" ry="26" fill="#ffffff" ${LINE}/>
 
-      <!-- Striped Cupcake Wrapper Body -->
-      <path d="M 326 472 L 674 472 L 630 698 Q 500 726 370 698 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 388 472 L 414 705 M 446 472 L 458 710 M 500 472 L 500 712 M 554 472 L 542 710 M 612 472 L 586 705" fill="none" ${THIN}/>
+      <!-- Pleated Paper Cupcake Wrapper Body -->
+      <path d="M 332 486 L 668 486 L 626 696 Q 500 724 374 696 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 390 486 L 414 704 M 446 486 L 458 708 M 500 486 L 500 710 M 554 486 L 542 708 M 610 486 L 586 704" fill="none" ${THIN}/>
+      <!-- Scalloped Wrapper Rim -->
+      <path d="M 326 484 Q 360 508 394 484 Q 430 508 466 484 Q 500 508 534 484 Q 570 508 606 484 Q 640 508 674 484 L 668 466 L 332 466 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Pointy Cat Ears peeking from frosting -->
-      <path d="M 342 290 L 314 156 L 434 224 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 356 266 L 340 194 L 408 232 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 658 290 L 686 156 L 566 224 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 644 266 L 660 194 L 592 232 Z" fill="#ffffff" ${THIN}/>
+      <!-- Pointy Cat Ears emerging from Frosting Dome -->
+      <path d="M 340 310 L 314 176 L 428 242 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 354 286 L 338 214 L 404 250 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 660 310 L 686 176 L 572 242 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 646 286 L 662 214 L 596 250 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Swirled Frosting Top Tuft -->
-      <path d="M 410 218 C 396 154 468 134 500 94 C 522 140 600 144 590 218 Z" fill="#ffffff" ${LINE}/>
+      <!-- Soft Rounded Cat Face Base -->
+      <path d="M 326 392 C 306 320 364 258 500 258 C 636 258 694 320 674 392 C 690 444 654 486 594 486 L 406 486 C 346 486 310 444 326 392 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Fluffy Cupcake-Frosting Head -->
-      <path d="M 324 388 C 282 372 286 306 332 292 C 338 228 410 196 500 196 C 590 196 662 228 668 292 C 714 306 718 372 676 388 C 708 424 688 486 632 486 C 598 486 582 472 562 484 C 534 500 466 500 438 484 C 418 472 402 486 368 486 C 312 486 292 424 324 388 Z" fill="#ffffff" ${LINE}/>
+      <!-- Big Swirled Whipped-Frosting Dome Sitting on Top of Cakey's Head -->
+      <path d="M 316 322
+               C 300 274 336 232 384 228
+               C 396 178 446 156 500 156
+               C 554 156 604 178 616 228
+               C 664 232 700 274 684 322
+               C 656 336 630 314 604 310
+               C 574 328 542 304 500 304
+               C 458 304 426 328 396 310
+               C 370 314 344 336 316 322 Z" fill="#ffffff" ${LINE}/>
+      <!-- Frosting Swirl Ridge -->
+      <path d="M 386 234 Q 500 268 614 234" fill="none" ${THIN}/>
 
-      <!-- Candy Sprinkles on Frosting Head -->
-      <rect x="442" y="218" width="44" height="18" rx="9" transform="rotate(-18 464 227)" fill="#ffffff" ${THIN}/>
-      <rect x="520" y="220" width="44" height="18" rx="9" transform="rotate(20 542 229)" fill="#ffffff" ${THIN}/>
-      <rect x="476" y="152" width="42" height="16" rx="8" transform="rotate(-10 497 160)" fill="#ffffff" ${THIN}/>
-      <rect x="364" y="274" width="40" height="16" rx="8" transform="rotate(34 384 282)" fill="#ffffff" ${THIN}/>
-      <rect x="598" y="274" width="40" height="16" rx="8" transform="rotate(-34 618 282)" fill="#ffffff" ${THIN}/>
+      <!-- Plump Strawberry/Berry Topping right on top of the Frosting Swirl! -->
+      <g>
+        <path d="M 454 128 C 446 156 472 198 500 198 C 528 198 554 156 546 128 C 538 104 462 104 454 128 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 464 114 Q 482 128 500 106 Q 518 128 536 114 L 522 86 L 500 98 L 478 86 Z" fill="#ffffff" ${LINE}/>
+        <circle cx="482" cy="144" r="4" fill="#2b2236"/>
+        <circle cx="518" cy="144" r="4" fill="#2b2236"/>
+        <circle cx="500" cy="168" r="4" fill="#2b2236"/>
+      </g>
 
-      <!-- Super Kawaii Cakey Face -->
-      <ellipse cx="394" cy="396" rx="26" ry="16" fill="#ffffff" ${THIN}/>
-      <ellipse cx="606" cy="396" rx="26" ry="16" fill="#ffffff" ${THIN}/>
-      <ellipse cx="436" cy="354" rx="20" ry="24" fill="#2b2236"/>
-      <circle cx="429" cy="345" r="7" fill="#ffffff"/>
-      <circle cx="442" cy="364" r="4" fill="#ffffff"/>
-      <ellipse cx="564" cy="354" rx="20" ry="24" fill="#2b2236"/>
-      <circle cx="557" cy="345" r="7" fill="#ffffff"/>
-      <circle cx="570" cy="364" r="4" fill="#ffffff"/>
-      <polygon points="484,380 516,380 500,400" fill="#ffffff" ${THIN}/>
-      <path d="M 466 414 Q 484 434 500 414 Q 516 434 534 414" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <path d="M 326 362 L 372 372 M 320 392 L 368 394 M 674 362 L 628 372 M 680 392 L 632 394" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <!-- Colorful Candy Sprinkles on Frosting Dome -->
+      <rect x="404" y="196" width="38" height="15" rx="7" transform="rotate(-24 423 203)" fill="#ffffff" ${THIN}/>
+      <rect x="558" y="196" width="38" height="15" rx="7" transform="rotate(24 577 203)" fill="#ffffff" ${THIN}/>
+      <rect x="342" y="268" width="38" height="15" rx="7" transform="rotate(28 361 275)" fill="#ffffff" ${THIN}/>
+      <rect x="468" y="264" width="40" height="15" rx="7" transform="rotate(-10 488 271)" fill="#ffffff" ${THIN}/>
+      <rect x="618" y="268" width="38" height="15" rx="7" transform="rotate(-28 637 275)" fill="#ffffff" ${THIN}/>
+
+      <!-- Adorable Cakey Cat Face -->
+      <ellipse cx="394" cy="422" rx="26" ry="15" fill="#ffffff" ${THIN}/>
+      <ellipse cx="606" cy="422" rx="26" ry="15" fill="#ffffff" ${THIN}/>
+      <ellipse cx="436" cy="384" rx="20" ry="24" fill="#2b2236"/>
+      <circle cx="429" cy="375" r="7" fill="#ffffff"/>
+      <circle cx="442" cy="394" r="4" fill="#ffffff"/>
+      <ellipse cx="564" cy="384" rx="20" ry="24" fill="#2b2236"/>
+      <circle cx="557" cy="375" r="7" fill="#ffffff"/>
+      <circle cx="570" cy="394" r="4" fill="#ffffff"/>
+      <polygon points="484,406 516,406 500,424" fill="#ffffff" ${THIN}/>
+      <path d="M 468 436 Q 484 456 500 436 Q 516 456 532 436" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 332 390 L 374 398 M 328 418 L 372 420 M 668 390 L 626 398 M 672 418 L 628 420" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
     </svg>`
   },
 
@@ -320,69 +441,93 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Underwater bubbles -->
-      <circle cx="152" cy="184" r="34" fill="#ffffff" ${LINE}/>
-      <circle cx="216" cy="134" r="20" fill="#ffffff" ${THIN}/>
-      <circle cx="132" cy="276" r="22" fill="#ffffff" ${THIN}/>
-      <circle cx="838" cy="176" r="36" fill="#ffffff" ${LINE}/>
-      <circle cx="776" cy="128" r="20" fill="#ffffff" ${THIN}/>
-      <circle cx="868" cy="268" r="24" fill="#ffffff" ${THIN}/>
+      <!-- Floating Underwater Bubbles -->
+      <circle cx="144" cy="176" r="34" fill="#ffffff" ${LINE}/>
+      <circle cx="206" cy="126" r="20" fill="#ffffff" ${THIN}/>
+      <circle cx="122" cy="268" r="22" fill="#ffffff" ${THIN}/>
+      <circle cx="844" cy="166" r="36" fill="#ffffff" ${LINE}/>
+      <circle cx="782" cy="122" r="20" fill="#ffffff" ${THIN}/>
+      <circle cx="876" cy="256" r="22" fill="#ffffff" ${THIN}/>
 
-      <!-- Sandy ocean floor -->
-      <path d="M -10 694 Q 260 656 500 688 Q 740 720 1010 676 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sandy Ocean Floor -->
+      <path d="M -10 704 Q 260 668 500 698 Q 740 726 1010 688 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Swaying seaweed -->
-      <path d="M 118 712 C 88 648 136 588 104 516 C 148 544 166 614 150 712 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 862 712 C 836 644 888 584 854 510 C 896 544 912 618 894 712 Z" fill="#ffffff" ${LINE}/>
+      <!-- Swaying Seaweed -->
+      <path d="M 106 718 C 78 652 124 592 94 522 C 136 548 154 618 138 718 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 880 718 C 854 652 904 594 872 522 C 914 552 928 624 912 718 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute starfish on seafloor -->
-      <path d="M 220 656 L 236 694 L 278 698 L 246 724 L 256 764 L 220 742 L 184 764 L 194 724 L 162 698 L 204 694 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cute Starfish on Seafloor -->
+      <path d="M 218 658 L 234 696 L 274 700 L 244 726 L 254 766 L 218 744 L 182 766 L 192 726 L 162 700 L 202 696 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Mermaid Tail Fin (2 big lobes) -->
-      <path d="M 672 586 C 728 530 816 520 842 566 C 858 594 812 638 742 632 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 672 606 C 742 610 822 642 824 690 C 826 726 754 734 696 672 Z" fill="#ffffff" ${LINE}/>
+      <!-- Wide Fluttering Twin Mermaid Tail Fins with Delicate Fin Rays -->
+      <path d="M 684 574 C 734 494 834 480 864 532 C 884 568 836 624 746 618 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 716 584 Q 778 552 838 544 M 722 598 Q 782 580 840 578" fill="none" ${THIN}/>
+      <path d="M 686 594 C 760 598 852 630 854 686 C 856 728 776 742 706 664 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 716 616 Q 778 640 826 670 M 712 632 Q 764 668 800 704" fill="none" ${THIN}/>
 
-      <!-- Curved Mermaid Tail with Scale Bands -->
-      <path d="M 380 510 C 370 618 446 694 568 684 C 636 678 682 648 702 600 C 668 584 618 598 580 584 C 546 572 536 538 540 506 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 386 566 Q 464 592 544 552" fill="none" ${THIN}/>
-      <path d="M 412 624 Q 502 644 584 586" fill="none" ${THIN}/>
-      <path d="M 484 676 Q 574 662 634 594" fill="none" ${THIN}/>
+      <!-- Graceful S-Curved Sparkly Mermaid Fishtail with Layered Scales -->
+      <path d="M 384 510 C 374 622 454 698 584 684 C 648 676 694 644 714 588 C 678 574 628 594 584 576 C 546 560 532 532 536 504 Z" fill="#ffffff" ${LINE}/>
+      <!-- Layered Fish Scale Rows (clean edge-to-edge scallops for coloring!) -->
+      <path d="M 390 554 Q 424 580 460 554 Q 498 580 538 548" fill="none" ${THIN}/>
+      <path d="M 404 606 Q 444 634 484 606 Q 528 632 568 592 Q 598 614 626 588" fill="none" ${THIN}/>
+      <path d="M 448 656 Q 496 678 542 646 Q 590 668 634 630 Q 664 642 692 608" fill="none" ${THIN}/>
 
-      <!-- Scalloped Waist Ruffle -->
-      <path d="M 372 512 Q 408 546 444 514 Q 478 546 512 514 Q 544 544 562 508 L 548 480 L 386 480 Z" fill="#ffffff" ${LINE}/>
+      <!-- Scalloped Waist Fin Peplum -->
+      <path d="M 374 512 Q 406 544 438 514 Q 470 544 502 514 Q 532 544 552 508 L 538 480 L 386 480 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Arms -->
-      <path d="M 398 424 C 330 432 288 408 266 368 C 254 344 282 324 304 346 C 328 370 360 384 404 384 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 544 424 C 612 436 654 416 680 378 C 694 356 668 334 644 354 C 620 374 588 386 538 384 Z" fill="#ffffff" ${LINE}/>
+      <!-- Left Arm Holding Sparkly Spa Potion Bottle! -->
+      <path d="M 394 428 C 330 434 282 414 256 376 C 242 354 270 332 292 352 C 318 376 352 388 400 388 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cute Spa Potion Bottle -->
+      <g>
+        <circle cx="242" cy="294" r="16" fill="#ffffff" ${THIN}/>
+        <rect x="228" y="310" width="28" height="24" rx="6" fill="#ffffff" ${THIN}/>
+        <circle cx="242" cy="376" r="44" fill="#ffffff" ${LINE}/>
+        <path d="M 200 384 Q 242 368 284 384" fill="none" ${THIN}/>
+        <circle cx="232" cy="356" r="9" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+        <circle cx="256" cy="364" r="6" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+      </g>
 
-      <!-- Cat Torso -->
-      <path d="M 392 384 L 548 384 L 552 496 L 388 496 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 432 436 C 432 418 456 416 462 432 C 468 416 492 418 492 436 C 492 456 462 474 462 474 C 462 474 432 456 432 436 Z" fill="#ffffff" ${THIN}/>
+      <!-- Graceful Right Arm -->
+      <path d="M 532 428 C 598 440 644 420 672 382 C 686 362 660 338 638 358 C 612 378 580 390 528 388 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Pointy Cat Ears -->
-      <path d="M 332 254 L 302 126 L 418 196 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 342 232 L 326 164 L 392 204 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 608 254 L 638 126 L 522 196 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 598 232 L 614 164 L 548 204 Z" fill="#ffffff" ${THIN}/>
+      <!-- Slender Cat Torso -->
+      <path d="M 392 388 L 534 388 L 540 492 L 386 492 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cute Scalloped Spa Scarf / Neck Collar -->
+      <path d="M 382 390 Q 418 432 462 414 Q 508 432 544 390 L 530 374 L 396 374 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="463" cy="422" r="14" fill="#ffffff" ${THIN}/>
 
-      <!-- MerCat Head -->
-      <ellipse cx="470" cy="288" rx="146" ry="122" fill="#ffffff" ${LINE}/>
+      <!-- Sleek Pointy Cat Ears with Tiny Fin-Scallop Accents -->
+      <path d="M 326 266 L 294 128 L 414 198 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 336 244 L 318 168 L 388 206 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 600 266 L 632 128 L 512 198 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 590 244 L 608 168 L 538 206 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Starry Sea Crown -->
-      <path d="M 470 92 L 490 144 L 546 150 L 502 184 L 514 236 L 470 206 L 426 236 L 438 184 L 394 150 L 450 144 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="470" cy="172" r="18" fill="#ffffff" ${THIN}/>
+      <!-- Sleek Rounded MerCat Head -->
+      <ellipse cx="463" cy="296" rx="146" ry="120" fill="#ffffff" ${LINE}/>
 
-      <!-- Sparkling Face & Whiskers -->
-      <ellipse cx="380" cy="322" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="560" cy="322" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="416" cy="286" rx="16" ry="20" fill="#2b2236"/>
-      <circle cx="410" cy="278" r="6" fill="#ffffff"/>
-      <ellipse cx="524" cy="286" rx="16" ry="20" fill="#2b2236"/>
-      <circle cx="518" cy="278" r="6" fill="#ffffff"/>
-      <path d="M 398 270 L 384 260 M 542 270 L 556 260" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
-      <polygon points="454,310 486,310 470,330" fill="#ffffff" ${THIN}/>
-      <path d="M 442 344 Q 456 360 470 344 Q 484 360 498 344" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
-      <path d="M 306 296 L 352 304 M 302 324 L 350 326 M 634 296 L 588 304 M 638 324 L 590 326" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <!-- Cute Scalloped Seashell Emblem RIGHT on her Forehead (NOT a star!) -->
+      <g>
+        <path d="M 434 226 C 420 202 436 184 452 190 C 456 176 470 176 474 190 C 490 184 506 202 492 226 L 478 242 L 448 242 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 463 242 L 463 184 M 454 242 L 442 194 M 472 242 L 484 194" fill="none" stroke="#2b2236" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Glamorous Expressive Eyes with Lashes -->
+      <ellipse cx="372" cy="336" rx="22" ry="13" fill="#ffffff" ${THIN}/>
+      <ellipse cx="554" cy="336" rx="22" ry="13" fill="#ffffff" ${THIN}/>
+      <ellipse cx="408" cy="300" rx="24" ry="26" fill="#ffffff" ${THIN}/>
+      <ellipse cx="412" cy="302" rx="15" ry="19" fill="#2b2236"/>
+      <circle cx="406" cy="294" r="6" fill="#ffffff"/>
+      <path d="M 384 286 L 368 274 M 390 278 L 380 264" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+
+      <ellipse cx="518" cy="300" rx="24" ry="26" fill="#ffffff" ${THIN}/>
+      <ellipse cx="514" cy="302" rx="15" ry="19" fill="#2b2236"/>
+      <circle cx="508" cy="294" r="6" fill="#ffffff"/>
+      <path d="M 542 286 L 558 274 M 536 278 L 546 264" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Cute Cat Nose, :3 Smile & Whiskers -->
+      <polygon points="448,324 478,324 463,342" fill="#ffffff" ${THIN}/>
+      <path d="M 436 354 Q 450 370 463 354 Q 476 370 490 354" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 300 310 L 344 318 M 296 338 L 342 340 M 626 310 L 582 318 M 630 338 L 584 340" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
     </svg>`
   },
 
@@ -396,59 +541,66 @@ export const GABBY_PAGES = [
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
       <!-- Shiny sparkles around treasure -->
-      <path d="M 156 174 L 168 208 L 204 216 L 168 226 L 156 260 L 144 226 L 108 216 L 144 208 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 852 162 L 866 200 L 906 208 L 866 220 L 852 258 L 838 220 L 798 208 L 838 200 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 874 378 L 884 404 L 912 410 L 884 418 L 874 444 L 864 418 L 836 410 L 864 404 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 142 164 L 154 198 L 190 206 L 154 216 L 142 250 L 130 216 L 94 206 L 130 198 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 852 146 L 866 184 L 906 192 L 866 204 L 852 242 L 838 204 L 798 192 L 838 184 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 886 356 L 896 382 L 924 388 L 896 396 L 886 422 L 876 396 L 848 388 L 876 382 Z" fill="#ffffff" ${THIN}/>
 
       <!-- Floor shadow -->
-      <ellipse cx="470" cy="728" rx="310" ry="38" fill="#ffffff" ${LINE}/>
+      <ellipse cx="470" cy="734" rx="314" ry="36" fill="#ffffff" ${LINE}/>
 
-      <!-- Long Striped Curvy Tail -->
-      <path d="M 314 600 C 216 604 142 544 148 462 C 154 398 214 388 226 430 C 236 462 200 472 206 504 C 214 542 262 554 322 552 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 150 486 L 206 496 M 168 548 L 222 522 M 234 588 L 258 542" fill="none" ${THIN}/>
+      <!-- Long Sinuous Striped Tail -->
+      <path d="M 326 608 C 216 626 126 558 134 468 C 142 396 206 384 222 428 C 234 460 196 472 204 508 C 214 552 268 564 334 558 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 136 488 L 200 498 M 156 554 L 218 524 M 228 598 L 254 548 M 284 612 L 298 558" fill="none" ${THIN}/>
 
-      <!-- Legs and Paws -->
-      <path d="M 342 606 L 330 714 C 330 730 398 730 398 714 L 404 612 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 480 606 L 486 714 C 486 730 554 730 554 714 L 542 606 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sleek Agile Legs & Paws -->
+      <path d="M 358 608 L 342 716 C 340 734 404 734 406 716 L 414 616 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 468 608 L 478 716 C 480 734 544 734 542 716 L 524 608 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Striped Cat Body -->
-      <path d="M 326 420 C 296 498 304 610 358 648 C 414 668 474 668 526 648 C 578 610 584 498 554 420 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="442" cy="542" rx="74" ry="86" fill="#ffffff" ${THIN}/>
-      <path d="M 310 510 L 370 520 M 308 554 L 370 558 M 572 510 L 514 520 M 574 554 L 514 558" fill="none" ${THIN}/>
+      <!-- Sleek Long-Bodied Mischievous Cat Torso -->
+      <path d="M 352 406 C 322 476 324 584 366 636 C 412 658 474 658 518 636 C 562 584 562 476 530 406 Z" fill="#ffffff" ${LINE}/>
+      <!-- Striped Belly Patch -->
+      <ellipse cx="442" cy="532" rx="64" ry="96" fill="#ffffff" ${THIN}/>
+      <path d="M 382 496 Q 442 512 502 496 M 378 538 Q 442 554 506 538 M 388 580 Q 442 594 496 580" fill="none" ${THIN}/>
 
-      <!-- Left Playful Arm -->
-      <path d="M 332 456 C 272 478 242 528 272 556 C 294 574 334 542 356 504 Z" fill="#ffffff" ${LINE}/>
+      <!-- Left Swagger Arm on Hip -->
+      <path d="M 356 446 C 284 466 248 518 276 566 C 296 598 342 590 368 562 L 366 526 C 340 544 316 544 312 530 C 308 514 330 494 366 486 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Pointy Cat Ears -->
-      <path d="M 304 268 L 274 128 L 398 202 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 316 244 L 300 168 L 372 210 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 580 268 L 610 128 L 486 202 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 568 244 L 584 168 L 512 210 Z" fill="#ffffff" ${THIN}/>
+      <!-- Tall Pointed Tuft Ears -->
+      <path d="M 314 272 L 270 112 L 404 198 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 326 246 L 302 158 L 376 206 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 570 272 L 614 112 L 480 198 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 558 246 L 582 158 L 508 206 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- CatRat Head with Forehead Stripes -->
-      <ellipse cx="442" cy="306" rx="154" ry="126" fill="#ffffff" ${LINE}/>
-      <path d="M 412 184 L 424 232 L 442 232 L 454 182 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 454 182 L 466 232 L 484 232 L 494 188 Z" fill="#ffffff" ${THIN}/>
+      <!-- Sleek Tapered CatRat Head with Rounded Muzzle & Cheek Fur Tufts -->
+      <path d="M 304 282 C 304 206 376 176 442 176 C 508 176 580 206 580 282 C 606 310 594 352 556 364 C 534 406 492 422 442 422 C 392 422 350 406 328 364 C 290 352 278 310 304 282 Z" fill="#ffffff" ${LINE}/>
+      <!-- Forehead Stripes -->
+      <path d="M 412 180 L 424 228 L 438 228 L 444 176 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 448 176 L 456 228 L 470 228 L 478 180 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Wide Mischievous Smile & Face -->
-      <ellipse cx="348" cy="336" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="536" cy="336" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="388" cy="296" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="382" cy="288" r="6" fill="#ffffff"/>
-      <ellipse cx="496" cy="296" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="490" cy="288" r="6" fill="#ffffff"/>
-      <polygon points="424,322 460,322 442,344" fill="#ffffff" ${THIN}/>
-      <path d="M 378 358 Q 442 414 506 358 Q 442 376 378 358 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 274 308 L 322 318 M 270 340 L 320 342 M 610 308 L 562 318 M 614 340 L 564 342" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <!-- Bright Expressive Sly Happy Eyes & Playful Raised Eyebrows -->
+      <path d="M 358 250 Q 388 232 418 254" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 466 254 Q 496 232 526 250" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="392" cy="290" rx="24" ry="26" fill="#ffffff" ${THIN}/>
+      <ellipse cx="396" cy="292" rx="14" ry="18" fill="#2b2236"/>
+      <circle cx="390" cy="284" r="6" fill="#ffffff"/>
+      <ellipse cx="492" cy="290" rx="24" ry="26" fill="#ffffff" ${THIN}/>
+      <ellipse cx="496" cy="292" rx="14" ry="18" fill="#2b2236"/>
+      <circle cx="490" cy="284" r="6" fill="#ffffff"/>
 
-      <!-- Big Shiny Faceted Diamond Gem held up -->
-      <polygon points="658,392 818,392 872,462 738,622 604,462" fill="#ffffff" ${LINE}/>
-      <path d="M 604 462 L 872 462 M 658 392 L 692 462 L 738 622 M 818 392 L 784 462 L 738 622 M 692 462 L 738 392 L 784 462" fill="none" ${THIN}/>
+      <!-- Rounded Muzzle with Sly Wide Grin -->
+      <ellipse cx="442" cy="364" rx="76" ry="44" fill="#ffffff" ${THIN}/>
+      <polygon points="424,324 460,324 442,344" fill="#ffffff" ${THIN}/>
+      <path d="M 384 358 Q 442 406 500 358 Q 442 374 384 358 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 278 314 L 330 324 M 272 346 L 326 348 M 606 314 L 554 324 M 612 346 L 558 348" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
 
-      <!-- Right Arm hugging the shiny diamond -->
-      <path d="M 548 468 C 584 494 618 504 654 498 C 682 494 690 536 654 550 C 606 566 558 548 536 520 Z" fill="#ffffff" ${LINE}/>
+      <!-- Big Sparkling Faceted Diamond Gem Held Proudly -->
+      <polygon points="656,372 822,372 878,446 739,616 600,446" fill="#ffffff" ${LINE}/>
+      <path d="M 600 446 L 878 446 M 656 372 L 692 446 L 739 616 M 822 372 L 786 446 L 739 616 M 692 446 L 739 372 L 786 446" fill="none" ${THIN}/>
 
-      <!-- Little extra gem on ground -->
+      <!-- Right Arm Reaching Out to Hold the Diamond -->
+      <path d="M 526 458 C 570 486 610 494 654 484 C 684 478 692 522 654 538 C 602 558 552 542 520 508 Z" fill="#ffffff" ${LINE}/>
+
+      <!-- Extra Shiny Gem on Floor -->
       <polygon points="698,686 762,686 784,714 730,762 676,714" fill="#ffffff" ${THIN}/>
       <path d="M 676 714 L 784 714 M 730 686 L 730 762" fill="none" ${THIN}/>
     </svg>`
@@ -463,48 +615,64 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Crescent Moon and Cozy Stars -->
-      <path d="M 196 106 C 122 114 82 192 116 258 C 146 314 224 326 270 282 C 216 286 174 244 176 190 C 178 152 186 124 196 106 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 822 126 L 838 168 L 882 174 L 848 202 L 858 246 L 822 222 L 786 246 L 796 202 L 762 174 L 806 168 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 738 268 L 748 296 L 778 302 L 748 310 L 738 338 L 728 310 L 698 302 L 728 296 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 278 340 L 288 368 L 318 374 L 288 382 L 278 410 L 268 382 L 238 374 L 268 368 Z" fill="#ffffff" ${THIN}/>
+      <!-- Dreamy Crescent Moon & Hanging Stars -->
+      <path d="M 192 98 C 118 106 78 184 112 250 C 142 306 220 318 266 274 C 212 278 170 236 172 182 C 174 144 182 116 192 98 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 824 118 L 840 160 L 884 166 L 850 194 L 860 238 L 824 214 L 788 238 L 798 194 L 764 166 L 808 160 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 738 258 L 748 286 L 778 292 L 748 300 L 738 328 L 728 300 L 698 292 L 728 286 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 272 332 L 282 360 L 312 366 L 282 374 L 272 402 L 262 374 L 232 366 L 262 360 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Fluffy Clouds underneath -->
-      <path d="M 96 714 C 58 714 48 656 88 638 C 88 588 154 560 202 592 C 242 548 332 560 356 610 C 412 574 516 574 568 618 C 618 564 714 560 752 608 C 804 568 892 590 894 644 C 938 654 946 714 898 726 L 112 726 Z" fill="#ffffff" ${LINE}/>
+      <!-- Billowing Dream Clouds Underneath -->
+      <path d="M 86 720 C 48 720 40 660 80 642 C 80 590 148 560 198 594 C 242 548 332 560 356 610 C 414 574 518 574 570 618 C 620 564 716 560 756 608 C 808 568 898 590 900 646 C 944 656 952 720 904 732 L 102 732 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Curled Pillow Tail -->
-      <path d="M 720 554 C 796 544 854 494 844 436 C 836 394 788 394 786 430 C 784 454 806 462 798 486 C 790 508 754 516 714 514 Z" fill="#ffffff" ${LINE}/>
+      <!-- Soft Curled Plush Pillow Tail -->
+      <path d="M 738 552 C 814 546 876 494 866 434 C 858 392 808 392 804 428 C 802 452 826 460 816 484 C 808 508 770 516 728 512 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Corner Pillow Paws / Tassels -->
-      <ellipse cx="268" cy="618" rx="48" ry="34" transform="rotate(-24 268 618)" fill="#ffffff" ${LINE}/>
-      <ellipse cx="732" cy="618" rx="48" ry="34" transform="rotate(24 732 618)" fill="#ffffff" ${LINE}/>
+      <!-- Fluffy Corner Tassels / Plush Paws at All 4 Pillow Corners! -->
+      <path d="M 244 334 C 198 326 172 292 194 268 C 216 244 256 268 274 308 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 756 334 C 802 326 828 292 806 268 C 784 244 744 268 726 308 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 248 580 C 198 588 172 624 196 650 C 220 676 268 648 286 606 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 752 580 C 802 588 828 624 804 650 C 780 676 732 648 714 606 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Pointy Cat Ears on top of Pillow Cat -->
-      <path d="M 326 276 L 288 134 L 424 218 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 340 250 L 318 174 L 394 222 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 674 276 L 712 134 L 576 218 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 660 250 L 682 174 L 606 222 Z" fill="#ffffff" ${THIN}/>
+      <!-- Ruffled / Scalloped Pillow Trim around the Plush Horizontal Cushion -->
+      <path d="M 232 332 C 204 374 222 414 206 456 C 194 498 220 538 234 584
+               C 298 630 374 622 426 634 C 474 646 526 646 574 634 C 626 622 702 630 766 584
+               C 780 538 806 498 794 456 C 778 414 796 374 768 332
+               C 706 290 632 298 580 288 C 528 278 472 278 420 288 C 368 298 294 290 232 332 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Plump Chubby Pillow Body -->
-      <path d="M 276 286 Q 500 226 724 286 C 774 376 774 514 724 606 Q 500 662 276 606 C 226 514 226 376 276 286 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cute Tiny Cat Ears perched on Top of Pillow -->
+      <path d="M 384 308 L 362 198 L 456 274 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 394 288 L 382 230 L 434 272 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 616 308 L 638 198 L 544 274 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 606 288 L 618 230 L 566 272 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Rainbow Patchwork Quilt Bands across body (clean edge-to-edge arcs) -->
-      <path d="M 244 476 Q 500 526 756 476" fill="none" ${THIN}/>
-      <path d="M 252 544 Q 500 594 748 544" fill="none" ${THIN}/>
-      <path d="M 382 496 L 372 624 M 618 496 L 628 624" fill="none" ${THIN}/>
+      <!-- Soft Squishy Horizontal Throw-Pillow Body (indented curved plush sides & pinched corners!) -->
+      <path d="M 250 320
+               Q 500 280 750 320
+               Q 728 456 750 594
+               Q 500 628 250 594
+               Q 272 456 250 320 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Heart Quilt Patch in Center -->
-      <path d="M 464 548 C 464 526 494 522 500 542 C 506 522 536 526 536 548 C 536 574 500 598 500 598 C 500 598 464 574 464 548 Z" fill="#ffffff" ${THIN}/>
+      <!-- Soft Quilted Patchwork Stripes curving gently with the cushion -->
+      <path d="M 260 492 Q 500 528 740 492" fill="none" ${THIN}/>
+      <path d="M 256 548 Q 500 584 744 548" fill="none" ${THIN}/>
+      <path d="M 384 508 L 378 606 M 616 508 L 622 606" fill="none" ${THIN}/>
 
-      <!-- Sleepy Happy Cat Face -->
-      <ellipse cx="378" cy="404" rx="28" ry="18" fill="#ffffff" ${THIN}/>
-      <ellipse cx="622" cy="404" rx="28" ry="18" fill="#ffffff" ${THIN}/>
-      <path d="M 392 362 Q 428 330 464 362" fill="none" stroke="#2b2236" stroke-width="10" stroke-linecap="round"/>
-      <path d="M 536 362 Q 572 330 608 362" fill="none" stroke="#2b2236" stroke-width="10" stroke-linecap="round"/>
-      <path d="M 396 346 L 382 334 M 604 346 L 618 334" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
-      <polygon points="482,388 518,388 500,408" fill="#ffffff" ${THIN}/>
-      <path d="M 468 424 Q 484 442 500 424 Q 516 442 532 424" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <path d="M 282 372 L 336 382 M 278 408 L 334 408 M 718 372 L 664 382 M 722 408 L 666 408" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <!-- Sweet Heart Pillow Patch -->
+      <path d="M 466 544 C 466 524 494 520 500 538 C 506 520 534 524 534 544 C 534 568 500 590 500 590 C 500 590 466 568 466 544 Z" fill="#ffffff" ${THIN}/>
+
+      <!-- Sweet Sleepy Half-Closed Smiling Eyelids & Serene Face -->
+      <ellipse cx="368" cy="430" rx="28" ry="16" fill="#ffffff" ${THIN}/>
+      <ellipse cx="632" cy="430" rx="28" ry="16" fill="#ffffff" ${THIN}/>
+      <!-- Downward-curving peaceful sleeping smile eyelids + cute lashes -->
+      <path d="M 386 382 Q 424 414 462 382" fill="none" stroke="#2b2236" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 394 392 L 380 404 M 414 398 L 406 412" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 538 382 Q 576 414 614 382" fill="none" stroke="#2b2236" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 606 392 L 620 404 M 586 398 L 594 412" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Tiny Cat Nose, Cozy Smile & Whiskers -->
+      <polygon points="484,412 516,412 500,430" fill="#ffffff" ${THIN}/>
+      <path d="M 470 444 Q 485 462 500 444 Q 515 462 530 444" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 294 396 L 344 404 M 290 428 L 342 428 M 706 396 L 656 404 M 710 428 L 658 428" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
     </svg>`
   },
 
@@ -517,78 +685,105 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Floating chunky musical notes & stars -->
+      <!-- Floating Music Notes & Sparkles -->
       <g>
-        <path d="M 150 282 L 150 156 L 236 132 L 236 258 L 210 258 L 210 172 L 176 182 L 176 282 Z" fill="#ffffff" ${LINE}/>
-        <ellipse cx="144" cy="288" rx="32" ry="22" transform="rotate(-18 144 288)" fill="#ffffff" ${LINE}/>
-        <ellipse cx="212" cy="264" rx="32" ry="22" transform="rotate(-18 212 264)" fill="#ffffff" ${LINE}/>
+        <path d="M 134 268 L 134 146 L 218 122 L 218 244 L 194 244 L 194 162 L 158 172 L 158 268 Z" fill="#ffffff" ${LINE}/>
+        <ellipse cx="128" cy="274" rx="30" ry="20" transform="rotate(-18 128 274)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="194" cy="250" rx="30" ry="20" transform="rotate(-18 194 250)" fill="#ffffff" ${LINE}/>
       </g>
       <g>
-        <path d="M 812 250 L 812 128 L 882 148 L 882 184 L 838 172 L 838 250 Z" fill="#ffffff" ${LINE}/>
-        <ellipse cx="806" cy="256" rx="32" ry="22" transform="rotate(-18 806 256)" fill="#ffffff" ${LINE}/>
+        <path d="M 822 238 L 822 120 L 890 140 L 890 174 L 846 162 L 846 238 Z" fill="#ffffff" ${LINE}/>
+        <ellipse cx="816" cy="244" rx="30" ry="20" transform="rotate(-18 816 244)" fill="#ffffff" ${LINE}/>
       </g>
-      <path d="M 152 384 L 164 414 L 196 420 L 164 430 L 152 460 L 140 430 L 108 420 L 140 414 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 856 356 L 868 386 L 900 392 L 868 402 L 856 432 L 844 402 L 812 392 L 844 386 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 122 362 L 132 390 L 162 396 L 132 406 L 122 434 L 112 406 L 82 396 L 112 390 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 884 334 L 894 362 L 924 368 L 894 378 L 884 406 L 874 378 L 844 368 L 874 362 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Hoodie Torso behind DJ Deck -->
-      <path d="M 336 422 C 304 468 290 524 290 564 L 710 564 C 710 524 696 468 664 422 Z" fill="#ffffff" ${LINE}/>
+      <!-- Oversized Hoodie Torso -->
+      <path d="M 358 408 C 330 452 318 506 318 552 L 682 552 C 682 506 670 452 642 408 Z" fill="#ffffff" ${LINE}/>
+      <!-- Hoodie Kangaroo Pocket -->
+      <path d="M 412 490 L 588 490 L 606 544 L 394 544 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Big Hoodie Collar and Drawstrings -->
-      <path d="M 366 410 Q 500 468 634 410 L 626 456 Q 500 508 374 456 Z" fill="#ffffff" ${LINE}/>
-      <rect x="444" y="458" width="18" height="72" rx="9" fill="#ffffff" ${THIN}/>
-      <circle cx="453" cy="534" r="14" fill="#ffffff" ${THIN}/>
-      <rect x="538" y="458" width="18" height="72" rx="9" fill="#ffffff" ${THIN}/>
-      <circle cx="547" cy="534" r="14" fill="#ffffff" ${THIN}/>
+      <!-- Iconic Long Wavy Stretchy Noodle Arms looping wide out & curving onto the records! -->
+      <!-- Left Long Wavy Stretchy Noodle Arm -->
+      <path d="M 352 434
+               C 292 386 218 396 186 446
+               C 150 502 104 510 108 566
+               C 112 624 198 634 272 596
+               L 262 560
+               C 202 588 148 584 146 558
+               C 144 532 184 518 218 468
+               C 242 432 292 430 342 474 Z" fill="#ffffff" ${LINE}/>
+      <!-- Right Long Wavy Stretchy Noodle Arm -->
+      <path d="M 648 434
+               C 708 386 782 396 814 446
+               C 850 502 896 510 892 566
+               C 888 624 802 634 728 596
+               L 738 560
+               C 798 588 852 584 854 558
+               C 856 532 816 518 782 468
+               C 758 432 708 430 658 474 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Big Headphones Arch over Hoodie -->
-      <path d="M 318 292 C 314 114 686 114 682 292 L 648 292 C 648 156 352 156 352 292 Z" fill="#ffffff" ${LINE}/>
+      <!-- Hoodie Collar & Cute Dangling Drawstrings -->
+      <path d="M 378 398 Q 500 456 622 398 L 614 442 Q 500 496 386 442 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 448 446 C 444 476 456 498 448 524" fill="none" ${LINE}/>
+      <circle cx="448" cy="532" r="12" fill="#ffffff" ${THIN}/>
+      <path d="M 552 446 C 556 476 544 498 552 524" fill="none" ${LINE}/>
+      <circle cx="552" cy="532" r="12" fill="#ffffff" ${THIN}/>
 
-      <!-- Hoodie Cat Ears -->
-      <path d="M 366 244 L 344 128 L 444 192 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 378 224 L 366 164 L 422 198 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 634 244 L 656 128 L 556 192 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 622 224 L 634 164 L 578 198 Z" fill="#ffffff" ${THIN}/>
+      <!-- Oversized Hoodie Pulled UP Over Head with Cat-Ear Hood Points! -->
+      <path d="M 332 308
+               C 324 226 352 174 360 112
+               L 436 164
+               Q 500 148 564 164
+               L 640 112
+               C 648 174 676 226 668 308
+               C 664 384 600 434 500 434
+               C 400 434 336 384 332 308 Z" fill="#ffffff" ${LINE}/>
+      <!-- Inner Ear Hood Stitching -->
+      <path d="M 368 192 L 372 144 L 418 176 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 632 192 L 628 144 L 582 176 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Hoodie Outer Frame & Cat Head -->
-      <ellipse cx="500" cy="306" rx="164" ry="136" fill="#ffffff" ${LINE}/>
-      <ellipse cx="500" cy="316" rx="134" ry="110" fill="#ffffff" ${LINE}/>
+      <!-- Cat Face Opening Inside Hoodie -->
+      <ellipse cx="500" cy="306" rx="126" ry="104" fill="#ffffff" ${LINE}/>
 
-      <!-- Big Padded DJ Headphone Cups -->
-      <rect x="292" y="254" width="60" height="114" rx="28" fill="#ffffff" ${LINE}/>
-      <circle cx="322" cy="311" r="16" fill="#ffffff" ${THIN}/>
-      <rect x="648" y="254" width="60" height="114" rx="28" fill="#ffffff" ${LINE}/>
-      <circle cx="678" cy="311" r="16" fill="#ffffff" ${THIN}/>
+      <!-- Groovy Laid-Back Eyes, Nose, Whiskers & Iconic Single Tiny Fang Grin! -->
+      <path d="M 420 274 Q 448 260 474 274" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 526 274 Q 552 260 580 274" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="448" cy="296" rx="18" ry="20" fill="#2b2236"/>
+      <circle cx="442" cy="288" r="6" fill="#ffffff"/>
+      <ellipse cx="552" cy="296" rx="18" ry="20" fill="#2b2236"/>
+      <circle cx="546" cy="288" r="6" fill="#ffffff"/>
+      <ellipse cx="412" cy="336" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+      <ellipse cx="588" cy="336" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+      <polygon points="484,318 516,318 500,336" fill="#ffffff" ${THIN}/>
+      <!-- Big Mischievous Grin with Single Tiny Fang! -->
+      <path d="M 454 348 Q 500 392 546 348 Q 500 362 454 348 Z" fill="#ffffff" ${THIN}/>
+      <polygon points="516,356 534,354 526,376" fill="#ffffff" stroke="#2b2236" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M 358 308 L 396 316 M 356 336 L 394 336 M 642 308 L 604 316 M 644 336 L 606 336" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
 
-      <!-- Groovy Catnip Face -->
-      <ellipse cx="412" cy="346" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="588" cy="346" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="448" cy="308" rx="16" ry="20" fill="#2b2236"/>
-      <circle cx="442" cy="300" r="6" fill="#ffffff"/>
-      <ellipse cx="552" cy="308" rx="16" ry="20" fill="#2b2236"/>
-      <circle cx="546" cy="300" r="6" fill="#ffffff"/>
-      <polygon points="484,332 516,332 500,350" fill="#ffffff" ${THIN}/>
-      <path d="M 464 362 Q 500 398 536 362 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 358 318 L 394 326 M 356 346 L 392 346 M 642 318 L 606 326 M 644 346 L 608 346" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
-
-      <!-- Big Turntable DJ Deck -->
-      <rect x="148" y="544" width="704" height="202" rx="28" fill="#ffffff" ${LINE}/>
-      <rect x="176" y="572" width="648" height="146" rx="18" fill="#ffffff" ${THIN}/>
+      <!-- Funky Cat-Shaped Turntable DJ Deck -->
+      <path d="M 204 548 L 194 494 L 254 534 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 796 548 L 806 494 L 746 534 Z" fill="#ffffff" ${LINE}/>
+      <rect x="148" y="536" width="704" height="214" rx="30" fill="#ffffff" ${LINE}/>
+      <rect x="176" y="564" width="648" height="158" rx="20" fill="#ffffff" ${THIN}/>
 
       <!-- Left & Right Vinyl Turntables -->
-      <circle cx="312" cy="645" r="80" fill="#ffffff" ${LINE}/>
-      <circle cx="312" cy="645" r="32" fill="#ffffff" ${THIN}/>
-      <circle cx="688" cy="645" r="80" fill="#ffffff" ${LINE}/>
-      <circle cx="688" cy="645" r="32" fill="#ffffff" ${THIN}/>
+      <circle cx="312" cy="642" r="82" fill="#ffffff" ${LINE}/>
+      <circle cx="312" cy="642" r="56" fill="none" stroke="#2b2236" stroke-width="5"/>
+      <circle cx="312" cy="642" r="28" fill="#ffffff" ${THIN}/>
+      <circle cx="688" cy="642" r="82" fill="#ffffff" ${LINE}/>
+      <circle cx="688" cy="642" r="56" fill="none" stroke="#2b2236" stroke-width="5"/>
+      <circle cx="688" cy="642" r="28" fill="#ffffff" ${THIN}/>
 
-      <!-- Center Mixer Controls & Star Badge -->
-      <rect x="434" y="592" width="132" height="106" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="454" y="612" width="24" height="66" rx="10" fill="#ffffff" ${THIN}/>
-      <rect x="522" y="612" width="24" height="66" rx="10" fill="#ffffff" ${THIN}/>
-      <circle cx="500" cy="645" r="14" fill="#ffffff" ${THIN}/>
+      <!-- Center Mixer Controls -->
+      <rect x="434" y="586" width="132" height="112" rx="14" fill="#ffffff" ${THIN}/>
+      <rect x="454" y="608" width="22" height="68" rx="9" fill="#ffffff" ${THIN}/>
+      <rect x="524" y="608" width="22" height="68" rx="9" fill="#ffffff" ${THIN}/>
+      <circle cx="500" cy="642" r="14" fill="#ffffff" ${THIN}/>
 
-      <!-- DJ Paws spinning the turntables -->
-      <ellipse cx="348" cy="568" rx="44" ry="28" fill="#ffffff" ${LINE}/>
-      <ellipse cx="652" cy="568" rx="44" ry="28" fill="#ffffff" ${LINE}/>
+      <!-- Stretchy Noodle Paws Spinning the Vinyls! -->
+      <ellipse cx="294" cy="580" rx="44" ry="26" transform="rotate(14 294 580)" fill="#ffffff" ${LINE}/>
+      <ellipse cx="706" cy="580" rx="44" ry="26" transform="rotate(-14 706 580)" fill="#ffffff" ${LINE}/>
     </svg>`
   },
 
@@ -601,47 +796,55 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Rolling magical garden hill -->
-      <path d="M -10 676 Q 250 634 500 670 Q 750 706 1010 662 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Rolling Magical Garden Hill -->
+      <path d="M -10 680 Q 250 640 500 676 Q 750 710 1010 666 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Sparkles -->
-      <path d="M 156 156 L 168 188 L 200 194 L 168 204 L 156 236 L 144 204 L 112 194 L 144 188 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 848 164 L 860 196 L 892 202 L 860 212 L 848 244 L 836 212 L 804 202 L 836 196 Z" fill="#ffffff" ${THIN}/>
+      <!-- Magic Sparkles -->
+      <path d="M 152 152 L 164 184 L 196 190 L 164 200 L 152 232 L 140 200 L 108 190 L 140 184 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 852 158 L 864 190 L 896 196 L 864 206 L 852 238 L 840 206 L 808 196 L 840 190 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Giant Butterfly Fairy Wings -->
-      <path d="M 442 436 C 350 284 182 260 172 362 C 164 434 256 488 378 486 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="276" cy="390" rx="46" ry="34" transform="rotate(-18 276 390)" fill="#ffffff" ${THIN}/>
-      <path d="M 432 478 C 330 476 232 532 258 604 C 280 658 376 628 434 548 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="328" cy="560" r="24" fill="#ffffff" ${THIN}/>
+      <!-- Delicate Veined Butterfly Wings -->
+      <!-- Left Wings -->
+      <path d="M 446 432 C 350 278 180 256 172 358 C 166 432 258 486 382 484 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 414 446 Q 312 372 204 344 M 404 466 Q 312 436 226 426" fill="none" ${THIN}/>
+      <ellipse cx="268" cy="390" rx="34" ry="24" transform="rotate(-18 268 390)" fill="#ffffff" ${THIN}/>
+      <path d="M 434 476 C 334 476 238 530 264 600 C 284 654 378 624 436 546 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="330" cy="558" r="22" fill="#ffffff" ${THIN}/>
 
-      <path d="M 558 436 C 650 284 818 260 828 362 C 836 434 744 488 622 486 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="724" cy="390" rx="46" ry="34" transform="rotate(18 724 390)" fill="#ffffff" ${THIN}/>
-      <path d="M 568 478 C 670 476 768 532 742 604 C 720 658 624 628 566 548 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="672" cy="560" r="24" fill="#ffffff" ${THIN}/>
+      <!-- Right Wings -->
+      <path d="M 554 432 C 650 278 820 256 828 358 C 834 432 742 486 618 484 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 586 446 Q 688 372 796 344 M 596 466 Q 688 436 774 426" fill="none" ${THIN}/>
+      <ellipse cx="732" cy="390" rx="34" ry="24" transform="rotate(18 732 390)" fill="#ffffff" ${THIN}/>
+      <path d="M 566 476 C 666 476 762 530 736 600 C 716 654 622 624 564 546 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="670" cy="558" r="22" fill="#ffffff" ${THIN}/>
 
-      <!-- Fairy Legs & Shoes -->
-      <path d="M 454 584 L 444 654 C 442 674 484 674 484 654 L 490 584 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 510 584 L 516 654 C 516 674 558 674 556 654 L 546 584 Z" fill="#ffffff" ${LINE}/>
+      <!-- Fairy Legs & Petal Slippers -->
+      <path d="M 456 584 L 444 658 C 442 678 484 678 484 658 L 490 584 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 510 584 L 516 658 C 516 678 558 678 556 658 L 544 584 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Flower Petal Fairy Dress -->
-      <path d="M 436 410 L 564 410 L 626 576 Q 574 612 544 574 Q 500 620 456 574 Q 426 612 374 576 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 456 574 L 474 456 M 544 574 L 526 456" fill="none" ${THIN}/>
-      <!-- Leafy Neck Collar -->
-      <path d="M 418 408 Q 458 454 500 422 Q 542 454 582 408 L 558 394 L 442 394 Z" fill="#ffffff" ${LINE}/>
+      <!-- Layered Leaf-and-Blossom Petal Dress -->
+      <path d="M 436 410 L 564 410 L 628 574 Q 582 612 552 570 Q 526 618 500 578 Q 474 618 448 570 Q 418 612 372 574 Z" fill="#ffffff" ${LINE}/>
+      <!-- Layered Upper Petal Peplum -->
+      <path d="M 432 456 Q 466 512 500 472 Q 534 512 568 456 L 562 414 L 438 414 Z" fill="#ffffff" ${LINE}/>
+      <!-- Scalloped Leaf Neck Collar -->
+      <path d="M 412 406 Q 456 452 500 418 Q 544 452 588 406 L 560 392 L 440 392 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Arms (right holding watering can) -->
-      <path d="M 436 428 C 378 446 346 482 368 504 C 386 520 416 492 442 466 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 564 428 C 622 446 664 474 696 472 C 718 470 718 508 686 510 C 642 512 596 492 558 464 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cute Arms (Right Holding Flower Watering Can) -->
+      <path d="M 436 426 C 378 444 348 482 370 504 C 388 520 418 490 442 464 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 564 426 C 622 444 662 472 694 470 C 716 468 716 506 684 508 C 642 510 596 490 558 462 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Watering Can and Water Drops -->
+      <!-- Cute Flower Watering Can Pouring Water Drops -->
       <g>
-        <path d="M 672 474 C 650 452 660 414 696 420 L 708 462 Z" fill="#ffffff" ${LINE}/>
-        <rect x="692" y="454" width="96" height="84" rx="16" fill="#ffffff" ${LINE}/>
-        <path d="M 788 494 L 848 450 L 866 474 L 788 524 Z" fill="#ffffff" ${LINE}/>
-        <ellipse cx="860" cy="458" rx="14" ry="22" transform="rotate(-34 860 458)" fill="#ffffff" ${THIN}/>
-        <path d="M 720 492 C 720 480 738 478 740 488 C 742 478 760 480 760 492 C 760 506 740 518 740 518 C 740 518 720 506 720 492 Z" fill="#ffffff" ${THIN}/>
-        <path d="M 886 512 C 886 512 902 536 886 544 C 870 536 886 512 886 512 Z" fill="#ffffff" ${THIN}/>
-        <path d="M 862 556 C 862 556 878 580 862 588 C 846 580 862 556 862 556 Z" fill="#ffffff" ${THIN}/>
+        <path d="M 672 472 C 650 450 660 412 696 418 L 708 460 Z" fill="#ffffff" ${LINE}/>
+        <rect x="692" y="452" width="96" height="84" rx="18" fill="#ffffff" ${LINE}/>
+        <path d="M 788 492 L 848 448 L 866 472 L 788 522 Z" fill="#ffffff" ${LINE}/>
+        <ellipse cx="860" cy="456" rx="14" ry="22" transform="rotate(-34 860 456)" fill="#ffffff" ${THIN}/>
+        <!-- Daisy Emblem on Can -->
+        <circle cx="740" cy="494" r="18" fill="#ffffff" ${THIN}/>
+        <circle cx="740" cy="494" r="7" fill="#ffffff" ${THIN}/>
+        <!-- Falling Water Drops -->
+        <path d="M 886 506 C 886 506 902 530 886 538 C 870 530 886 506 886 506 Z" fill="#ffffff" ${THIN}/>
+        <path d="M 862 552 C 862 552 878 576 862 584 C 846 576 862 552 862 552 Z" fill="#ffffff" ${THIN}/>
       </g>
 
       <!-- Pointy Cat Ears -->
@@ -653,41 +856,50 @@ export const GABBY_PAGES = [
       <!-- Kitty Fairy Head -->
       <ellipse cx="500" cy="296" rx="142" ry="116" fill="#ffffff" ${LINE}/>
 
-      <!-- Leafy Flower Crown -->
-      <path d="M 398 206 C 384 166 432 146 456 184 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 602 206 C 616 166 568 146 544 184 Z" fill="#ffffff" ${THIN}/>
-      <circle cx="446" cy="186" r="24" fill="#ffffff" ${LINE}/>
-      <circle cx="554" cy="186" r="24" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="166" r="30" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="166" r="12" fill="#ffffff" ${THIN}/>
+      <!-- Delicate Floral Headband Crown -->
+      <path d="M 384 218 Q 500 184 616 218" fill="none" ${LINE}/>
+      <path d="M 402 204 C 386 168 430 150 454 186 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 598 204 C 614 168 570 150 546 186 Z" fill="#ffffff" ${THIN}/>
+      <circle cx="446" cy="192" r="22" fill="#ffffff" ${LINE}/>
+      <circle cx="554" cy="192" r="22" fill="#ffffff" ${LINE}/>
+      <circle cx="500" cy="172" r="28" fill="#ffffff" ${LINE}/>
+      <circle cx="500" cy="172" r="11" fill="#ffffff" ${THIN}/>
 
-      <!-- Sweet Fairy Face -->
-      <ellipse cx="412" cy="328" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="588" cy="328" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="448" cy="292" rx="16" ry="20" fill="#2b2236"/>
-      <circle cx="442" cy="284" r="6" fill="#ffffff"/>
-      <ellipse cx="552" cy="292" rx="16" ry="20" fill="#2b2236"/>
-      <circle cx="546" cy="284" r="6" fill="#ffffff"/>
-      <polygon points="484,316 516,316 500,334" fill="#ffffff" ${THIN}/>
+      <!-- Sweet Fairy Face with Lashes -->
+      <ellipse cx="412" cy="332" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <ellipse cx="588" cy="332" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <ellipse cx="448" cy="294" rx="22" ry="24" fill="#ffffff" ${THIN}/>
+      <ellipse cx="450" cy="296" rx="14" ry="18" fill="#2b2236"/>
+      <circle cx="444" cy="288" r="6" fill="#ffffff"/>
+      <path d="M 426 282 L 412 272" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+
+      <ellipse cx="552" cy="294" rx="22" ry="24" fill="#ffffff" ${THIN}/>
+      <ellipse cx="550" cy="296" rx="14" ry="18" fill="#2b2236"/>
+      <circle cx="544" cy="288" r="6" fill="#ffffff"/>
+      <path d="M 574 282 L 588 272" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+
+      <polygon points="484,318 516,318 500,336" fill="#ffffff" ${THIN}/>
       <path d="M 472 348 Q 486 364 500 348 Q 514 364 528 348" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
-      <path d="M 342 302 L 386 310 M 338 330 L 384 332 M 658 302 L 614 310 M 662 330 L 616 332" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 342 304 L 386 312 M 338 332 L 384 334 M 658 304 L 614 312 M 662 332 L 616 334" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
 
-      <!-- Blooming Garden Flowers -->
+      <!-- Giant Blooming Garden Flowers -->
       <g>
-        <path d="M 150 670 L 150 756" fill="none" ${LINE}/>
-        <circle cx="122" cy="654" r="24" fill="#ffffff" ${LINE}/>
-        <circle cx="178" cy="654" r="24" fill="#ffffff" ${LINE}/>
-        <circle cx="150" cy="626" r="24" fill="#ffffff" ${LINE}/>
-        <circle cx="150" cy="682" r="24" fill="#ffffff" ${LINE}/>
-        <circle cx="150" cy="654" r="18" fill="#ffffff" ${THIN}/>
+        <path d="M 142 660 L 142 758" fill="none" ${LINE}/>
+        <path d="M 142 718 C 96 704 88 666 126 672 C 142 676 148 698 142 718 Z" fill="#ffffff" ${THIN}/>
+        <circle cx="106" cy="642" r="28" fill="#ffffff" ${LINE}/>
+        <circle cx="178" cy="642" r="28" fill="#ffffff" ${LINE}/>
+        <circle cx="142" cy="606" r="28" fill="#ffffff" ${LINE}/>
+        <circle cx="142" cy="678" r="28" fill="#ffffff" ${LINE}/>
+        <circle cx="142" cy="642" r="22" fill="#ffffff" ${THIN}/>
       </g>
       <g>
-        <path d="M 852 670 L 852 756" fill="none" ${LINE}/>
-        <circle cx="824" cy="654" r="24" fill="#ffffff" ${LINE}/>
-        <circle cx="880" cy="654" r="24" fill="#ffffff" ${LINE}/>
-        <circle cx="852" cy="626" r="24" fill="#ffffff" ${LINE}/>
-        <circle cx="852" cy="682" r="24" fill="#ffffff" ${LINE}/>
-        <circle cx="852" cy="654" r="18" fill="#ffffff" ${THIN}/>
+        <path d="M 858 660 L 858 758" fill="none" ${LINE}/>
+        <path d="M 858 718 C 904 704 912 666 874 672 C 858 676 852 698 858 718 Z" fill="#ffffff" ${THIN}/>
+        <circle cx="822" cy="642" r="28" fill="#ffffff" ${LINE}/>
+        <circle cx="894" cy="642" r="28" fill="#ffffff" ${LINE}/>
+        <circle cx="858" cy="606" r="28" fill="#ffffff" ${LINE}/>
+        <circle cx="858" cy="678" r="28" fill="#ffffff" ${LINE}/>
+        <circle cx="858" cy="642" r="22" fill="#ffffff" ${THIN}/>
       </g>
     </svg>`
   },
@@ -701,25 +913,20 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Floating paper stars & craft hearts -->
-      <path d="M 156 176 L 172 218 L 216 224 L 182 252 L 192 296 L 156 272 L 120 296 L 130 252 L 96 224 L 140 218 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 838 176 L 854 218 L 898 224 L 864 252 L 874 296 L 838 272 L 802 296 L 812 252 L 778 224 L 822 218 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 122 528 C 122 506 154 502 160 522 C 166 502 198 506 198 528 C 198 554 160 578 160 578 C 160 578 122 554 122 528 Z" fill="#ffffff" ${THIN}/>
+      <!-- Floating Craft Stars & Hearts -->
+      <path d="M 152 172 L 168 214 L 212 220 L 178 248 L 188 292 L 152 268 L 116 292 L 126 248 L 92 220 L 136 214 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 844 172 L 860 214 L 904 220 L 870 248 L 880 292 L 844 268 L 808 292 L 818 248 L 784 220 L 828 214 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 118 534 C 118 512 150 508 156 528 C 162 508 194 512 194 534 C 194 560 156 584 156 584 C 156 584 118 560 118 534 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Craft table surface -->
-      <path d="M -10 704 L 1010 704 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Craft Table Surface -->
+      <path d="M -10 708 L 1010 708 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Craft Arms holding Paintbrush & Scissors -->
-      <!-- Left arm + big paintbrush -->
-      <path d="M 358 518 C 296 510 256 476 238 434 L 284 416 C 300 450 326 472 366 474 Z" fill="#ffffff" ${LINE}/>
-      <g>
-        <path d="M 218 452 L 266 474 L 222 568 L 196 556 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 232 422 L 278 444 L 266 474 L 218 452 Z" fill="#ffffff" ${THIN}/>
-        <path d="M 232 422 C 218 380 254 338 286 346 C 306 382 292 418 278 444 Z" fill="#ffffff" ${LINE}/>
-      </g>
+      <!-- Left Craft Arm Holding Giant Craft Star -->
+      <path d="M 358 518 C 292 512 246 480 226 436 L 272 418 C 288 452 322 474 366 476 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 198 332 L 216 378 L 264 384 L 226 416 L 236 464 L 198 438 L 160 464 L 170 416 L 132 384 L 180 378 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Right arm + kid-safe craft scissors -->
-      <path d="M 642 518 C 704 510 744 476 762 434 L 716 416 C 700 450 674 472 634 474 Z" fill="#ffffff" ${LINE}/>
+      <!-- Right Craft Arm Holding Chunky Kid Scissors -->
+      <path d="M 642 518 C 704 512 746 480 764 436 L 718 418 C 702 452 674 474 634 476 Z" fill="#ffffff" ${LINE}/>
       <g>
         <path d="M 738 438 L 814 342 L 832 362 L 764 452 Z" fill="#ffffff" ${LINE}/>
         <path d="M 756 446 L 866 416 L 866 442 L 758 470 Z" fill="#ffffff" ${LINE}/>
@@ -730,50 +937,55 @@ export const GABBY_PAGES = [
       </g>
 
       <!-- Little Cardboard Legs -->
-      <rect x="406" y="650" width="66" height="66" rx="18" fill="#ffffff" ${LINE}/>
-      <rect x="528" y="650" width="66" height="66" rx="18" fill="#ffffff" ${LINE}/>
+      <rect x="406" y="654" width="66" height="64" rx="18" fill="#ffffff" ${LINE}/>
+      <rect x="528" y="654" width="66" height="64" rx="18" fill="#ffffff" ${LINE}/>
 
-      <!-- Cardboard Box Body -->
-      <rect x="358" y="446" width="284" height="218" rx="22" fill="#ffffff" ${LINE}/>
-      <!-- Cute Craft Pocket / Heart Sticker on Box -->
-      <path d="M 358 510 L 642 510" fill="none" ${THIN}/>
-      <path d="M 454 560 C 454 534 492 530 500 554 C 508 530 546 534 546 560 C 546 592 500 624 500 624 C 500 624 454 592 454 560 Z" fill="#ffffff" ${LINE}/>
+      <!-- Open-Flap Cardboard Craft Box Body -->
+      <rect x="358" y="450" width="284" height="218" rx="18" fill="#ffffff" ${LINE}/>
+      <!-- Open Side Cardboard Flaps sticking out -->
+      <path d="M 358 450 L 306 492 L 358 524 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 642 450 L 694 492 L 642 524 Z" fill="#ffffff" ${LINE}/>
+      <!-- Craft Heart Patch on Front of Box -->
+      <path d="M 454 562 C 454 536 492 532 500 556 C 508 532 546 536 546 562 C 546 594 500 624 500 624 C 500 624 454 594 454 562 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Side Box Collar Flaps -->
-      <path d="M 358 446 L 316 488 L 358 514 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 642 446 L 684 488 L 642 514 Z" fill="#ffffff" ${LINE}/>
+      <!-- Scalloped Ruffled Paper Collar around Neck! -->
+      <path d="M 342 454 Q 376 494 412 466 Q 456 504 500 472 Q 544 504 588 466 Q 624 494 658 454 L 642 428 L 358 428 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Folded Cardboard Cat Ears -->
-      <path d="M 346 254 L 332 130 L 444 214 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 358 232 L 352 168 L 416 218 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 654 254 L 668 130 L 556 214 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 642 232 L 648 168 L 584 218 Z" fill="#ffffff" ${THIN}/>
+      <!-- Cutout Cardboard Cat Ears with Fold Creases -->
+      <path d="M 348 242 L 328 118 L 444 202 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 360 222 L 350 158 L 416 206 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 652 242 L 672 118 L 556 202 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 640 222 L 650 158 L 584 206 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Scalloped Paper Craft Hat -->
-      <path d="M 420 220 L 446 126 Q 500 108 554 126 L 580 220 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 412 222 Q 442 246 470 222 Q 500 246 530 222 Q 558 246 588 222 L 584 200 L 416 200 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="102" r="24" fill="#ffffff" ${LINE}/>
+      <!-- Open Top Craft Cup / Paper Hat -->
+      <path d="M 424 214 L 448 122 Q 500 104 552 122 L 576 214 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 416 216 Q 444 238 472 216 Q 500 238 528 216 Q 556 238 584 216 L 580 196 L 420 196 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="500" cy="98" r="22" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Square-Rounded Cardboard Box Head -->
-      <rect x="334" y="218" width="332" height="240" rx="42" fill="#ffffff" ${LINE}/>
+      <!-- Authentic Open-Flap Cardboard Box Head (with top box flaps!) -->
+      <path d="M 334 216 L 284 248 L 334 290 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 666 216 L 716 248 L 666 290 Z" fill="#ffffff" ${LINE}/>
+      <rect x="334" y="214" width="332" height="232" rx="28" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Button Eyes, Button Cheeks, Nose, Smile & Pipe-Cleaner Whiskers -->
-      <circle cx="430" cy="322" r="28" fill="#ffffff" ${LINE}/>
-      <circle cx="430" cy="322" r="14" fill="#2b2236"/>
-      <circle cx="424" cy="316" r="5" fill="#ffffff"/>
+      <!-- Big Adorable Expressive Eyes, Rosy Cheeks & Pipe-Cleaner Whiskers -->
+      <circle cx="430" cy="316" r="32" fill="#ffffff" ${LINE}/>
+      <circle cx="432" cy="318" r="18" fill="#2b2236"/>
+      <circle cx="424" cy="310" r="6" fill="#ffffff"/>
+      <circle cx="438" cy="326" r="3" fill="#ffffff"/>
 
-      <circle cx="570" cy="322" r="28" fill="#ffffff" ${LINE}/>
-      <circle cx="570" cy="322" r="14" fill="#2b2236"/>
-      <circle cx="564" cy="316" r="5" fill="#ffffff"/>
+      <circle cx="570" cy="316" r="32" fill="#ffffff" ${LINE}/>
+      <circle cx="568" cy="318" r="18" fill="#2b2236"/>
+      <circle cx="560" cy="310" r="6" fill="#ffffff"/>
+      <circle cx="574" cy="326" r="3" fill="#ffffff"/>
 
-      <circle cx="386" cy="378" r="20" fill="#ffffff" ${THIN}/>
-      <circle cx="614" cy="378" r="20" fill="#ffffff" ${THIN}/>
+      <circle cx="384" cy="374" r="20" fill="#ffffff" ${THIN}/>
+      <circle cx="616" cy="374" r="20" fill="#ffffff" ${THIN}/>
+      <polygon points="482,350 518,350 500,372" fill="#ffffff" ${THIN}/>
+      <path d="M 466 388 Q 484 408 500 388 Q 516 408 534 388" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
 
-      <polygon points="482,354 518,354 500,376" fill="#ffffff" ${THIN}/>
-      <path d="M 466 392 Q 484 412 500 392 Q 516 412 534 392" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-
-      <!-- Curly pipe-cleaner whiskers -->
-      <path d="M 334 338 Q 294 314 270 338 M 334 374 Q 294 396 268 374 M 666 338 Q 706 314 730 338 M 666 374 Q 706 396 732 374" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Curly Pipe-Cleaner Whiskers -->
+      <path d="M 334 334 Q 308 310 288 334 Q 268 358 248 334 M 334 374 Q 308 398 288 374 Q 268 350 248 374" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 666 334 Q 692 310 712 334 Q 732 358 752 334 M 666 374 Q 692 398 712 374 Q 732 350 752 374" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
     </svg>`
   },
 
@@ -787,69 +999,86 @@ export const GABBY_PAGES = [
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
       <!-- Race Track Road -->
-      <path d="M -10 660 Q 500 622 1010 660 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
-      <rect x="110" y="724" width="120" height="22" rx="11" fill="#ffffff" ${THIN}/>
-      <rect x="440" y="724" width="120" height="22" rx="11" fill="#ffffff" ${THIN}/>
-      <rect x="770" y="724" width="120" height="22" rx="11" fill="#ffffff" ${THIN}/>
+      <path d="M -10 664 Q 500 628 1010 664 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <rect x="108" y="726" width="122" height="22" rx="11" fill="#ffffff" ${THIN}/>
+      <rect x="440" y="726" width="122" height="22" rx="11" fill="#ffffff" ${THIN}/>
+      <rect x="772" y="726" width="122" height="22" rx="11" fill="#ffffff" ${THIN}/>
 
       <!-- Puffy Speed Clouds zooming behind -->
-      <path d="M 86 588 C 60 588 52 552 80 538 C 78 504 122 486 154 506 C 180 482 232 496 234 532 C 260 538 264 578 236 588 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 108 424 C 88 424 82 396 104 386 C 102 360 136 348 160 364 C 182 346 218 358 220 384 C 240 390 242 418 220 424 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 80 584 C 54 584 46 548 74 534 C 72 500 116 482 148 502 C 174 478 226 492 228 528 C 254 534 258 574 230 584 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Checkered Flag waving on right -->
-      <rect x="782" y="136" width="18" height="260" rx="9" fill="#ffffff" ${LINE}/>
-      <path d="M 800 144 Q 868 124 934 152 L 934 256 Q 868 228 800 248 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 845 138 L 845 242 M 890 140 L 890 244 M 800 196 Q 868 176 934 204" fill="none" ${THIN}/>
+      <!-- Crossed Checkered Racing Flags! -->
+      <g>
+        <rect x="794" y="136" width="16" height="260" rx="8" fill="#ffffff" ${LINE}/>
+        <path d="M 810 144 Q 874 126 938 154 L 938 256 Q 874 228 810 246 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 852 138 L 852 240 M 895 140 L 895 242 M 810 194 Q 874 176 938 204" fill="none" ${THIN}/>
+      </g>
+      <g>
+        <rect x="190" y="136" width="16" height="260" rx="8" fill="#ffffff" ${LINE}/>
+        <path d="M 190 144 Q 126 126 62 154 L 62 256 Q 126 228 190 246 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 148 138 L 148 240 M 105 140 L 105 242 M 190 194 Q 126 176 62 204" fill="none" ${THIN}/>
+      </g>
 
-      <!-- Sparkle stars -->
-      <path d="M 184 184 L 198 220 L 236 226 L 198 238 L 184 274 L 170 238 L 132 226 L 170 220 Z" fill="#ffffff" ${THIN}/>
+      <!-- Convertible Rear Seat Headrests & Sporty Spoiler peeking behind open convertible windshield -->
+      <path d="M 244 432 L 182 374 L 234 362 L 310 416 Z" fill="#ffffff" ${LINE}/>
+      <rect x="276" y="370" width="76" height="58" rx="22" fill="#ffffff" ${LINE}/>
+      <rect x="648" y="370" width="76" height="58" rx="22" fill="#ffffff" ${LINE}/>
 
-      <!-- Rear Race Spoiler -->
-      <path d="M 248 416 L 182 356 L 234 344 L 316 406 Z" fill="#ffffff" ${LINE}/>
+      <!-- Pointy Cat Ears Right on Top of the Convertible Windshield Frame! -->
+      <path d="M 356 322 L 326 184 L 448 262 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 370 298 L 352 224 L 422 268 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 644 322 L 674 184 L 552 262 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 630 298 L 648 224 L 578 268 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Pointy Cat Ears on Car Roof -->
-      <path d="M 358 318 L 328 182 L 450 256 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 372 294 L 354 222 L 424 264 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 642 318 L 672 182 L 550 256 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 628 294 L 646 222 L 576 264 Z" fill="#ffffff" ${THIN}/>
+      <!-- Curved Convertible Windshield Frame (open convertible look!) -->
+      <path d="M 304 426 C 324 294 402 258 500 258 C 598 258 676 294 696 426 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 334 422 C 350 320 416 290 500 290 C 584 290 650 320 666 422 Z" fill="#ffffff" ${LINE}/>
+      <!-- Big Expressive Eyes on Windshield with Cute Lashes -->
+      <ellipse cx="432" cy="364" rx="26" ry="30" fill="#ffffff" ${THIN}/>
+      <ellipse cx="434" cy="366" rx="16" ry="22" fill="#2b2236"/>
+      <circle cx="428" cy="356" r="7" fill="#ffffff"/>
+      <path d="M 406 346 L 390 334 M 414 338 L 404 324" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
 
-      <!-- Rounded Car Roof / Cabin -->
-      <path d="M 294 426 C 314 284 402 246 500 246 C 598 246 686 284 706 426 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="568" cy="364" rx="26" ry="30" fill="#ffffff" ${THIN}/>
+      <ellipse cx="566" cy="366" rx="16" ry="22" fill="#2b2236"/>
+      <circle cx="560" cy="356" r="7" fill="#ffffff"/>
+      <path d="M 594 346 L 610 334 M 586 338 L 596 324" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
 
-      <!-- Big Windshield with Kawaii Eyes -->
-      <path d="M 342 422 C 358 320 422 294 500 294 C 578 294 642 320 658 422 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="436" cy="364" rx="20" ry="26" fill="#2b2236"/>
-      <circle cx="429" cy="354" r="7" fill="#ffffff"/>
-      <ellipse cx="564" cy="364" rx="20" ry="26" fill="#2b2236"/>
-      <circle cx="557" cy="354" r="7" fill="#ffffff"/>
-      <path d="M 412 340 L 398 328 M 588 340 L 602 328" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <!-- Sleek Rounded Convertible Race Car Body -->
+      <path d="M 204 548 C 204 456 266 416 364 416 L 636 416 C 734 416 796 456 796 548 L 796 610 C 796 636 776 648 746 648 L 254 648 C 224 648 204 636 204 610 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Main Race Car Body -->
-      <path d="M 206 544 C 206 456 264 416 364 416 L 636 416 C 736 416 806 456 806 544 L 806 608 C 806 632 786 644 756 644 L 256 644 C 226 644 206 632 206 608 Z" fill="#ffffff" ${LINE}/>
+      <!-- Iconic Checkered Racing Stripe down the Hood! -->
+      <path d="M 446 416 L 554 416 L 566 502 L 434 502 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 500 416 L 500 502 M 442 458 L 558 458 M 472 416 L 466 502 M 528 416 L 534 502" fill="none" ${THIN}/>
 
-      <!-- Racing Stripes on Hood -->
-      <path d="M 442 416 L 424 644 L 474 644 L 484 416 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 516 416 L 526 644 L 576 644 L 558 416 Z" fill="#ffffff" ${THIN}/>
+      <!-- Big Glowing Round Headlights -->
+      <circle cx="294" cy="516" r="48" fill="#ffffff" ${LINE}/>
+      <circle cx="294" cy="516" r="24" fill="#ffffff" ${THIN}/>
+      <circle cx="706" cy="516" r="48" fill="#ffffff" ${LINE}/>
+      <circle cx="706" cy="516" r="24" fill="#ffffff" ${THIN}/>
 
-      <!-- Big Round Headlights -->
-      <circle cx="294" cy="512" r="46" fill="#ffffff" ${LINE}/>
-      <circle cx="294" cy="512" r="24" fill="#ffffff" ${THIN}/>
-      <circle cx="706" cy="512" r="46" fill="#ffffff" ${LINE}/>
-      <circle cx="706" cy="512" r="24" fill="#ffffff" ${THIN}/>
+      <!-- Cute Cat Nose, Big Smiling Grille & Whiskers -->
+      <polygon points="480,504 520,504 500,528" fill="#ffffff" ${THIN}/>
+      <path d="M 424 552 Q 500 606 576 552 Q 500 572 424 552 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 358 522 L 408 528 M 356 550 L 406 550 M 642 522 L 592 528 M 644 550 L 594 550" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
 
-      <!-- Cute Cat Nose, Bumper Smile & Whiskers -->
-      <polygon points="480,492 520,492 500,516" fill="#ffffff" ${THIN}/>
-      <path d="M 426 546 Q 500 598 574 546 Q 500 564 426 546 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 358 516 L 406 522 M 356 544 L 404 544 M 642 516 L 594 522 M 644 544 L 596 544" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
-
-      <!-- Big Chunky Race Wheels with Star Hubcaps -->
-      <circle cx="318" cy="642" r="72" fill="#ffffff" ${LINE}/>
-      <circle cx="318" cy="642" r="38" fill="#ffffff" ${THIN}/>
-      <circle cx="318" cy="642" r="14" fill="#ffffff" ${THIN}/>
-
-      <circle cx="682" cy="642" r="72" fill="#ffffff" ${LINE}/>
-      <circle cx="682" cy="642" r="38" fill="#ffffff" ${THIN}/>
-      <circle cx="682" cy="642" r="14" fill="#ffffff" ${THIN}/>
+      <!-- Big Chunky Tires with Cute Paw-Print Hubcaps! -->
+      <g>
+        <circle cx="316" cy="646" r="74" fill="#ffffff" ${LINE}/>
+        <circle cx="316" cy="646" r="42" fill="#ffffff" ${THIN}/>
+        <ellipse cx="316" cy="656" rx="16" ry="12" fill="#ffffff" ${THIN}/>
+        <circle cx="298" cy="634" r="7" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+        <circle cx="316" cy="626" r="7" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+        <circle cx="334" cy="634" r="7" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+      </g>
+      <g>
+        <circle cx="684" cy="646" r="74" fill="#ffffff" ${LINE}/>
+        <circle cx="684" cy="646" r="42" fill="#ffffff" ${THIN}/>
+        <ellipse cx="684" cy="656" rx="16" ry="12" fill="#ffffff" ${THIN}/>
+        <circle cx="666" cy="634" r="7" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+        <circle cx="684" cy="626" r="7" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+        <circle cx="702" cy="634" r="7" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+      </g>
     </svg>`
   },
 
@@ -862,14 +1091,14 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Floating craft hearts & stars -->
-      <path d="M 134 184 C 134 158 170 154 178 178 C 186 154 222 158 222 184 C 222 214 178 244 178 244 C 178 244 134 214 134 184 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 832 174 L 848 214 L 890 220 L 858 248 L 866 290 L 832 268 L 798 290 L 806 248 L 774 220 L 816 214 Z" fill="#ffffff" ${LINE}/>
+      <!-- Floating Craft Hearts & Stars -->
+      <path d="M 134 182 C 134 156 170 152 178 176 C 186 152 222 156 222 182 C 222 212 178 242 178 242 C 178 242 134 212 134 182 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 832 170 L 848 210 L 890 216 L 858 244 L 866 286 L 832 264 L 798 286 L 806 244 L 774 216 L 816 210 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Craft table ground -->
-      <path d="M -10 716 L 1010 716 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Craft Table Ground -->
+      <path d="M -10 718 L 1010 718 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Left Arm holding Glue Bottle -->
+      <!-- Left Arm Holding Craft Glue Bottle -->
       <path d="M 346 476 C 282 478 242 452 222 414 L 266 392 C 282 422 308 438 352 436 Z" fill="#ffffff" ${LINE}/>
       <g>
         <path d="M 192 336 L 234 336 L 213 280 Z" fill="#ffffff" ${LINE}/>
@@ -878,20 +1107,20 @@ export const GABBY_PAGES = [
         <path d="M 190 412 C 190 398 210 396 213 408 C 216 396 236 398 236 412 C 236 428 213 444 213 444 C 213 444 190 428 190 412 Z" fill="#ffffff" ${THIN}/>
       </g>
 
-      <!-- Right Arm holding Big Craft Heart -->
+      <!-- Right Arm Holding Paper Craft Hearts -->
       <path d="M 654 476 C 718 478 758 452 778 414 L 734 392 C 718 422 692 438 648 436 Z" fill="#ffffff" ${LINE}/>
       <path d="M 730 392 C 730 358 776 352 786 384 C 796 352 842 358 842 392 C 842 434 786 476 786 476 C 786 476 730 434 730 392 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 816 322 C 816 306 838 302 842 316 C 846 302 868 306 868 322 C 868 342 842 360 842 360 C 842 360 816 342 816 322 Z" fill="#ffffff" ${THIN}/>
 
       <!-- Tall Cardboard Feet -->
       <rect x="406" y="662" width="66" height="64" rx="18" fill="#ffffff" ${LINE}/>
       <rect x="528" y="662" width="66" height="64" rx="18" fill="#ffffff" ${LINE}/>
 
-      <!-- Tall Cardboard Craft-Box Body -->
-      <rect x="348" y="408" width="304" height="268" rx="24" fill="#ffffff" ${LINE}/>
+      <!-- Tall Warm Cardboard Craft-Box Body -->
+      <rect x="348" y="408" width="304" height="268" rx="22" fill="#ffffff" ${LINE}/>
 
-      <!-- Cozy Floral Craft Apron -->
-      <path d="M 382 440 L 618 440 L 636 654 Q 584 684 544 654 Q 500 688 456 654 Q 416 684 364 654 Z" fill="#ffffff" ${LINE}/>
-      <!-- Apron Straps -->
+      <!-- Ruffled Floral Craft Apron -->
+      <path d="M 382 440 L 618 440 L 638 652 Q 586 686 544 652 Q 500 688 456 652 Q 414 686 362 652 Z" fill="#ffffff" ${LINE}/>
       <rect x="406" y="408" width="24" height="44" fill="#ffffff" ${THIN}/>
       <rect x="570" y="408" width="24" height="44" fill="#ffffff" ${THIN}/>
       <!-- Apron Pocket with Flower -->
@@ -903,36 +1132,37 @@ export const GABBY_PAGES = [
       <circle cx="500" cy="566" r="12" fill="#ffffff" ${THIN}/>
 
       <!-- Cardboard Cat Ears -->
-      <path d="M 352 218 L 336 100 L 444 176 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 364 198 L 356 138 L 418 180 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 648 218 L 664 100 L 556 176 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 636 198 L 644 138 L 582 180 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 352 216 L 336 96 L 444 174 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 364 196 L 356 136 L 418 178 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 648 216 L 664 96 L 556 174 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 636 196 L 644 136 L 582 178 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Cute Ribbon Bow on Head -->
-      <path d="M 494 166 C 452 120 404 138 416 184 C 424 214 468 206 494 184 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 506 166 C 548 120 596 138 584 184 C 576 214 532 206 506 184 Z" fill="#ffffff" ${LINE}/>
+      <!-- Big Ribbon Bow on Top of Head -->
+      <path d="M 494 164 C 448 114 398 134 412 184 C 420 216 468 206 494 184 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 506 164 C 552 114 602 134 588 184 C 580 216 532 206 506 184 Z" fill="#ffffff" ${LINE}/>
       <circle cx="500" cy="176" r="22" fill="#ffffff" ${LINE}/>
 
-      <!-- Mama Box Head -->
-      <rect x="336" y="186" width="328" height="232" rx="40" fill="#ffffff" ${LINE}/>
+      <!-- Tall Mama Box Head -->
+      <rect x="336" y="186" width="328" height="232" rx="34" fill="#ffffff" ${LINE}/>
 
-      <!-- Cozy Round Glasses & Warm Smiling Face -->
-      <circle cx="430" cy="290" r="42" fill="#ffffff" ${LINE}/>
-      <circle cx="570" cy="290" r="42" fill="#ffffff" ${LINE}/>
-      <path d="M 472 290 L 528 290" fill="none" ${LINE}/>
+      <!-- Stylish Cat-Eye Glasses! -->
+      <path d="M 366 266 C 392 260 448 264 476 286 C 476 322 444 338 414 334 C 384 330 374 298 366 266 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 634 266 C 608 260 552 264 524 286 C 524 322 556 338 586 334 C 616 330 626 298 634 266 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 476 290 Q 500 282 524 290" fill="none" ${LINE}/>
 
-      <ellipse cx="430" cy="290" rx="14" ry="18" fill="#2b2236"/>
-      <circle cx="424" cy="282" r="5" fill="#ffffff"/>
-      <ellipse cx="570" cy="290" rx="14" ry="18" fill="#2b2236"/>
-      <circle cx="564" cy="282" r="5" fill="#ffffff"/>
+      <!-- Warm Smiling Eyes Inside Cat-Eye Glasses -->
+      <ellipse cx="426" cy="296" rx="14" ry="18" fill="#2b2236"/>
+      <circle cx="420" cy="288" r="5" fill="#ffffff"/>
+      <ellipse cx="574" cy="296" rx="14" ry="18" fill="#2b2236"/>
+      <circle cx="568" cy="288" r="5" fill="#ffffff"/>
 
-      <ellipse cx="386" cy="350" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="614" cy="350" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <polygon points="484,324 516,324 500,344" fill="#ffffff" ${THIN}/>
-      <path d="M 466 360 Q 500 392 534 360" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="386" cy="354" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <ellipse cx="614" cy="354" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <polygon points="484,328 516,328 500,348" fill="#ffffff" ${THIN}/>
+      <path d="M 466 364 Q 500 396 534 364" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
 
-      <!-- Curly pipe-cleaner whiskers -->
-      <path d="M 336 310 Q 296 290 272 312 M 336 348 Q 296 368 272 346 M 664 310 Q 704 290 728 312 M 664 348 Q 704 368 728 346" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Curly Pipe-Cleaner Whiskers -->
+      <path d="M 336 312 Q 296 292 272 314 M 336 350 Q 296 370 272 348 M 664 312 Q 704 292 728 314 M 664 350 Q 704 370 728 348" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
     </svg>`
   },
 
@@ -945,65 +1175,73 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Floating paw prints & hearts -->
+      <!-- Floating Paw Prints & Heart -->
       <g>
-        <ellipse cx="152" cy="212" rx="28" ry="22" fill="#ffffff" ${THIN}/>
-        <circle cx="122" cy="176" r="12" fill="#ffffff" ${THIN}/>
-        <circle cx="152" cy="162" r="12" fill="#ffffff" ${THIN}/>
-        <circle cx="182" cy="176" r="12" fill="#ffffff" ${THIN}/>
+        <ellipse cx="146" cy="208" rx="26" ry="20" fill="#ffffff" ${THIN}/>
+        <circle cx="118" cy="174" r="11" fill="#ffffff" ${THIN}/>
+        <circle cx="146" cy="160" r="11" fill="#ffffff" ${THIN}/>
+        <circle cx="174" cy="174" r="11" fill="#ffffff" ${THIN}/>
       </g>
       <g>
-        <ellipse cx="848" cy="222" rx="28" ry="22" fill="#ffffff" ${THIN}/>
-        <circle cx="818" cy="186" r="12" fill="#ffffff" ${THIN}/>
-        <circle cx="848" cy="172" r="12" fill="#ffffff" ${THIN}/>
-        <circle cx="878" cy="186" r="12" fill="#ffffff" ${THIN}/>
+        <ellipse cx="854" cy="214" rx="26" ry="20" fill="#ffffff" ${THIN}/>
+        <circle cx="826" cy="180" r="11" fill="#ffffff" ${THIN}/>
+        <circle cx="854" cy="166" r="11" fill="#ffffff" ${THIN}/>
+        <circle cx="882" cy="180" r="11" fill="#ffffff" ${THIN}/>
       </g>
-      <path d="M 464 114 C 464 90 494 86 500 106 C 506 86 536 90 536 114 C 536 142 500 166 500 166 C 500 166 464 142 464 114 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 466 112 C 466 88 494 84 500 104 C 506 84 534 88 534 112 C 534 138 500 162 500 162 C 500 162 466 138 466 112 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Big Plush Heart Pillow Cushion -->
-      <path d="M 142 496 C 142 384 316 350 458 442 C 600 350 774 384 774 496 C 774 634 458 756 458 756 C 458 756 142 634 142 496 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 188 506 C 188 420 330 396 458 474 C 586 396 728 420 728 506 C 728 614 458 712 458 712 C 458 712 188 614 188 506 Z" fill="#ffffff" ${THIN}/>
+      <!-- Plump Scalloped Cozy Cushion -->
+      <path d="M 118 538
+               Q 104 480 158 456 Q 214 422 284 434 Q 368 410 458 424
+               Q 548 410 632 434 Q 702 422 758 456 Q 812 480 798 538
+               Q 822 604 764 644 Q 704 696 616 706 Q 534 734 458 726
+               Q 382 734 300 706 Q 212 696 152 644 Q 94 604 118 538 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="458" cy="576" rx="296" ry="118" fill="#ffffff" ${THIN}/>
 
-      <!-- Curled Cozy Striped Body of Floyd -->
-      <path d="M 278 468 C 242 558 296 636 446 636 C 588 636 668 574 654 480 C 640 404 548 378 462 396 C 364 416 306 408 278 468 Z" fill="#ffffff" ${LINE}/>
-      <!-- Fluffy Tabby Stripes on Back -->
-      <path d="M 526 396 L 516 456 L 548 460 L 564 402 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 588 414 L 564 472 L 594 486 L 622 434 Z" fill="#ffffff" ${THIN}/>
+      <!-- Curled Fluffy Tabby Body of Floyd -->
+      <path d="M 276 474 C 240 562 294 642 444 642 C 588 642 666 580 652 484 C 638 408 548 380 460 400 C 362 420 304 414 276 474 Z" fill="#ffffff" ${LINE}/>
+      <!-- Tabby Stripes on Back -->
+      <path d="M 522 400 L 512 462 L 544 466 L 560 406 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 584 418 L 560 478 L 590 492 L 618 438 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 628 456 L 596 510 L 622 528 L 650 482 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Fluffy Striped Tail Curled Around Front -->
-      <path d="M 634 522 C 682 556 660 634 568 650 C 492 664 452 624 476 592 C 496 566 544 592 580 578 C 606 568 614 542 612 522 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 548 588 L 564 648 M 600 572 L 634 616" fill="none" ${THIN}/>
+      <!-- Fluffy Striped Tail Curled Peacefully Around Front -->
+      <path d="M 632 528 C 680 562 658 642 566 658 C 490 672 450 632 474 598 C 494 572 542 598 578 584 C 604 574 612 548 610 528 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 512 590 L 516 658 M 554 588 L 568 654 M 600 572 L 634 620" fill="none" ${THIN}/>
 
       <!-- Tucked Cozy Front Paws -->
-      <ellipse cx="348" cy="604" rx="48" ry="30" fill="#ffffff" ${LINE}/>
-      <ellipse cx="446" cy="614" rx="48" ry="30" fill="#ffffff" ${LINE}/>
+      <ellipse cx="348" cy="610" rx="48" ry="30" fill="#ffffff" ${LINE}/>
+      <path d="M 332 618 L 332 636 M 362 618 L 362 636" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="446" cy="620" rx="48" ry="30" fill="#ffffff" ${LINE}/>
+      <path d="M 430 628 L 430 646 M 460 628 L 460 646" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
 
-      <!-- Pointy Cat Ears -->
+      <!-- Realistic-Cute Pointy Tabby Cat Ears -->
       <path d="M 272 326 L 246 190 L 368 260 Z" fill="#ffffff" ${LINE}/>
       <path d="M 284 302 L 270 230 L 342 268 Z" fill="#ffffff" ${THIN}/>
       <path d="M 524 326 L 550 190 L 428 260 Z" fill="#ffffff" ${LINE}/>
       <path d="M 512 302 L 526 230 L 454 268 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Fluffy Cat Head with Cheek Tufts -->
-      <path d="M 254 368 C 232 326 258 250 398 248 C 538 250 564 326 542 368 C 562 396 544 434 510 442 C 478 474 318 474 286 442 C 252 434 234 396 254 368 Z" fill="#ffffff" ${LINE}/>
+      <!-- Fluffy Tabby Cat Head with Soft Cheek Tufts -->
+      <path d="M 254 370 C 232 326 258 250 398 248 C 538 250 564 326 542 370 C 562 398 544 436 510 444 C 478 476 318 476 286 444 C 252 436 234 398 254 370 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Forehead Tabby Stripes -->
-      <path d="M 366 250 L 376 294 L 392 294 L 398 248 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 404 248 L 410 294 L 426 294 L 434 252 Z" fill="#ffffff" ${THIN}/>
+      <!-- Classic Forehead Tabby Stripes -->
+      <path d="M 358 252 L 368 298 L 382 298 L 386 248 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 392 248 L 392 302 L 406 302 L 406 248 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 412 248 L 416 298 L 430 298 L 438 252 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Happy Purring Face -->
-      <ellipse cx="312" cy="392" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="484" cy="392" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <path d="M 326 356 Q 350 330 374 356" fill="none" stroke="#2b2236" stroke-width="9" stroke-linecap="round"/>
-      <path d="M 422 356 Q 446 330 470 356" fill="none" stroke="#2b2236" stroke-width="9" stroke-linecap="round"/>
-      <polygon points="382,374 414,374 398,394" fill="#ffffff" ${THIN}/>
-      <path d="M 372 410 Q 385 426 398 410 Q 411 426 424 410" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
-      <path d="M 230 372 L 278 380 M 226 402 L 276 402 M 566 372 L 518 380 M 570 402 L 520 402" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <!-- Peaceful Purring Face -->
+      <ellipse cx="312" cy="396" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <ellipse cx="484" cy="396" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <path d="M 326 360 Q 350 336 374 360" fill="none" stroke="#2b2236" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 422 360 Q 446 336 470 360" fill="none" stroke="#2b2236" stroke-width="9" stroke-linecap="round"/>
+      <polygon points="382,378 414,378 398,396" fill="#ffffff" ${THIN}/>
+      <path d="M 372 412 Q 385 428 398 412 Q 411 428 424 412" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 228 374 L 278 382 M 224 404 L 276 404 M 568 374 L 518 382 M 572 404 L 520 404" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
 
-      <!-- Playful Yarn Ball beside Pillow -->
-      <path d="M 762 722 C 708 756 644 748 614 720" fill="none" ${LINE}/>
-      <circle cx="812" cy="662" r="82" fill="#ffffff" ${LINE}/>
-      <path d="M 738 628 Q 812 652 886 626 M 734 676 Q 812 706 890 676 M 776 588 Q 802 662 778 738 M 846 588 Q 824 662 848 736" fill="none" ${THIN}/>
+      <!-- Playful Yarn Ball Beside Cushion -->
+      <path d="M 762 724 C 708 758 644 750 614 722" fill="none" ${LINE}/>
+      <circle cx="816" cy="662" r="82" fill="#ffffff" ${LINE}/>
+      <path d="M 742 628 Q 816 652 890 626 M 738 676 Q 816 706 894 676 M 780 588 Q 806 662 782 738 M 850 588 Q 828 662 852 736" fill="none" ${THIN}/>
     </svg>`
   },
 
@@ -1016,30 +1254,40 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Floating sprinkles & stars -->
-      <rect x="134" y="182" width="54" height="20" rx="10" transform="rotate(-24 161 192)" fill="#ffffff" ${THIN}/>
-      <rect x="816" y="186" width="54" height="20" rx="10" transform="rotate(28 843 196)" fill="#ffffff" ${THIN}/>
-      <path d="M 164 344 L 176 376 L 208 382 L 176 392 L 164 424 L 152 392 L 120 382 L 152 376 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 840 344 L 852 376 L 884 382 L 852 392 L 840 424 L 828 392 L 796 382 L 828 376 Z" fill="#ffffff" ${THIN}/>
+      <!-- Floating Sprinkles & Sparkles -->
+      <rect x="132" y="178" width="52" height="20" rx="10" transform="rotate(-24 158 188)" fill="#ffffff" ${THIN}/>
+      <rect x="818" y="182" width="52" height="20" rx="10" transform="rotate(28 844 192)" fill="#ffffff" ${THIN}/>
+      <path d="M 162 340 L 174 372 L 206 378 L 174 388 L 162 420 L 150 388 L 118 378 L 150 372 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 842 340 L 854 372 L 886 378 L 854 388 L 842 420 L 830 388 L 798 378 L 830 372 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Fancy Scalloped Cake Stand -->
-      <path d="M 382 722 L 456 640 L 544 640 L 618 722 C 632 740 618 752 596 752 L 404 752 C 382 752 368 740 382 722 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 162 596 L 838 596 L 826 636 Q 774 666 726 636 Q 674 666 626 636 Q 574 666 526 636 Q 474 666 426 636 Q 374 666 326 636 Q 274 666 226 636 Q 178 666 162 636 Z" fill="#ffffff" ${LINE}/>
-      <rect x="150" y="576" width="700" height="32" rx="16" fill="#ffffff" ${LINE}/>
+      <!-- Fancy Two-Tiered Scalloped Cake Stand -->
+      <!-- Base Pedestal -->
+      <path d="M 380 726 L 456 644 L 544 644 L 620 726 C 634 744 620 756 598 756 L 402 756 C 380 756 366 744 380 726 Z" fill="#ffffff" ${LINE}/>
+      <!-- Center Tier Pole connecting lower & upper plate -->
+      <rect x="480" y="408" width="40" height="174" fill="#ffffff" ${LINE}/>
+      <!-- Lower Tier Scalloped Plate -->
+      <path d="M 152 600 L 848 600 L 836 638 Q 782 668 732 638 Q 680 668 630 638 Q 578 668 528 638 Q 476 668 426 638 Q 374 668 324 638 Q 272 668 222 638 Q 172 668 152 638 Z" fill="#ffffff" ${LINE}/>
+      <rect x="140" y="580" width="720" height="30" rx="15" fill="#ffffff" ${LINE}/>
+      <!-- Upper Tier Scalloped Plate -->
+      <path d="M 332 414 L 668 414 L 656 442 Q 618 464 582 442 Q 542 464 500 442 Q 458 464 418 442 Q 382 464 344 442 Z" fill="#ffffff" ${LINE}/>
+      <rect x="322" y="396" width="356" height="26" rx="13" fill="#ffffff" ${LINE}/>
 
-      <!-- TOP CUPCAKE COUSIN (with big cherry on top!) -->
+      <!-- TOP CUPCAKE COUSIN (Bakey with Cute Puffed Chef Hat!) -->
       <g>
-        <!-- Wrapper -->
-        <path d="M 412 316 L 588 316 L 566 414 Q 500 428 434 414 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 456 316 L 466 418 M 500 316 L 500 420 M 544 316 L 534 418" fill="none" ${THIN}/>
+        <!-- Tiny Waving Paws -->
+        <ellipse cx="404" cy="348" rx="22" ry="14" transform="rotate(-24 404 348)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="596" cy="348" rx="22" ry="14" transform="rotate(24 596 348)" fill="#ffffff" ${LINE}/>
+        <!-- Pleated Cupcake Wrapper -->
+        <path d="M 418 310 L 582 310 L 562 396 Q 500 408 438 396 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 458 310 L 468 400 M 500 310 L 500 402 M 542 310 L 532 400" fill="none" ${THIN}/>
         <!-- Cat Ears -->
-        <path d="M 424 224 L 406 154 L 468 192 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 576 224 L 594 154 L 532 192 Z" fill="#ffffff" ${LINE}/>
-        <!-- Frosting Head -->
-        <path d="M 402 282 C 382 272 386 232 414 224 C 422 184 460 168 500 168 C 540 168 578 184 586 224 C 614 232 618 272 598 282 C 612 308 594 334 558 326 C 528 338 472 338 442 326 C 406 334 388 308 402 282 Z" fill="#ffffff" ${LINE}/>
-        <!-- Big Cherry on Top -->
-        <path d="M 500 116 Q 518 82 548 86" fill="none" ${LINE}/>
-        <circle cx="500" cy="140" r="34" fill="#ffffff" ${LINE}/>
+        <path d="M 426 226 L 408 156 L 470 194 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 574 226 L 592 156 L 530 194 Z" fill="#ffffff" ${LINE}/>
+        <!-- Frosting Swirl Head -->
+        <path d="M 406 282 C 386 270 390 230 418 222 C 426 184 462 168 500 168 C 538 168 574 184 582 222 C 610 230 614 270 594 282 C 608 308 590 330 554 322 C 526 334 474 334 446 322 C 410 330 392 308 406 282 Z" fill="#ffffff" ${LINE}/>
+        <!-- Cute Tiny Chef Hat! -->
+        <path d="M 464 176 L 464 146 C 444 138 446 106 474 106 C 482 86 518 86 526 106 C 554 106 556 138 536 146 L 536 176 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 464 152 L 536 152" fill="none" ${THIN}/>
         <!-- Face -->
         <circle cx="464" cy="256" r="12" fill="#2b2236"/>
         <circle cx="460" cy="251" r="4" fill="#ffffff"/>
@@ -1050,50 +1298,61 @@ export const GABBY_PAGES = [
         <path d="M 484 282 Q 492 294 500 282 Q 508 294 516 282" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
       </g>
 
-      <!-- LEFT CUPCAKE COUSIN (with cute bow!) -->
+      <!-- LEFT CUPCAKE COUSIN (Flakey with Cute Ribbon Bow & Sprinkles!) -->
       <g>
-        <!-- Wrapper -->
-        <path d="M 244 474 L 456 474 L 428 578 L 272 578 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 294 474 L 308 578 M 350 474 L 350 578 M 406 474 L 392 578" fill="none" ${THIN}/>
+        <ellipse cx="228" cy="522" rx="24" ry="15" transform="rotate(-24 228 522)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="432" cy="522" rx="24" ry="15" transform="rotate(24 432 522)" fill="#ffffff" ${LINE}/>
+        <!-- Pleated Wrapper -->
+        <path d="M 232 478 L 428 478 L 404 580 L 256 580 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 278 478 L 292 580 M 330 478 L 330 580 M 382 478 L 368 580" fill="none" ${THIN}/>
         <!-- Cat Ears -->
-        <path d="M 262 372 L 244 294 L 316 336 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 438 372 L 456 294 L 384 336 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 248 378 L 230 300 L 300 342 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 412 378 L 430 300 L 360 342 Z" fill="#ffffff" ${LINE}/>
         <!-- Frosting Head -->
-        <path d="M 238 438 C 216 426 220 380 250 370 C 260 326 306 310 350 310 C 394 310 440 326 450 370 C 480 380 484 426 462 438 C 476 468 458 492 418 486 C 384 498 316 498 282 486 C 242 492 224 468 238 438 Z" fill="#ffffff" ${LINE}/>
-        <!-- Cute Bow on top -->
-        <path d="M 344 306 C 314 276 282 288 292 318 C 298 338 328 332 344 318 Z" fill="#ffffff" ${THIN}/>
-        <path d="M 356 306 C 386 276 418 288 408 318 C 402 338 372 332 356 318 Z" fill="#ffffff" ${THIN}/>
-        <circle cx="350" cy="312" r="14" fill="#ffffff" ${THIN}/>
+        <path d="M 224 442 C 204 430 208 386 236 376 C 246 334 288 318 330 318 C 372 318 414 334 424 376 C 452 386 456 430 436 442 C 450 472 432 494 394 488 C 362 500 298 500 266 488 C 228 494 210 472 224 442 Z" fill="#ffffff" ${LINE}/>
+        <!-- Cute Bow on Top -->
+        <path d="M 324 314 C 294 284 264 296 274 326 C 280 346 308 340 324 326 Z" fill="#ffffff" ${THIN}/>
+        <path d="M 336 314 C 366 284 396 296 386 326 C 380 346 352 340 336 326 Z" fill="#ffffff" ${THIN}/>
+        <circle cx="330" cy="320" r="14" fill="#ffffff" ${THIN}/>
+        <!-- Sprinkles -->
+        <rect x="258" y="356" width="26" height="10" rx="5" transform="rotate(-24 271 361)" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+        <rect x="378" y="356" width="26" height="10" rx="5" transform="rotate(24 391 361)" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
         <!-- Face -->
-        <circle cx="310" cy="408" r="14" fill="#2b2236"/>
-        <circle cx="305" cy="402" r="5" fill="#ffffff"/>
-        <circle cx="390" cy="408" r="14" fill="#2b2236"/>
-        <circle cx="385" cy="402" r="5" fill="#ffffff"/>
-        <ellipse cx="278" cy="434" rx="16" ry="10" fill="#ffffff" ${THIN}/>
-        <ellipse cx="422" cy="434" rx="16" ry="10" fill="#ffffff" ${THIN}/>
-        <path d="M 332 438 Q 341 452 350 438 Q 359 452 368 438" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="292" cy="414" r="14" fill="#2b2236"/>
+        <circle cx="287" cy="408" r="5" fill="#ffffff"/>
+        <circle cx="368" cy="414" r="14" fill="#2b2236"/>
+        <circle cx="363" cy="408" r="5" fill="#ffffff"/>
+        <ellipse cx="262" cy="440" rx="16" ry="10" fill="#ffffff" ${THIN}/>
+        <ellipse cx="398" cy="440" rx="16" ry="10" fill="#ffffff" ${THIN}/>
+        <path d="M 312 442 Q 321 456 330 442 Q 339 456 348 442" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
       </g>
 
-      <!-- RIGHT CUPCAKE COUSIN (with star sprinkle!) -->
+      <!-- RIGHT CUPCAKE COUSIN (Marshapan with Swirled Frosting & Berry/Star!) -->
       <g>
-        <!-- Wrapper -->
-        <path d="M 544 474 L 756 474 L 728 578 L 572 578 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 594 474 L 608 578 M 650 474 L 650 578 M 706 474 L 692 578" fill="none" ${THIN}/>
+        <ellipse cx="568" cy="522" rx="24" ry="15" transform="rotate(-24 568 522)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="772" cy="522" rx="24" ry="15" transform="rotate(24 772 522)" fill="#ffffff" ${LINE}/>
+        <!-- Pleated Wrapper -->
+        <path d="M 572 478 L 768 478 L 744 580 L 596 580 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 618 478 L 632 580 M 670 478 L 670 580 M 722 478 L 708 580" fill="none" ${THIN}/>
         <!-- Cat Ears -->
-        <path d="M 562 372 L 544 294 L 616 336 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 738 372 L 756 294 L 684 336 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 588 378 L 570 300 L 640 342 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 752 378 L 770 300 L 700 342 Z" fill="#ffffff" ${LINE}/>
         <!-- Frosting Head -->
-        <path d="M 538 438 C 516 426 520 380 550 370 C 560 326 606 310 650 310 C 694 310 740 326 750 370 C 780 380 784 426 762 438 C 776 468 758 492 718 486 C 684 498 616 498 582 486 C 542 492 524 468 538 438 Z" fill="#ffffff" ${LINE}/>
-        <!-- Star Topper -->
-        <path d="M 650 264 L 660 294 L 690 298 L 666 316 L 674 346 L 650 330 L 626 346 L 634 316 L 610 298 L 640 294 Z" fill="#ffffff" ${THIN}/>
+        <path d="M 564 442 C 544 430 548 386 576 376 C 586 334 628 318 670 318 C 712 318 754 334 764 376 C 792 386 796 430 776 442 C 790 472 772 494 734 488 C 702 500 638 500 606 488 C 568 494 550 472 564 442 Z" fill="#ffffff" ${LINE}/>
+        <!-- Cute Berry on Swirl -->
+        <path d="M 670 282 Q 686 254 712 260" fill="none" ${THIN}/>
+        <circle cx="670" cy="306" r="24" fill="#ffffff" ${LINE}/>
+        <!-- Sprinkles -->
+        <rect x="598" y="356" width="26" height="10" rx="5" transform="rotate(-24 611 361)" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
+        <rect x="718" y="356" width="26" height="10" rx="5" transform="rotate(24 731 361)" fill="#ffffff" stroke="#2b2236" stroke-width="5"/>
         <!-- Face -->
-        <circle cx="610" cy="408" r="14" fill="#2b2236"/>
-        <circle cx="605" cy="402" r="5" fill="#ffffff"/>
-        <circle cx="690" cy="408" r="14" fill="#2b2236"/>
-        <circle cx="685" cy="402" r="5" fill="#ffffff"/>
-        <ellipse cx="578" cy="434" rx="16" ry="10" fill="#ffffff" ${THIN}/>
-        <ellipse cx="722" cy="434" rx="16" ry="10" fill="#ffffff" ${THIN}/>
-        <path d="M 632 438 Q 641 452 650 438 Q 659 452 668 438" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="632" cy="414" r="14" fill="#2b2236"/>
+        <circle cx="627" cy="408" r="5" fill="#ffffff"/>
+        <circle cx="708" cy="414" r="14" fill="#2b2236"/>
+        <circle cx="703" cy="408" r="5" fill="#ffffff"/>
+        <ellipse cx="602" cy="440" rx="16" ry="10" fill="#ffffff" ${THIN}/>
+        <ellipse cx="738" cy="440" rx="16" ry="10" fill="#ffffff" ${THIN}/>
+        <path d="M 652 442 Q 661 456 670 442 Q 679 456 688 442" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
       </g>
     </svg>`
   },
@@ -1108,69 +1367,87 @@ export const GABBY_PAGES = [
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
       <!-- Ringed Planet Saturn on Right -->
-      <path d="M 684 268 C 668 232 758 176 854 156 C 918 142 952 156 938 188" fill="none" ${LINE}/>
-      <circle cx="812" cy="216" r="76" fill="#ffffff" ${LINE}/>
-      <path d="M 744 188 Q 812 204 880 184" fill="none" ${THIN}/>
-      <path d="M 678 264 C 708 294 824 274 904 228 C 942 206 956 176 938 164 C 946 184 912 212 856 238 C 782 270 704 278 678 264 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 702 260 C 686 226 772 172 864 152 C 924 140 956 154 942 184" fill="none" ${LINE}/>
+      <circle cx="822" cy="210" r="72" fill="#ffffff" ${LINE}/>
+      <path d="M 758 184 Q 822 198 886 180" fill="none" ${THIN}/>
+      <path d="M 696 256 C 724 284 834 266 910 222 C 946 202 958 172 942 162 C 948 180 916 208 864 232 C 794 262 720 270 696 256 Z" fill="#ffffff" ${LINE}/>
 
       <!-- Floating Music Notes & Space Stars -->
       <g>
-        <path d="M 142 292 L 142 174 L 214 156 L 214 190 L 168 202 L 168 292 Z" fill="#ffffff" ${LINE}/>
-        <ellipse cx="136" cy="298" rx="30" ry="22" transform="rotate(-18 136 298)" fill="#ffffff" ${LINE}/>
+        <path d="M 118 264 L 118 152 L 188 134 L 188 168 L 144 180 L 144 264 Z" fill="#ffffff" ${LINE}/>
+        <ellipse cx="112" cy="270" rx="28" ry="20" transform="rotate(-18 112 270)" fill="#ffffff" ${LINE}/>
       </g>
       <g>
-        <path d="M 808 558 L 808 446 L 878 466 L 878 498 L 834 486 L 834 558 Z" fill="#ffffff" ${LINE}/>
-        <ellipse cx="802" cy="564" rx="30" ry="22" transform="rotate(-18 802 564)" fill="#ffffff" ${LINE}/>
+        <path d="M 824 568 L 824 460 L 892 478 L 892 510 L 850 498 L 850 568 Z" fill="#ffffff" ${LINE}/>
+        <ellipse cx="818" cy="574" rx="28" ry="20" transform="rotate(-18 818 574)" fill="#ffffff" ${LINE}/>
       </g>
-      <path d="M 156 544 L 170 580 L 208 586 L 170 598 L 156 634 L 142 598 L 104 586 L 142 580 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 762 674 L 774 704 L 806 710 L 774 720 L 762 750 L 750 720 L 718 710 L 750 704 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 142 564 L 154 596 L 188 602 L 154 612 L 142 644 L 130 612 L 96 602 L 130 596 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 766 678 L 778 708 L 810 714 L 778 724 L 766 754 L 754 724 L 722 714 L 754 708 Z" fill="#ffffff" ${THIN}/>
 
       <!-- Space Cat Tail -->
-      <path d="M 332 596 C 254 612 194 562 206 498 C 216 452 262 454 266 488 C 268 514 244 522 252 544 C 260 564 294 568 336 560 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 352 606 C 276 622 218 576 228 516 C 236 472 280 474 284 506 C 286 530 264 538 272 558 C 280 578 312 582 356 574 Z" fill="#ffffff" ${LINE}/>
 
       <!-- Floating Space Boots -->
-      <path d="M 372 604 L 352 698 C 348 726 426 734 434 704 L 448 612 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 358 678 L 438 686" fill="none" ${THIN}/>
-      <path d="M 504 608 L 524 702 C 532 732 610 722 602 692 L 580 600 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 518 682 L 598 672" fill="none" ${THIN}/>
+      <path d="M 382 604 L 364 698 C 360 726 436 734 444 704 L 456 612 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 370 678 L 448 686" fill="none" ${THIN}/>
+      <path d="M 498 608 L 516 702 C 524 732 600 722 592 692 L 570 600 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 510 682 L 588 672" fill="none" ${THIN}/>
 
-      <!-- Floating Arms -->
-      <path d="M 346 462 C 276 440 230 398 206 348 C 192 316 232 294 256 324 C 284 358 314 394 366 416 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 594 462 C 660 444 704 410 732 362 C 748 332 710 308 684 338 C 656 370 626 398 574 416 Z" fill="#ffffff" ${LINE}/>
+      <!-- Wavy Stretchy Noodle Arms (Just like DJ Catnip!) -->
+      <!-- Left Noodle Arm Holding Glowing Star Microphone! -->
+      <path d="M 364 452
+               C 298 486 244 476 204 432
+               C 182 406 184 366 210 348
+               L 240 374
+               C 224 388 228 408 242 422
+               C 268 446 310 444 366 414 Z" fill="#ffffff" ${LINE}/>
+      <!-- Glowing Star Microphone -->
+      <g>
+        <path d="M 192 362 L 222 396 L 178 446 L 154 426 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 224 272 L 242 314 L 288 320 L 254 348 L 264 392 L 224 368 L 184 392 L 194 348 L 160 320 L 206 314 Z" fill="#ffffff" ${LINE}/>
+      </g>
 
-      <!-- Space DJ Suit Body -->
-      <path d="M 352 414 L 588 414 L 606 612 Q 470 644 334 612 Z" fill="#ffffff" ${LINE}/>
-      <!-- Cosmic Belt & Star Chest Emblem -->
-      <rect x="342" y="544" width="256" height="34" rx="12" fill="#ffffff" ${THIN}/>
-      <path d="M 470 436 L 482 470 L 518 474 L 490 496 L 498 530 L 470 510 L 442 530 L 450 496 L 422 474 L 458 470 Z" fill="#ffffff" ${THIN}/>
+      <!-- Right Wavy Stretchy Noodle Arm grooving toward Saturn -->
+      <path d="M 576 452
+               C 634 484 688 470 728 422
+               C 754 390 760 350 732 332
+               C 708 318 684 342 700 364
+               C 716 378 710 398 692 414
+               C 664 440 624 442 574 414 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Space Headphones Arch -->
-      <path d="M 294 282 C 292 106 648 106 646 282 L 612 282 C 612 148 328 148 328 282 Z" fill="#ffffff" ${LINE}/>
+      <!-- Space Hoodie Body -->
+      <path d="M 360 408 L 580 408 L 598 612 Q 470 644 342 612 Z" fill="#ffffff" ${LINE}/>
+      <!-- Hoodie Drawstrings & Cosmic Star Emblem -->
+      <path d="M 426 414 L 426 474 M 514 414 L 514 474" fill="none" ${THIN}/>
+      <circle cx="426" cy="482" r="10" fill="#ffffff" ${THIN}/>
+      <circle cx="514" cy="482" r="10" fill="#ffffff" ${THIN}/>
+      <rect x="350" y="546" width="240" height="32" rx="12" fill="#ffffff" ${THIN}/>
+      <path d="M 470 444 L 482 476 L 516 480 L 490 502 L 498 534 L 470 516 L 442 534 L 450 502 L 424 480 L 458 476 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Pointy Cat Ears -->
-      <path d="M 336 244 L 310 124 L 418 192 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 348 222 L 332 162 L 394 198 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 604 244 L 630 124 L 522 192 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 592 222 L 608 162 L 546 198 Z" fill="#ffffff" ${THIN}/>
+      <!-- Space Hoodie Pulled UP Over Head with Cat-Ear Hood Flaps! -->
+      <path d="M 306 298
+               C 298 220 328 168 334 108
+               L 408 158
+               Q 470 142 532 158
+               L 606 108
+               C 612 168 642 220 634 298
+               C 630 374 568 424 470 424
+               C 372 424 310 374 306 298 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 342 186 L 346 140 L 390 170 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 598 186 L 594 140 L 550 170 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- DJ Comet Head -->
-      <ellipse cx="470" cy="300" rx="154" ry="126" fill="#ffffff" ${LINE}/>
+      <!-- Cat Face Opening Inside Space Hoodie -->
+      <ellipse cx="470" cy="300" rx="124" ry="102" fill="#ffffff" ${LINE}/>
 
-      <!-- Space Headphone Ear Cups with Antenna -->
-      <path d="M 294 244 L 262 190" fill="none" ${THIN}/>
-      <circle cx="256" cy="180" r="14" fill="#ffffff" ${THIN}/>
-      <rect x="276" y="242" width="54" height="106" rx="24" fill="#ffffff" ${LINE}/>
-      <rect x="610" y="242" width="54" height="106" rx="24" fill="#ffffff" ${LINE}/>
-
-      <!-- Iconic Star-Shaped Visor Shades -->
-      <path d="M 404 226 L 422 268 L 468 274 L 434 304 L 444 348 L 404 324 L 364 348 L 374 304 L 340 274 L 386 268 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 536 226 L 554 268 L 600 274 L 566 304 L 576 348 L 536 324 L 496 348 L 506 304 L 472 274 L 518 268 Z" fill="#ffffff" ${LINE}/>
+      <!-- Iconic Star-Shaped Visor Shades! -->
+      <path d="M 404 226 L 422 268 L 466 274 L 434 302 L 444 344 L 404 322 L 364 344 L 374 302 L 342 274 L 386 268 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 536 226 L 554 268 L 598 274 L 566 302 L 576 344 L 536 322 L 496 344 L 506 302 L 474 274 L 518 268 Z" fill="#ffffff" ${LINE}/>
       <path d="M 456 286 L 484 286" fill="none" ${LINE}/>
 
-      <!-- Cool Smile, Nose & Whiskers -->
-      <polygon points="454,344 486,344 470,362" fill="#ffffff" ${THIN}/>
-      <path d="M 426 376 Q 470 412 514 376 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 314 334 L 358 342 M 310 362 L 356 362 M 626 334 L 582 342 M 630 362 L 584 362" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <!-- Cool Grin, Nose & Whiskers -->
+      <polygon points="454,344 486,344 470,360" fill="#ffffff" ${THIN}/>
+      <path d="M 426 372 Q 470 408 514 372 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 326 332 L 364 340 M 324 358 L 362 358 M 614 332 L 576 340 M 616 358 L 578 358" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
     </svg>`
   },
 
@@ -1184,60 +1461,66 @@ export const GABBY_PAGES = [
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
       <!-- Floating Hearts & Sparkles -->
-      <path d="M 142 192 C 142 164 180 160 188 184 C 196 160 234 164 234 192 C 234 224 188 256 188 256 C 188 256 142 224 142 192 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 786 184 C 786 160 818 156 824 176 C 830 156 862 160 862 184 C 862 210 824 236 824 236 C 824 236 786 210 786 184 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 164 388 L 176 420 L 210 426 L 176 436 L 164 468 L 152 436 L 118 426 L 152 420 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 852 326 L 864 358 L 898 364 L 864 374 L 852 406 L 840 374 L 806 364 L 840 358 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 138 190 C 138 162 176 158 184 182 C 192 158 230 162 230 190 C 230 222 184 254 184 254 C 184 254 138 222 138 190 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 786 180 C 786 156 818 152 824 172 C 830 152 862 156 862 180 C 862 206 824 232 824 232 C 824 232 786 206 786 180 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 156 388 L 168 420 L 202 426 L 168 436 L 156 468 L 144 436 L 110 426 L 144 420 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 856 322 L 868 354 L 902 360 L 868 370 L 856 402 L 844 370 L 810 360 L 844 354 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Puffy Cloud Platform -->
-      <path d="M 152 722 C 110 722 98 664 142 648 C 144 598 214 574 264 606 C 314 562 418 574 446 624 C 506 588 614 590 658 634 C 712 586 814 596 832 652 C 874 662 878 722 830 726 L 168 726 Z" fill="#ffffff" ${LINE}/>
+      <!-- Dreamy Puff Cloud Platform -->
+      <path d="M 148 724 C 106 724 94 666 138 650 C 140 600 210 576 260 608 C 310 564 416 576 444 626 C 504 590 612 592 656 636 C 710 588 814 598 832 654 C 874 664 878 724 830 728 L 164 728 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Multi-layered Rainbow Puff Tail -->
-      <path d="M 606 498 C 676 458 764 472 782 536 C 796 586 746 646 688 648 C 696 606 680 562 642 548 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 620 518 C 676 496 734 514 742 562 C 748 598 720 634 684 646 C 670 618 660 584 622 554 Z" fill="#ffffff" ${LINE}/>
+      <!-- Fluffy Curly KittyCorn Tail -->
+      <path d="M 608 498 C 676 452 768 466 786 530 C 802 586 752 646 692 648 C 700 606 682 562 644 548 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 622 522 C 674 500 732 518 738 564 C 744 600 718 634 686 646 C 672 618 662 586 624 554 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Back Wings -->
-      <path d="M 488 452 C 516 346 630 302 686 352 C 716 378 696 424 648 434 C 674 456 650 494 602 490 C 612 518 574 538 532 516 Z" fill="#ffffff" ${LINE}/>
+      <!-- Tiny Fluttery KittyCorn Wings -->
+      <path d="M 500 456 C 524 362 624 326 674 370 C 702 394 684 434 640 442 C 664 462 642 496 598 492 C 606 518 570 536 532 514 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 550 436 Q 604 398 650 398 M 544 468 Q 594 456 632 464" fill="none" ${THIN}/>
 
-      <!-- Back Legs -->
-      <path d="M 358 556 L 346 654 C 344 674 398 674 400 654 L 408 564 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 556 556 L 568 654 C 570 674 624 674 622 654 L 606 556 Z" fill="#ffffff" ${LINE}/>
+      <!-- Back Chubby Kitten Legs -->
+      <path d="M 358 558 L 348 654 C 346 676 398 676 400 654 L 408 564 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 556 558 L 566 654 C 568 676 620 676 618 654 L 604 558 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Chubby Kitten-Unicorn Body -->
-      <path d="M 346 442 C 322 508 338 588 408 608 C 474 626 558 626 610 594 C 656 566 664 494 624 456 C 584 418 494 424 412 418 Z" fill="#ffffff" ${LINE}/>
+      <!-- Chubby Baby KittyCorn Body -->
+      <path d="M 346 444 C 322 508 338 588 408 608 C 474 626 558 626 610 594 C 656 566 664 494 624 456 C 584 418 494 424 412 418 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Front Legs -->
-      <path d="M 404 562 L 398 672 C 398 692 452 692 454 672 L 458 566 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 508 562 L 516 672 C 516 692 570 692 568 672 L 560 562 Z" fill="#ffffff" ${LINE}/>
+      <!-- Front Chubby Kitten Legs -->
+      <path d="M 404 562 L 398 672 C 398 692 450 692 452 672 L 456 566 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 508 562 L 516 672 C 516 692 568 692 566 672 L 558 562 Z" fill="#ffffff" ${LINE}/>
 
       <!-- Cute Heart Hip Patch -->
       <path d="M 558 518 C 558 502 582 498 588 512 C 594 498 618 502 618 518 C 618 538 588 558 588 558 C 588 558 558 538 558 518 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Spiraled Unicorn Horn -->
-      <path d="M 366 206 L 394 68 L 434 202 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 384 122 L 414 134 M 374 164 L 424 176" fill="none" ${THIN}/>
+      <!-- Cute Spiraled Unicorn Horn Between Kitty Ears -->
+      <path d="M 366 208 L 396 68 L 434 206 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 384 122 L 414 134 M 376 164 L 424 176" fill="none" ${THIN}/>
 
-      <!-- Pointy Cat Ears -->
+      <!-- Pointy Kitty Ears -->
       <path d="M 272 288 L 244 160 L 356 226 Z" fill="#ffffff" ${LINE}/>
       <path d="M 284 264 L 268 196 L 334 232 Z" fill="#ffffff" ${THIN}/>
       <path d="M 520 288 L 548 160 L 436 226 Z" fill="#ffffff" ${LINE}/>
       <path d="M 508 264 L 524 196 L 458 232 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Big Kawaii KittyCorn Head -->
+      <!-- Big Adorable Baby KittyCorn Head -->
       <ellipse cx="396" cy="322" rx="146" ry="122" fill="#ffffff" ${LINE}/>
 
-      <!-- Fluffy Forelock Tuft -->
-      <path d="M 352 204 C 378 188 430 198 446 238 C 414 252 372 246 352 226 Z" fill="#ffffff" ${LINE}/>
+      <!-- Fluffy Curly Forelock Tuft -->
+      <path d="M 346 212 C 378 188 432 198 448 238 C 414 254 370 246 346 226 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Adorable Face & Whiskers -->
-      <ellipse cx="308" cy="356" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="484" cy="356" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="344" cy="320" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="338" cy="312" r="6" fill="#ffffff"/>
-      <ellipse cx="448" cy="320" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="442" cy="312" r="6" fill="#ffffff"/>
-      <path d="M 324 302 L 310 292 M 468 302 L 482 292" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
-      <polygon points="380,346 412,346 396,366" fill="#ffffff" ${THIN}/>
+      <!-- Big Sparkling Baby Eyes with Lashes -->
+      <ellipse cx="308" cy="360" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <ellipse cx="484" cy="360" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <ellipse cx="344" cy="322" rx="24" ry="26" fill="#ffffff" ${THIN}/>
+      <ellipse cx="346" cy="324" rx="15" ry="19" fill="#2b2236"/>
+      <circle cx="340" cy="316" r="6" fill="#ffffff"/>
+      <path d="M 320 308 L 304 296" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+
+      <ellipse cx="448" cy="322" rx="24" ry="26" fill="#ffffff" ${THIN}/>
+      <ellipse cx="446" cy="324" rx="15" ry="19" fill="#2b2236"/>
+      <circle cx="440" cy="316" r="6" fill="#ffffff"/>
+      <path d="M 472 308 L 488 296" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+
+      <polygon points="380,348 412,348 396,368" fill="#ffffff" ${THIN}/>
       <path d="M 368 380 Q 382 396 396 380 Q 410 396 424 380" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
       <path d="M 232 330 L 278 338 M 228 360 L 276 360 M 560 330 L 514 338 M 564 360 L 516 360" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
     </svg>`
@@ -1253,105 +1536,103 @@ export const GABBY_PAGES = [
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
       <!-- Floating Hearts & Sparkles -->
-      <path d="M 150 184 C 150 160 182 156 188 176 C 194 156 226 160 226 184 C 226 210 188 236 188 236 C 188 236 150 210 150 184 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 812 164 L 826 200 L 864 206 L 826 218 L 812 254 L 798 218 L 760 206 L 798 200 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 148 182 C 148 158 180 154 186 174 C 192 154 224 158 224 182 C 224 208 186 234 186 234 C 186 234 148 208 148 182 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 814 162 L 828 198 L 866 204 L 828 216 L 814 252 L 800 216 L 762 204 L 800 198 Z" fill="#ffffff" ${THIN}/>
 
       <!-- Cozy Floor Surface -->
-      <path d="M -10 688 Q 500 652 1010 688 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <path d="M -10 692 Q 500 658 1010 692 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Chunky Cheese Wedge on Left -->
+      <!-- Chunky Swiss Cheese Snack on Left -->
       <g>
-        <path d="M 78 610 L 214 562 L 246 626 L 78 626 Z" fill="#ffffff" ${LINE}/>
-        <rect x="78" y="626" width="168" height="92" rx="12" fill="#ffffff" ${LINE}/>
-        <circle cx="122" cy="662" r="16" fill="#ffffff" ${THIN}/>
-        <circle cx="176" cy="686" r="14" fill="#ffffff" ${THIN}/>
-        <circle cx="212" cy="654" r="12" fill="#ffffff" ${THIN}/>
+        <path d="M 74 612 L 210 564 L 242 628 L 74 628 Z" fill="#ffffff" ${LINE}/>
+        <rect x="74" y="628" width="168" height="92" rx="12" fill="#ffffff" ${LINE}/>
+        <circle cx="118" cy="664" r="16" fill="#ffffff" ${THIN}/>
+        <circle cx="172" cy="688" r="14" fill="#ffffff" ${THIN}/>
+        <circle cx="208" cy="656" r="12" fill="#ffffff" ${THIN}/>
       </g>
 
-      <!-- Plump Strawberries on Right -->
+      <!-- Plump Strawberry Snack on Right -->
       <g>
-        <path d="M 776 616 C 756 648 776 724 830 724 C 884 724 904 648 884 616 C 864 588 796 588 776 616 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 782 606 Q 806 624 830 600 Q 854 624 878 606 L 854 574 L 830 588 L 806 574 Z" fill="#ffffff" ${LINE}/>
-        <circle cx="806" cy="656" r="6" fill="#2b2236"/>
-        <circle cx="854" cy="656" r="6" fill="#2b2236"/>
-        <circle cx="830" cy="690" r="6" fill="#2b2236"/>
+        <path d="M 778 618 C 758 650 778 726 832 726 C 886 726 906 650 886 618 C 866 590 798 590 778 618 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 784 608 Q 808 626 832 602 Q 856 626 880 608 L 856 576 L 832 590 L 808 576 Z" fill="#ffffff" ${LINE}/>
+        <circle cx="808" cy="658" r="6" fill="#2b2236"/>
+        <circle cx="856" cy="658" r="6" fill="#2b2236"/>
+        <circle cx="832" cy="692" r="6" fill="#2b2236"/>
       </g>
 
-      <!-- BOTTOM LEFT HAMSTER KITTY -->
+      <!-- BOTTOM LEFT HAMSTER KITTY (Egg-shaped with Whiskers & Cookie!) -->
       <g>
-        <!-- Tiny Cat Ears -->
-        <path d="M 278 446 L 262 372 L 332 414 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 454 446 L 470 372 L 400 414 Z" fill="#ffffff" ${LINE}/>
-        <!-- Chubby Egg Body -->
-        <ellipse cx="366" cy="566" rx="134" ry="148" fill="#ffffff" ${LINE}/>
-        <!-- Belly Patch -->
-        <ellipse cx="366" cy="620" rx="76" ry="72" fill="#ffffff" ${THIN}/>
-        <!-- Tiny Paws -->
-        <ellipse cx="294" cy="596" rx="28" ry="20" fill="#ffffff" ${THIN}/>
-        <ellipse cx="438" cy="596" rx="28" ry="20" fill="#ffffff" ${THIN}/>
-        <!-- Face -->
-        <ellipse cx="294" cy="530" rx="20" ry="13" fill="#ffffff" ${THIN}/>
-        <ellipse cx="438" cy="530" rx="20" ry="13" fill="#ffffff" ${THIN}/>
-        <circle cx="322" cy="500" r="15" fill="#2b2236"/>
-        <circle cx="317" cy="494" r="5" fill="#ffffff"/>
-        <circle cx="410" cy="500" r="15" fill="#2b2236"/>
-        <circle cx="405" cy="494" r="5" fill="#ffffff"/>
-        <polygon points="354,518 378,518 366,534" fill="#ffffff" ${THIN}/>
-        <path d="M 344 544 Q 355 558 366 544 Q 377 558 388 544" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 284 446 L 268 372 L 336 414 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 448 446 L 464 372 L 396 414 Z" fill="#ffffff" ${LINE}/>
+        <!-- True Egg-Shaped Plump Body -->
+        <path d="M 366 418 C 448 418 504 510 500 598 C 496 676 442 718 366 718 C 290 718 236 676 232 598 C 228 510 284 418 366 418 Z" fill="#ffffff" ${LINE}/>
+        <ellipse cx="366" cy="628" rx="76" ry="68" fill="#ffffff" ${THIN}/>
+        <!-- Tiny Paws Holding a Mini Cookie -->
+        <circle cx="366" cy="614" r="24" fill="#ffffff" ${THIN}/>
+        <circle cx="358" cy="608" r="4" fill="#2b2236"/>
+        <circle cx="374" cy="618" r="4" fill="#2b2236"/>
+        <ellipse cx="322" cy="612" rx="24" ry="18" fill="#ffffff" ${THIN}/>
+        <ellipse cx="410" cy="612" rx="24" ry="18" fill="#ffffff" ${THIN}/>
+        <!-- Cute Face & Whiskers -->
+        <ellipse cx="294" cy="534" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+        <ellipse cx="438" cy="534" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+        <circle cx="322" cy="504" r="15" fill="#2b2236"/>
+        <circle cx="317" cy="498" r="5" fill="#ffffff"/>
+        <circle cx="410" cy="504" r="15" fill="#2b2236"/>
+        <circle cx="405" cy="498" r="5" fill="#ffffff"/>
+        <polygon points="354,522 378,522 366,536" fill="#ffffff" ${THIN}/>
+        <path d="M 344 546 Q 355 560 366 546 Q 377 560 388 546" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 244 514 L 278 522 M 240 538 L 276 538 M 478 516 L 454 522 M 480 538 L 456 538" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
       </g>
 
-      <!-- BOTTOM RIGHT HAMSTER KITTY -->
+      <!-- BOTTOM RIGHT HAMSTER KITTY (Egg-shaped with Cute Bow & Whiskers!) -->
       <g>
-        <!-- Tiny Cat Ears -->
-        <path d="M 546 446 L 530 372 L 600 414 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 722 446 L 738 372 L 668 414 Z" fill="#ffffff" ${LINE}/>
-        <!-- Chubby Egg Body -->
-        <ellipse cx="634" cy="566" rx="134" ry="148" fill="#ffffff" ${LINE}/>
-        <!-- Belly Patch -->
-        <ellipse cx="634" cy="620" rx="76" ry="72" fill="#ffffff" ${THIN}/>
-        <!-- Tiny Paws -->
-        <ellipse cx="562" cy="596" rx="28" ry="20" fill="#ffffff" ${THIN}/>
-        <ellipse cx="706" cy="596" rx="28" ry="20" fill="#ffffff" ${THIN}/>
-        <!-- Cute Tiny Bow by Ear -->
+        <path d="M 552 446 L 536 372 L 604 414 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 716 446 L 732 372 L 664 414 Z" fill="#ffffff" ${LINE}/>
+        <!-- True Egg-Shaped Plump Body -->
+        <path d="M 634 418 C 716 418 772 510 768 598 C 764 676 710 718 634 718 C 558 718 504 676 500 598 C 496 510 552 418 634 418 Z" fill="#ffffff" ${LINE}/>
+        <ellipse cx="634" cy="628" rx="76" ry="68" fill="#ffffff" ${THIN}/>
+        <ellipse cx="566" cy="604" rx="26" ry="18" fill="#ffffff" ${THIN}/>
+        <ellipse cx="702" cy="604" rx="26" ry="18" fill="#ffffff" ${THIN}/>
+        <!-- Cute Bow by Ear -->
         <path d="M 690 426 C 674 402 648 410 656 432 Z" fill="#ffffff" ${THIN}/>
         <path d="M 704 426 C 722 402 746 410 736 432 Z" fill="#ffffff" ${THIN}/>
         <circle cx="697" cy="428" r="10" fill="#ffffff" ${THIN}/>
-        <!-- Face -->
-        <ellipse cx="562" cy="530" rx="20" ry="13" fill="#ffffff" ${THIN}/>
-        <ellipse cx="706" cy="530" rx="20" ry="13" fill="#ffffff" ${THIN}/>
-        <circle cx="590" cy="500" r="15" fill="#2b2236"/>
-        <circle cx="585" cy="494" r="5" fill="#ffffff"/>
-        <circle cx="678" cy="500" r="15" fill="#2b2236"/>
-        <circle cx="673" cy="494" r="5" fill="#ffffff"/>
-        <polygon points="622,518 646,518 634,534" fill="#ffffff" ${THIN}/>
-        <path d="M 612 544 Q 623 558 634 544 Q 645 558 656 544" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+        <!-- Cute Face & Whiskers -->
+        <ellipse cx="562" cy="534" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+        <ellipse cx="706" cy="534" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+        <circle cx="590" cy="504" r="15" fill="#2b2236"/>
+        <circle cx="585" cy="498" r="5" fill="#ffffff"/>
+        <circle cx="678" cy="504" r="15" fill="#2b2236"/>
+        <circle cx="673" cy="498" r="5" fill="#ffffff"/>
+        <polygon points="622,522 646,522 634,536" fill="#ffffff" ${THIN}/>
+        <path d="M 612 546 Q 623 560 634 546 Q 645 560 656 546" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 522 516 L 546 522 M 520 538 L 544 538 M 756 514 L 722 522 M 760 538 L 724 538" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
       </g>
 
-      <!-- TOP HAMSTER KITTY (stacked happily in center!) -->
+      <!-- TOP HAMSTER KITTY (Stacked Happily in Pyramid Center with Big Bow & Whiskers!) -->
       <g>
-        <!-- Tiny Cat Ears -->
-        <path d="M 412 204 L 396 126 L 466 170 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 588 204 L 604 126 L 534 170 Z" fill="#ffffff" ${LINE}/>
-        <!-- Cute Top Bow -->
+        <path d="M 418 206 L 402 128 L 470 172 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 582 206 L 598 128 L 530 172 Z" fill="#ffffff" ${LINE}/>
+        <!-- Big Top Bow -->
         <path d="M 494 166 C 460 132 426 146 436 178 C 444 202 476 196 494 180 Z" fill="#ffffff" ${LINE}/>
         <path d="M 506 166 C 540 132 574 146 564 178 C 556 202 524 196 506 180 Z" fill="#ffffff" ${LINE}/>
         <circle cx="500" cy="174" r="18" fill="#ffffff" ${LINE}/>
-        <!-- Chubby Egg Body -->
-        <ellipse cx="500" cy="318" rx="134" ry="142" fill="#ffffff" ${LINE}/>
-        <!-- Belly Patch -->
-        <ellipse cx="500" cy="374" rx="74" ry="66" fill="#ffffff" ${THIN}/>
-        <!-- Tiny Paws -->
-        <ellipse cx="428" cy="356" rx="28" ry="20" fill="#ffffff" ${THIN}/>
-        <ellipse cx="572" cy="356" rx="28" ry="20" fill="#ffffff" ${THIN}/>
-        <!-- Face -->
-        <ellipse cx="428" cy="292" rx="20" ry="13" fill="#ffffff" ${THIN}/>
-        <ellipse cx="572" cy="292" rx="20" ry="13" fill="#ffffff" ${THIN}/>
-        <circle cx="456" cy="264" r="15" fill="#2b2236"/>
-        <circle cx="451" cy="258" r="5" fill="#ffffff"/>
-        <circle cx="544" cy="264" r="15" fill="#2b2236"/>
-        <circle cx="539" cy="258" r="5" fill="#ffffff"/>
-        <polygon points="488,282 512,282 500,298" fill="#ffffff" ${THIN}/>
-        <path d="M 478 308 Q 489 322 500 308 Q 511 322 522 308" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+        <!-- True Egg-Shaped Plump Body -->
+        <path d="M 500 178 C 580 178 636 266 632 350 C 628 424 574 464 500 464 C 426 464 372 424 368 350 C 364 266 420 178 500 178 Z" fill="#ffffff" ${LINE}/>
+        <ellipse cx="500" cy="382" rx="74" ry="62" fill="#ffffff" ${THIN}/>
+        <ellipse cx="432" cy="360" rx="26" ry="18" fill="#ffffff" ${THIN}/>
+        <ellipse cx="568" cy="360" rx="26" ry="18" fill="#ffffff" ${THIN}/>
+        <!-- Cute Face & Whiskers -->
+        <ellipse cx="428" cy="296" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+        <ellipse cx="572" cy="296" rx="20" ry="12" fill="#ffffff" ${THIN}/>
+        <circle cx="456" cy="268" r="15" fill="#2b2236"/>
+        <circle cx="451" cy="262" r="5" fill="#ffffff"/>
+        <circle cx="544" cy="268" r="15" fill="#2b2236"/>
+        <circle cx="539" cy="262" r="5" fill="#ffffff"/>
+        <polygon points="488,286 512,286 500,300" fill="#ffffff" ${THIN}/>
+        <path d="M 478 310 Q 489 324 500 310 Q 511 324 522 310" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 380 278 L 414 286 M 376 302 L 412 302 M 620 278 L 586 286 M 624 302 L 588 302" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
       </g>
     </svg>`
   },
@@ -1365,63 +1646,66 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Popping Confetti Stars, Hearts & Ribbons -->
-      <path d="M 182 152 L 198 194 L 242 200 L 208 228 L 218 272 L 182 248 L 146 272 L 156 228 L 122 200 L 166 194 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 818 148 L 834 190 L 878 196 L 844 224 L 854 268 L 818 244 L 782 268 L 792 224 L 758 196 L 802 190 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 122 356 C 122 332 154 328 160 348 C 166 328 198 332 198 356 C 198 382 160 408 160 408 C 160 408 122 382 122 356 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 804 352 C 804 328 836 324 842 344 C 848 324 880 328 880 352 C 880 378 842 404 842 404 C 842 404 804 378 804 352 Z" fill="#ffffff" ${LINE}/>
+      <!-- Burst of Popping Sparkles, Stars, Hearts & Confetti -->
+      <path d="M 176 146 L 192 188 L 236 194 L 202 222 L 212 266 L 176 242 L 140 266 L 150 222 L 116 194 L 160 188 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 824 144 L 840 186 L 884 192 L 850 220 L 860 264 L 824 240 L 788 264 L 798 220 L 764 192 L 808 186 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 116 352 C 116 328 148 324 154 344 C 160 324 192 328 192 352 C 192 378 154 404 154 404 C 154 404 116 378 116 352 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 808 350 C 808 326 840 322 846 342 C 852 322 884 326 884 350 C 884 376 846 402 846 402 C 846 402 808 376 808 350 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Coiled Party Streamers -->
-      <path d="M 272 240 C 242 276 296 312 272 354" fill="none" ${LINE}/>
-      <path d="M 728 240 C 758 276 704 312 728 354" fill="none" ${LINE}/>
-      <circle cx="298" cy="158" r="22" fill="#ffffff" ${THIN}/>
-      <circle cx="702" cy="158" r="22" fill="#ffffff" ${THIN}/>
+      <!-- Coiled Party Streamers & Sparkles -->
+      <path d="M 270 236 C 240 272 294 308 270 350" fill="none" ${LINE}/>
+      <path d="M 730 236 C 760 272 706 308 730 350" fill="none" ${LINE}/>
+      <path d="M 296 124 L 306 150 L 334 156 L 306 164 L 296 190 L 286 164 L 258 156 L 286 150 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 704 124 L 714 150 L 742 156 L 714 164 L 704 190 L 694 164 L 666 156 L 694 150 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Ground shadow -->
-      <ellipse cx="500" cy="734" rx="280" ry="34" fill="#ffffff" ${LINE}/>
+      <!-- Ground Shadow -->
+      <ellipse cx="500" cy="738" rx="282" ry="34" fill="#ffffff" ${LINE}/>
 
-      <!-- Back Open Lid Flap with Pointy Cat Ears -->
-      <path d="M 328 264 L 308 146 L 418 220 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 340 242 L 328 182 L 392 224 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 672 264 L 692 146 L 582 220 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 660 242 L 672 182 L 608 224 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 316 426 L 342 222 L 658 222 L 684 426 Z" fill="#ffffff" ${LINE}/>
+      <!-- Open Hinged Box Lid with Pointy Cat Ears cleanly on top -->
+      <path d="M 332 230 L 306 116 L 424 218 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 342 214 L 326 154 L 394 212 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 668 230 L 694 116 L 576 218 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 658 214 L 674 154 L 606 212 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 314 426 L 332 218 L 668 218 L 686 426 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Cat-Ear Envelope popping out of the box! -->
+      <!-- Cute Cat-Ear Meow-Mail Note Popping Out! -->
       <g>
-        <path d="M 412 246 L 396 178 L 458 224 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 588 246 L 604 178 L 542 224 Z" fill="#ffffff" ${LINE}/>
-        <rect x="386" y="230" width="228" height="172" rx="18" fill="#ffffff" ${LINE}/>
-        <path d="M 386 242 L 500 330 L 614 242" fill="none" ${LINE}/>
-        <!-- Heart Wax Seal -->
-        <path d="M 472 316 C 472 298 496 294 500 310 C 504 294 528 298 528 316 C 528 338 500 356 500 356 C 500 356 472 338 472 316 Z" fill="#ffffff" ${THIN}/>
+        <path d="M 416 254 L 402 192 L 458 234 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 584 254 L 598 192 L 542 234 Z" fill="#ffffff" ${LINE}/>
+        <rect x="392" y="240" width="216" height="162" rx="18" fill="#ffffff" ${LINE}/>
+        <path d="M 392 252 L 500 336 L 608 252" fill="none" ${LINE}/>
+        <path d="M 472 322 C 472 304 496 300 500 316 C 504 300 528 304 528 322 C 528 344 500 362 500 362 C 500 362 472 344 472 322 Z" fill="#ffffff" ${THIN}/>
       </g>
 
-      <!-- Left & Right Open Box Flaps -->
+      <!-- Left & Right Open Box Flaps with Stripes -->
       <path d="M 300 426 L 204 374 L 236 474 L 300 502 Z" fill="#ffffff" ${LINE}/>
       <path d="M 700 426 L 796 374 L 764 474 L 700 502 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Main Delivery Box Front -->
-      <rect x="300" y="426" width="400" height="302" rx="24" fill="#ffffff" ${LINE}/>
+      <!-- Iconic Striped Cat-Ear Parcel Box Front -->
+      <rect x="300" y="426" width="400" height="304" rx="24" fill="#ffffff" ${LINE}/>
+      <!-- Iconic Candy Stripes Framing Sides of Parcel Box -->
+      <path d="M 358 426 L 358 730 M 642 426 L 642 730" fill="none" ${THIN}/>
+      <path d="M 300 486 L 358 486 M 300 546 L 358 546 M 300 666 L 358 666" fill="none" ${THIN}/>
+      <path d="M 642 486 L 700 486 M 642 546 L 700 546 M 642 666 L 700 666" fill="none" ${THIN}/>
 
-      <!-- Wrapping Ribbon Band -->
-      <rect x="300" y="616" width="400" height="44" fill="#ffffff" ${THIN}/>
+      <!-- Horizontal Ribbon Band -->
+      <rect x="300" y="616" width="400" height="42" fill="#ffffff" ${THIN}/>
 
-      <!-- Cute Cat Face on the Parcel Box -->
-      <ellipse cx="400" cy="548" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="600" cy="548" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="436" cy="508" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="430" cy="500" r="6" fill="#ffffff"/>
-      <ellipse cx="564" cy="508" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="558" cy="500" r="6" fill="#ffffff"/>
+      <!-- Cute Cat Face on Front of Delivery Box -->
+      <ellipse cx="404" cy="548" rx="20" ry="13" fill="#ffffff" ${THIN}/>
+      <ellipse cx="596" cy="548" rx="20" ry="13" fill="#ffffff" ${THIN}/>
+      <ellipse cx="438" cy="508" rx="18" ry="22" fill="#2b2236"/>
+      <circle cx="432" cy="500" r="6" fill="#ffffff"/>
+      <ellipse cx="562" cy="508" rx="18" ry="22" fill="#2b2236"/>
+      <circle cx="556" cy="500" r="6" fill="#ffffff"/>
       <polygon points="482,534 518,534 500,554" fill="#ffffff" ${THIN}/>
       <path d="M 468 568 Q 484 586 500 568 Q 516 586 532 568" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <path d="M 332 518 L 382 526 M 330 548 L 380 548 M 668 518 L 618 526 M 670 548 L 620 548" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 366 518 L 398 526 M 364 548 L 396 548 M 634 518 L 602 526 M 636 548 L 604 548" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
 
-      <!-- Big Ribbon Bow on Bottom Band -->
-      <path d="M 492 636 C 446 594 396 610 410 656 C 420 686 466 676 492 652 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 508 636 C 554 594 604 610 590 656 C 580 686 534 676 508 652 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="642" r="24" fill="#ffffff" ${LINE}/>
+      <!-- Big Ribbon Bow on Front -->
+      <path d="M 492 634 C 446 592 396 608 410 654 C 420 684 466 674 492 650 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 508 634 C 554 592 604 608 590 654 C 580 684 534 674 508 650 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="500" cy="640" r="24" fill="#ffffff" ${LINE}/>
     </svg>`
   },
 
@@ -1434,68 +1718,79 @@ export const GABBY_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Rainbow Party Banner Strung Across Top -->
-      <path d="M 40 96 Q 500 206 960 96" fill="none" ${LINE}/>
-      <polygon points="104,114 210,136 144,230" fill="#ffffff" ${LINE}/>
-      <polygon points="222,138 334,154 274,252" fill="#ffffff" ${LINE}/>
-      <polygon points="348,156 466,164 408,266" fill="#ffffff" ${LINE}/>
-      <polygon points="534,164 652,156 592,266" fill="#ffffff" ${LINE}/>
-      <polygon points="666,154 778,138 726,252" fill="#ffffff" ${LINE}/>
-      <polygon points="790,136 896,114 856,230" fill="#ffffff" ${LINE}/>
+      <!-- Hanging Party Pennant Banner Strung Across Top -->
+      <path d="M 36 92 Q 500 202 964 92" fill="none" ${LINE}/>
+      <polygon points="98,110 204,132 138,224" fill="#ffffff" ${LINE}/>
+      <polygon points="216,134 328,150 268,246" fill="#ffffff" ${LINE}/>
+      <polygon points="342,152 460,160 402,260" fill="#ffffff" ${LINE}/>
+      <polygon points="540,160 658,152 598,260" fill="#ffffff" ${LINE}/>
+      <polygon points="672,150 784,134 732,246" fill="#ffffff" ${LINE}/>
+      <polygon points="796,132 902,110 862,224" fill="#ffffff" ${LINE}/>
 
-      <!-- Glitter Stars floating above table -->
-      <path d="M 500 218 L 514 252 L 550 258 L 514 268 L 500 302 L 486 268 L 450 258 L 486 252 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 118 308 L 128 336 L 158 342 L 128 350 L 118 378 L 108 350 L 78 342 L 108 336 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 884 304 L 894 332 L 924 338 L 894 346 L 884 374 L 874 346 L 844 338 L 874 332 Z" fill="#ffffff" ${THIN}/>
+      <!-- Glitter Sparkles -->
+      <path d="M 500 212 L 514 246 L 550 252 L 514 262 L 500 296 L 486 262 L 450 252 L 486 246 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 104 294 L 114 320 L 142 326 L 114 334 L 104 360 L 94 334 L 66 326 L 94 320 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 896 290 L 906 316 L 934 322 L 906 330 L 896 356 L 886 330 L 858 322 L 886 316 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Craft Table with Scalloped Tablecloth -->
-      <rect x="44" y="612" width="912" height="156" rx="18" fill="#ffffff" ${LINE}/>
-      <path d="M 44 612 L 956 612 L 956 664 Q 904 704 854 664 Q 802 704 752 664 Q 700 704 650 664 Q 598 704 548 664 Q 498 704 448 664 Q 396 704 346 664 Q 294 704 244 664 Q 192 704 142 664 Q 92 704 44 664 Z" fill="#ffffff" ${LINE}/>
+      <!-- Baby Box Craft Table with Scalloped Tablecloth -->
+      <rect x="40" y="616" width="920" height="154" rx="18" fill="#ffffff" ${LINE}/>
+      <path d="M 40 616 L 960 616 L 960 668 Q 908 708 858 668 Q 806 708 756 668 Q 704 708 654 668 Q 602 708 552 668 Q 500 708 448 668 Q 396 708 346 668 Q 294 708 244 668 Q 192 708 142 668 Q 92 708 40 668 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Giant Artist Paint Palette on Left -->
+      <!-- Cat-Shaped Artist Paint Palette on Left! -->
       <g>
-        <!-- Paintbrushes behind palette -->
-        <path d="M 152 464 L 184 356 L 210 364 L 178 472 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 184 356 C 176 322 204 294 226 306 C 234 334 222 356 210 364 Z" fill="#ffffff" ${LINE}/>
-        <!-- Palette body -->
-        <path d="M 102 536 C 90 444 172 374 276 382 C 364 388 416 446 404 514 C 394 568 338 564 328 592 C 318 622 252 636 186 620 C 128 606 108 576 102 536 Z" fill="#ffffff" ${LINE}/>
+        <!-- Paintbrush tucked behind palette -->
+        <path d="M 134 440 L 166 332 L 192 340 L 160 448 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 166 332 C 158 298 186 270 208 282 C 216 310 204 332 192 340 Z" fill="#ffffff" ${LINE}/>
+        <!-- Cat Ears on the Paint Palette! -->
+        <path d="M 102 450 L 88 358 L 178 404 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 324 450 L 338 358 L 248 404 Z" fill="#ffffff" ${LINE}/>
+        <!-- Rounded Cat-Head Palette Body -->
+        <path d="M 80 522 C 76 436 138 392 213 392 C 288 392 350 436 346 522 C 342 584 300 576 290 604 C 280 632 216 640 160 626 C 106 612 84 572 80 522 Z" fill="#ffffff" ${LINE}/>
         <!-- 5 Chunky Paint Blobs & Thumb Hole -->
-        <circle cx="176" cy="462" r="28" fill="#ffffff" ${THIN}/>
-        <circle cx="256" cy="432" r="28" fill="#ffffff" ${THIN}/>
-        <circle cx="336" cy="462" r="28" fill="#ffffff" ${THIN}/>
-        <circle cx="348" cy="534" r="26" fill="#ffffff" ${THIN}/>
-        <circle cx="172" cy="546" r="26" fill="#ffffff" ${THIN}/>
-        <ellipse cx="254" cy="576" rx="28" ry="20" fill="#ffffff" ${LINE}/>
+        <circle cx="146" cy="466" r="24" fill="#ffffff" ${THIN}/>
+        <circle cx="213" cy="442" r="24" fill="#ffffff" ${THIN}/>
+        <circle cx="280" cy="466" r="24" fill="#ffffff" ${THIN}/>
+        <circle cx="288" cy="536" r="24" fill="#ffffff" ${THIN}/>
+        <circle cx="142" cy="548" r="24" fill="#ffffff" ${THIN}/>
+        <ellipse cx="212" cy="580" rx="26" ry="18" fill="#ffffff" ${LINE}/>
       </g>
 
-      <!-- Craft Paper Cat-Ear Headband in Center -->
+      <!-- Striped Paper Cat-Ear Headband & Scissors in Center-Left -->
       <g>
-        <path d="M 412 486 L 392 384 L 478 446 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 424 468 L 414 416 L 460 450 Z" fill="#ffffff" ${THIN}/>
-        <path d="M 596 486 L 616 384 L 530 446 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 584 468 L 594 416 L 548 450 Z" fill="#ffffff" ${THIN}/>
-        <path d="M 404 596 C 396 422 612 422 604 596 L 570 596 C 574 464 434 464 438 596 Z" fill="#ffffff" ${LINE}/>
-        <!-- Paper Heart Cutout inside -->
-        <path d="M 466 552 C 466 530 496 526 504 546 C 512 526 542 530 542 552 C 542 578 504 604 504 604 C 504 604 466 578 466 552 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 380 508 L 360 414 L 442 470 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 372 468 L 412 456" fill="none" ${THIN}/>
+        <path d="M 552 508 L 572 414 L 490 470 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 560 468 L 520 456" fill="none" ${THIN}/>
+        <path d="M 372 614 C 364 446 568 446 560 614 L 528 614 C 532 488 400 488 404 614 Z" fill="#ffffff" ${LINE}/>
+        <!-- Cute Craft Scissors resting neatly inside headband arch -->
+        <path d="M 424 600 L 524 562 L 530 580 L 430 618 Z" fill="#ffffff" ${THIN}/>
+        <path d="M 428 578 L 528 606 L 522 624 L 422 596 Z" fill="#ffffff" ${THIN}/>
+        <circle cx="416" cy="580" r="16" fill="#ffffff" ${THIN}/>
+        <circle cx="416" cy="616" r="16" fill="#ffffff" ${THIN}/>
       </g>
 
-      <!-- Striped Crayon Jar with 4 Chunky Crayons on Right -->
+      <!-- Craft Glue Bottle standing cleanly beside Headband -->
       <g>
-        <!-- 4 Crayons sticking out -->
-        <path d="M 692 448 L 672 346 L 692 302 L 716 340 L 732 448 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 672 346 L 716 340 M 680 388 L 722 382" fill="none" ${THIN}/>
+        <path d="M 602 458 L 638 458 L 620 404 Z" fill="#ffffff" ${LINE}/>
+        <rect x="594" y="458" width="52" height="22" rx="6" fill="#ffffff" ${THIN}/>
+        <rect x="578" y="480" width="84" height="140" rx="18" fill="#ffffff" ${LINE}/>
+        <path d="M 600 542 C 600 528 618 526 620 538 C 622 526 640 528 640 542 C 640 558 620 572 620 572 C 620 572 600 558 600 542 Z" fill="#ffffff" ${THIN}/>
+      </g>
 
-        <path d="M 738 448 L 736 332 L 758 286 L 780 332 L 778 448 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 736 332 L 780 332 M 737 376 L 779 376" fill="none" ${THIN}/>
+      <!-- Striped Crayon Jar with Chunky Crayons on Right -->
+      <g>
+        <!-- 3 Chunky Crayons sticking out -->
+        <path d="M 716 456 L 696 354 L 716 310 L 740 348 L 756 456 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 696 354 L 740 348 M 704 396 L 746 390" fill="none" ${THIN}/>
+        <path d="M 762 456 L 760 340 L 782 294 L 804 340 L 802 456 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 760 340 L 804 340 M 761 384 L 803 384" fill="none" ${THIN}/>
+        <path d="M 808 456 L 822 346 L 848 306 L 866 352 L 848 456 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 822 346 L 866 352 M 816 390 L 858 396" fill="none" ${THIN}/>
 
-        <path d="M 784 448 L 798 338 L 824 298 L 842 344 L 824 448 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 798 338 L 842 344 M 792 382 L 834 388" fill="none" ${THIN}/>
-
-        <!-- Mason Jar Body -->
-        <rect x="668" y="446" width="184" height="172" rx="28" fill="#ffffff" ${LINE}/>
-        <rect x="656" y="426" width="208" height="32" rx="14" fill="#ffffff" ${LINE}/>
-        <!-- Cute Star Label on Jar -->
-        <path d="M 760 486 L 774 522 L 812 526 L 782 550 L 792 586 L 760 566 L 728 586 L 738 550 L 708 526 L 746 522 Z" fill="#ffffff" ${THIN}/>
+        <!-- Mason Jar Body with Cute Star Label -->
+        <rect x="692" y="454" width="184" height="168" rx="28" fill="#ffffff" ${LINE}/>
+        <rect x="680" y="434" width="208" height="32" rx="14" fill="#ffffff" ${LINE}/>
+        <path d="M 784 492 L 798 528 L 836 532 L 806 556 L 816 592 L 784 572 L 752 592 L 762 556 L 732 532 L 770 528 Z" fill="#ffffff" ${THIN}/>
       </g>
     </svg>`
   },
@@ -1511,75 +1806,90 @@ export const GABBY_PAGES = [
 
       <!-- Rolling Magical Fairy Garden Hills -->
       <path d="M -10 618 Q 250 562 500 606 Q 750 650 1010 596 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
-      <path d="M -10 698 Q 300 662 600 704 Q 820 734 1010 688 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <path d="M -10 700 Q 300 666 600 706 Q 820 736 1010 692 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Two Fluttering Butterflies in Sky -->
+      <!-- Two Fluttering Detailed Butterflies in Sky -->
       <g>
-        <path d="M 278 188 C 234 128 164 146 184 202 C 194 230 236 226 272 206 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 274 210 C 228 220 202 264 236 276 C 262 286 280 252 280 222 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 294 188 C 338 128 408 146 388 202 C 378 230 336 226 300 206 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 298 210 C 344 220 370 264 336 276 C 310 286 292 252 292 222 Z" fill="#ffffff" ${LINE}/>
-        <rect x="274" y="168" width="24" height="84" rx="12" fill="#ffffff" ${LINE}/>
+        <path d="M 278 184 C 234 124 164 142 184 198 C 194 226 236 222 272 202 Z" fill="#ffffff" ${LINE}/>
+        <circle cx="222" cy="182" r="14" fill="#ffffff" ${THIN}/>
+        <path d="M 274 206 C 228 216 202 260 236 272 C 262 282 280 248 280 218 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 294 184 C 338 124 408 142 388 198 C 378 226 336 222 300 202 Z" fill="#ffffff" ${LINE}/>
+        <circle cx="350" cy="182" r="14" fill="#ffffff" ${THIN}/>
+        <path d="M 298 206 C 344 216 370 260 336 272 C 310 282 292 248 292 218 Z" fill="#ffffff" ${LINE}/>
+        <rect x="274" y="164" width="24" height="84" rx="12" fill="#ffffff" ${LINE}/>
+        <path d="M 280 164 Q 266 138 254 142 M 292 164 Q 306 138 318 142" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
       </g>
       <g>
-        <path d="M 728 176 C 688 122 624 138 642 188 C 652 214 690 210 722 192 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 724 196 C 682 204 660 244 690 256 C 714 264 730 234 730 208 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 744 176 C 784 122 848 138 830 188 C 820 214 782 210 750 192 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 748 196 C 790 204 812 244 782 256 C 758 264 742 234 742 208 Z" fill="#ffffff" ${LINE}/>
-        <rect x="726" y="158" width="20" height="76" rx="10" fill="#ffffff" ${LINE}/>
+        <path d="M 728 172 C 688 118 624 134 642 184 C 652 210 690 206 722 188 Z" fill="#ffffff" ${LINE}/>
+        <circle cx="678" cy="172" r="12" fill="#ffffff" ${THIN}/>
+        <path d="M 724 192 C 682 200 660 240 690 252 C 714 260 730 230 730 204 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 744 172 C 784 118 848 134 830 184 C 820 210 782 206 750 188 Z" fill="#ffffff" ${LINE}/>
+        <circle cx="794" cy="172" r="12" fill="#ffffff" ${THIN}/>
+        <path d="M 748 192 C 790 200 812 240 782 252 C 758 260 742 230 742 204 Z" fill="#ffffff" ${LINE}/>
+        <rect x="726" y="154" width="20" height="76" rx="10" fill="#ffffff" ${LINE}/>
+        <path d="M 732 154 Q 720 132 708 136 M 740 154 Q 752 132 764 136" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
       </g>
 
-      <!-- Giant Blooming Flowers Framing Left & Right -->
+      <!-- Giant Blooming Daisies Framing Left & Right -->
       <g>
-        <path d="M 136 420 Q 112 560 142 708" fill="none" ${LINE}/>
+        <path d="M 136 416 Q 112 560 142 710" fill="none" ${LINE}/>
         <path d="M 132 586 C 76 566 64 514 114 518 C 138 520 144 556 132 586 Z" fill="#ffffff" ${LINE}/>
-        <circle cx="92" cy="396" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="180" cy="396" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="136" cy="352" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="136" cy="440" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="136" cy="396" r="34" fill="#ffffff" ${LINE}/>
+        <ellipse cx="136" cy="336" rx="26" ry="44" fill="#ffffff" ${LINE}/>
+        <ellipse cx="136" cy="456" rx="26" ry="44" fill="#ffffff" ${LINE}/>
+        <ellipse cx="76" cy="396" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+        <ellipse cx="196" cy="396" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+        <ellipse cx="94" cy="354" rx="24" ry="38" transform="rotate(-45 94 354)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="178" cy="354" rx="24" ry="38" transform="rotate(45 178 354)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="94" cy="438" rx="24" ry="38" transform="rotate(45 94 438)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="178" cy="438" rx="24" ry="38" transform="rotate(-45 178 438)" fill="#ffffff" ${LINE}/>
+        <circle cx="136" cy="396" r="36" fill="#ffffff" ${LINE}/>
       </g>
       <g>
-        <path d="M 864 420 Q 888 560 858 708" fill="none" ${LINE}/>
+        <path d="M 864 416 Q 888 560 858 710" fill="none" ${LINE}/>
         <path d="M 868 586 C 924 566 936 514 886 518 C 862 520 856 556 868 586 Z" fill="#ffffff" ${LINE}/>
-        <circle cx="820" cy="396" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="908" cy="396" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="864" cy="352" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="864" cy="440" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="864" cy="396" r="34" fill="#ffffff" ${LINE}/>
+        <ellipse cx="864" cy="336" rx="26" ry="44" fill="#ffffff" ${LINE}/>
+        <ellipse cx="864" cy="456" rx="26" ry="44" fill="#ffffff" ${LINE}/>
+        <ellipse cx="804" cy="396" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+        <ellipse cx="924" cy="396" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+        <ellipse cx="822" cy="354" rx="24" ry="38" transform="rotate(-45 822 354)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="906" cy="354" rx="24" ry="38" transform="rotate(45 906 354)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="822" cy="438" rx="24" ry="38" transform="rotate(45 822 438)" fill="#ffffff" ${LINE}/>
+        <ellipse cx="906" cy="438" rx="24" ry="38" transform="rotate(-45 906 438)" fill="#ffffff" ${LINE}/>
+        <circle cx="864" cy="396" r="36" fill="#ffffff" ${LINE}/>
       </g>
 
-      <!-- Two Cute Mini Mushroom Stools -->
+      <!-- Two Spotted Mushroom Stools -->
       <g>
-        <path d="M 244 714 L 252 636 L 306 636 L 314 714 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 206 644 C 206 584 352 584 352 644 Z" fill="#ffffff" ${LINE}/>
-        <circle cx="252" cy="616" r="14" fill="#ffffff" ${THIN}/>
-        <circle cx="306" cy="618" r="12" fill="#ffffff" ${THIN}/>
+        <path d="M 244 716 L 252 638 L 306 638 L 314 716 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 206 646 C 206 586 352 586 352 646 Z" fill="#ffffff" ${LINE}/>
+        <circle cx="252" cy="618" r="14" fill="#ffffff" ${THIN}/>
+        <circle cx="306" cy="620" r="12" fill="#ffffff" ${THIN}/>
       </g>
       <g>
-        <path d="M 686 714 L 694 636 L 748 636 L 756 714 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 648 644 C 648 584 794 584 794 644 Z" fill="#ffffff" ${LINE}/>
-        <circle cx="694" cy="618" r="12" fill="#ffffff" ${THIN}/>
-        <circle cx="748" cy="616" r="14" fill="#ffffff" ${THIN}/>
+        <path d="M 686 716 L 694 638 L 748 638 L 756 716 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 648 646 C 648 586 794 586 794 646 Z" fill="#ffffff" ${LINE}/>
+        <circle cx="694" cy="620" r="12" fill="#ffffff" ${THIN}/>
+        <circle cx="748" cy="618" r="14" fill="#ffffff" ${THIN}/>
       </g>
 
       <!-- Center Spotted Mushroom Tea Table -->
-      <path d="M 432 722 L 452 544 L 548 544 L 568 722 Q 500 742 432 722 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 294 522 C 294 434 706 434 706 522 C 706 558 636 574 500 574 C 364 574 294 558 294 522 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="364" cy="524" r="24" fill="#ffffff" ${THIN}/>
-      <circle cx="500" cy="534" r="28" fill="#ffffff" ${THIN}/>
-      <circle cx="636" cy="524" r="24" fill="#ffffff" ${THIN}/>
+      <path d="M 432 724 L 452 544 L 548 544 L 568 724 Q 500 744 432 724 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 290 524 C 290 436 710 436 710 524 C 710 560 638 576 500 576 C 362 576 290 560 290 524 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="364" cy="526" r="24" fill="#ffffff" ${THIN}/>
+      <circle cx="500" cy="536" r="28" fill="#ffffff" ${THIN}/>
+      <circle cx="636" cy="526" r="24" fill="#ffffff" ${THIN}/>
 
-      <!-- Adorable Cat-Eared Teapot on Table -->
+      <!-- Heart Steam Puff rising from Teapot Spout -->
+      <path d="M 308 308 C 308 292 328 288 332 302 C 336 288 356 292 356 308 C 356 326 332 342 332 342 C 332 342 308 326 308 308 Z" fill="#ffffff" ${THIN}/>
+
+      <!-- Adorable Cat-Ear Teapot on Table -->
       <g>
-        <!-- Spout & Handle -->
         <path d="M 412 406 C 362 396 346 356 326 358 C 316 378 336 426 408 446 Z" fill="#ffffff" ${LINE}/>
         <path d="M 588 366 C 642 354 654 434 588 448 L 584 424 C 618 416 614 382 586 388 Z" fill="#ffffff" ${LINE}/>
-        <!-- Teapot Body -->
         <ellipse cx="500" cy="408" rx="96" ry="82" fill="#ffffff" ${LINE}/>
         <!-- Lid with Cat Ears -->
-        <path d="M 442 332 L 432 278 L 480 314 Z" fill="#ffffff" ${LINE}/>
-        <path d="M 558 332 L 568 278 L 520 314 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 442 332 L 430 274 L 480 314 Z" fill="#ffffff" ${LINE}/>
+        <path d="M 558 332 L 570 274 L 520 314 Z" fill="#ffffff" ${LINE}/>
         <path d="M 424 342 C 438 302 562 302 576 342 Z" fill="#ffffff" ${LINE}/>
         <circle cx="500" cy="296" r="16" fill="#ffffff" ${LINE}/>
         <!-- Smiling Cat Face on Teapot -->
@@ -1593,12 +1903,14 @@ export const GABBY_PAGES = [
         <path d="M 480 436 Q 490 448 500 436 Q 510 448 520 436" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
       </g>
 
-      <!-- Two Cute Teacups on Table -->
+      <!-- Two Cute Teacups on Saucers -->
       <g>
+        <ellipse cx="365" cy="500" rx="44" ry="12" fill="#ffffff" ${THIN}/>
         <path d="M 332 456 C 310 456 310 486 334 486" fill="none" ${THIN}/>
         <path d="M 332 444 L 398 444 L 390 492 C 386 504 344 504 340 492 Z" fill="#ffffff" ${LINE}/>
       </g>
       <g>
+        <ellipse cx="635" cy="500" rx="44" ry="12" fill="#ffffff" ${THIN}/>
         <path d="M 668 456 C 690 456 690 486 666 486" fill="none" ${THIN}/>
         <path d="M 602 444 L 668 444 L 660 492 C 656 504 614 504 610 492 Z" fill="#ffffff" ${LINE}/>
       </g>

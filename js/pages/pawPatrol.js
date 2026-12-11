@@ -1,9 +1,102 @@
-// Original hand-crafted Paw Patrol SVG coloring pages (1000x800) with crisp closed shapes and painter-order occlusion
+// Hand-crafted authentic PAW Patrol SVG coloring pages (1000x800)
+// Crisp closed paths, natural cartoon puppy anatomy, varied lively poses, and clean painter-order occlusion
 
 const LINE = 'stroke="#2b2236" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"';
 const THIN = 'stroke="#2b2236" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"';
+const FINE = 'stroke="#2b2236" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
+
+function f(n) {
+  return Math.round(n * 10) / 10;
+}
+
+// Expressive big PAW Patrol cartoon eye (sclera + colorable iris + pupil + highlights + optional lashes)
+function pupEye(cx, cy, { rx = 24, ry = 29, lx = 3, ly = 1, lashes = 0 } = {}) {
+  const irx = f(rx * 0.72);
+  const iry = f(ry * 0.74);
+  const prx = f(rx * 0.44);
+  const pry = f(ry * 0.48);
+  const ix = f(cx + lx);
+  const iy = f(cy + ly);
+  const px = f(cx + lx * 1.15);
+  const py = f(cy + ly * 1.15);
+  const h1x = f(px - rx * 0.24);
+  const h1y = f(py - ry * 0.26);
+  const h1r = f(Math.max(4.5, rx * 0.25));
+  const h2x = f(px + rx * 0.24);
+  const h2y = f(py + ry * 0.22);
+  const h2r = f(Math.max(2.2, rx * 0.11));
+  let lashSvg = '';
+  if (lashes === -1) {
+    lashSvg = `
+      <path d="M ${f(cx - rx * 0.85)} ${f(cy - ry * 0.42)} Q ${f(cx - rx * 1.25)} ${f(cy - ry * 0.65)} ${f(cx - rx * 1.38)} ${f(cy - ry * 0.92)}" fill="none" ${FINE}/>
+      <path d="M ${f(cx - rx * 0.55)} ${f(cy - ry * 0.78)} Q ${f(cx - rx * 0.86)} ${f(cy - ry * 1.1)} ${f(cx - rx * 0.96)} ${f(cy - ry * 1.34)}" fill="none" ${FINE}/>`;
+  } else if (lashes === 1) {
+    lashSvg = `
+      <path d="M ${f(cx + rx * 0.85)} ${f(cy - ry * 0.42)} Q ${f(cx + rx * 1.25)} ${f(cy - ry * 0.65)} ${f(cx + rx * 1.38)} ${f(cy - ry * 0.92)}" fill="none" ${FINE}/>
+      <path d="M ${f(cx + rx * 0.55)} ${f(cy - ry * 0.78)} Q ${f(cx + rx * 0.86)} ${f(cy - ry * 1.1)} ${f(cx + rx * 0.96)} ${f(cy - ry * 1.34)}" fill="none" ${FINE}/>`;
+  }
+  return `<g>
+      <ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="#ffffff" stroke="#2b2236" stroke-width="7"/>
+      <ellipse cx="${ix}" cy="${iy}" rx="${irx}" ry="${iry}" fill="#ffffff" stroke="#2b2236" stroke-width="6"/>
+      <ellipse cx="${px}" cy="${py}" rx="${prx}" ry="${pry}" fill="#2b2236"/>
+      <circle cx="${h1x}" cy="${h1y}" r="${h1r}" fill="#ffffff"/>
+      <circle cx="${h2x}" cy="${h2y}" r="${h2r}" fill="#ffffff"/>${lashSvg}
+    </g>`;
+}
+
+// Crisp closed 5-pointed star
+function star(cx, cy, r, ir, strokeAttr = THIN, rotDeg = -90) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = ((rotDeg + i * 36) * Math.PI) / 180;
+    const rad = i % 2 === 0 ? r : ir;
+    pts.push(`${f(cx + Math.cos(a) * rad)} ${f(cy + Math.sin(a) * rad)}`);
+  }
+  return `<path d="M ${pts[0]} L ${pts.slice(1).join(' L ')} Z" fill="#ffffff" ${strokeAttr}/>`;
+}
+
+// Authentic PAW Patrol crest shield outline (closed path)
+function shieldD(cx, cy, w, h) {
+  const hw = w / 2;
+  const top = cy - h * 0.48;
+  const shoulderY = cy - h * 0.34;
+  const midY = cy + h * 0.08;
+  const bot = cy + h * 0.52;
+  return `M ${f(cx - hw)} ${f(shoulderY)} Q ${f(cx - hw * 0.52)} ${f(top - h * 0.06)} ${f(cx)} ${f(top + h * 0.04)} Q ${f(cx + hw * 0.52)} ${f(top - h * 0.06)} ${f(cx + hw)} ${f(shoulderY)} L ${f(cx + hw * 0.94)} ${f(midY)} C ${f(cx + hw * 0.88)} ${f(cy + h * 0.34)} ${f(cx + hw * 0.42)} ${f(bot - h * 0.06)} ${f(cx)} ${f(bot)} C ${f(cx - hw * 0.42)} ${f(bot - h * 0.06)} ${f(cx - hw * 0.88)} ${f(cy + h * 0.34)} ${f(cx - hw * 0.94)} ${f(midY)} Z`;
+}
+
+// Authentic 4-toe + 3-lobed paw print centered at (cx, cy) with radius scale s
+function pawPrint(cx, cy, s = 1, strokeAttr = THIN) {
+  const px = (x) => f(cx + x * s);
+  const py = (y) => f(cy + y * s);
+  return `<g>
+      <ellipse cx="${px(-26)}" cy="${py(-10)}" rx="${f(7.5 * s)}" ry="${f(11 * s)}" transform="rotate(-24 ${px(-26)} ${py(-10)})" fill="#ffffff" ${strokeAttr}/>
+      <ellipse cx="${px(-9)}" cy="${py(-22)}" rx="${f(8 * s)}" ry="${f(11.5 * s)}" transform="rotate(-8 ${px(-9)} ${py(-22)})" fill="#ffffff" ${strokeAttr}/>
+      <ellipse cx="${px(9)}" cy="${py(-22)}" rx="${f(8 * s)}" ry="${f(11.5 * s)}" transform="rotate(8 ${px(9)} ${py(-22)})" fill="#ffffff" ${strokeAttr}/>
+      <ellipse cx="${px(26)}" cy="${py(-10)}" rx="${f(7.5 * s)}" ry="${f(11 * s)}" transform="rotate(24 ${px(26)} ${py(-10)})" fill="#ffffff" ${strokeAttr}/>
+      <path d="M ${px(-22)} ${py(17)} C ${px(-25)} ${py(3)} ${px(-15)} ${py(-6)} ${px(0)} ${py(-6)} C ${px(15)} ${py(-6)} ${px(25)} ${py(3)} ${px(22)} ${py(17)} C ${px(19)} ${py(28)} ${px(9)} ${py(30)} ${px(0)} ${py(25)} C ${px(-9)} ${py(30)} ${px(-19)} ${py(28)} ${px(-22)} ${py(17)} Z" fill="#ffffff" ${strokeAttr}/>
+    </g>`;
+}
+
+// Fluffy cartoon cloud centered around (cx, cy) with scale s
+function cloud(cx, cy, s = 1, strokeAttr = LINE) {
+  const x = (dx) => f(cx + dx * s);
+  const y = (dy) => f(cy + dy * s);
+  return `<path d="M ${x(-68)} ${y(26)} C ${x(-94)} ${y(26)} ${x(-98)} ${y(-10)} ${x(-68)} ${y(-18)} C ${x(-66)} ${y(-52)} ${x(-22)} ${y(-64)} ${x(6)} ${y(-44)} C ${x(28)} ${y(-68)} ${x(78)} ${y(-54)} ${x(80)} ${y(-18)} C ${x(106)} ${y(-12)} ${x(108)} ${y(26)} ${x(74)} ${y(26)} Z" fill="#ffffff" ${strokeAttr}/>`;
+}
+
+// Cute cartoon triangle-rounded puppy nose
+function pupNose(cx, cy, w = 44, h = 28) {
+  const hw = w / 2;
+  const hh = h / 2;
+  return `<g>
+      <path d="M ${f(cx - hw)} ${f(cy - hh * 0.45)} C ${f(cx - hw)} ${f(cy - hh * 1.15)} ${f(cx + hw)} ${f(cy - hh * 1.15)} ${f(cx + hw)} ${f(cy - hh * 0.45)} C ${f(cx + hw)} ${f(cy + hh * 0.45)} ${f(cx + hw * 0.32)} ${f(cy + hh * 1.05)} ${f(cx)} ${f(cy + hh * 1.05)} C ${f(cx - hw * 0.32)} ${f(cy + hh * 1.05)} ${f(cx - hw)} ${f(cy + hh * 0.45)} ${f(cx - hw)} ${f(cy - hh * 0.45)} Z" fill="#2b2236"/>
+      <ellipse cx="${f(cx - hw * 0.28)}" cy="${f(cy - hh * 0.42)}" rx="${f(hw * 0.26)}" ry="${f(hh * 0.22)}" fill="#ffffff"/>
+    </g>`;
+}
 
 export const PAW_PATROL_PAGES = [
+  // 1. RESCUE LOOKOUT TOWER
   {
     id: 'paw-lookout',
     theme: 'paw-patrol',
@@ -13,77 +106,91 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Cheerful Sun -->
-      <circle cx="145" cy="135" r="52" fill="#ffffff" ${LINE}/>
-      <path d="M 145 52 L 158 76 L 132 76 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 145 218 L 158 194 L 132 194 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 62 135 L 86 122 L 86 148 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 228 135 L 204 122 L 204 148 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 86 76 L 110 88 L 96 104 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 204 76 L 194 104 L 180 88 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 86 194 L 96 166 L 110 182 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 204 194 L 180 182 L 194 166 Z" fill="#ffffff" ${THIN}/>
+      <!-- Sunny Adventure Bay Sky -->
+      <circle cx="132" cy="126" r="46" fill="#ffffff" ${LINE}/>
+      <path d="M 132 50 L 143 72 L 121 72 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 132 202 L 143 180 L 121 180 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 56 126 L 78 115 L 78 137 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 208 126 L 186 115 L 186 137 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 78 72 L 100 83 L 88 97 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 186 72 L 176 97 L 164 83 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 78 180 L 88 155 L 100 169 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 186 180 L 164 169 L 176 155 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Fluffy Sky Clouds -->
-      <path d="M 85 335 C 62 335 52 302 78 288 C 74 256 114 238 144 256 C 166 232 216 244 222 276 C 250 280 258 316 236 332 C 226 335 202 335 180 335 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 745 225 C 722 225 712 192 738 178 C 734 146 774 128 804 146 C 826 122 878 134 884 166 C 912 170 920 206 898 222 C 888 225 864 225 842 225 Z" fill="#ffffff" ${LINE}/>
+      ${cloud(148, 312, 0.85)}
+      ${cloud(822, 168, 0.92)}
 
-      <!-- Rolling Grassy Hill -->
-      <path d="M -10 645 Q 240 570 500 605 Q 760 640 1010 585 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Distant Bay Horizon Hills -->
+      <path d="M -10 618 Q 220 554 460 598 Q 740 638 1010 578 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Slide Back Loop (behind tower) -->
-      <path d="M 355 372 C 255 390 255 462 355 480 L 355 438 C 308 428 308 410 355 404 Z" fill="#ffffff" ${LINE}/>
+      <!-- Slide Back Wrap (smoothly exits deck collar and goes behind shaft on the left!) -->
+      <path d="M 378 320 C 258 342 242 422 322 466 L 352 428 C 304 404 314 374 384 358 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Lookout Tower Base & Shaft -->
-      <path d="M 355 660 L 385 300 L 555 300 L 585 660 Q 470 695 355 660 Z" fill="#ffffff" ${LINE}/>
+      <!-- Tall Slender Tapered Cylindrical Lookout Shaft -->
+      <path d="M 358 666 L 386 300 L 504 300 L 532 666 Q 445 696 358 666 Z" fill="#ffffff" ${LINE}/>
+      <!-- Shaft Base Collar Ring -->
+      <path d="M 342 652 Q 445 680 548 652 L 558 686 Q 445 718 332 686 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Curved Front Glass Elevator Strip -->
-      <rect x="444" y="328" width="52" height="225" rx="22" fill="#ffffff" ${THIN}/>
+      <!-- Front Curved Glass Elevator Tube -->
+      <rect x="422" y="308" width="46" height="254" rx="18" fill="#ffffff" ${THIN}/>
+      <!-- Elevator Car Window inside Tube -->
+      <rect x="429" y="458" width="32" height="54" rx="10" fill="#ffffff" ${FINE}/>
+      <path d="M 434 478 L 456 478" fill="none" ${FINE}/>
 
-      <!-- Arched Entry Door at Base -->
-      <path d="M 426 668 L 426 592 C 426 562 514 562 514 592 L 514 668 Q 470 680 426 668 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="492" cy="628" r="8" fill="#ffffff" ${THIN}/>
+      <!-- Arched Lookout Entry Door at Base -->
+      <path d="M 402 674 L 402 602 C 402 568 488 568 488 602 L 488 674 Q 445 686 402 674 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 445 576 L 445 678" fill="none" ${FINE}/>
+      <circle cx="430" cy="634" r="6" fill="#2b2236"/>
+      <circle cx="460" cy="634" r="6" fill="#2b2236"/>
 
-      <!-- Wrap-around Rescue Slide (front sweep & landing ramp) -->
-      <path d="M 552 342 C 668 358 688 430 575 468 C 460 506 340 518 350 458 C 356 426 420 428 492 414 C 556 402 605 386 548 374 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 548 474 C 660 478 732 536 785 628 L 732 642 C 686 566 626 520 532 516 Z" fill="#ffffff" ${LINE}/>
-      <rect x="722" y="618" width="74" height="36" rx="14" fill="#ffffff" ${LINE}/>
-      <!-- Slide Support Post -->
-      <rect x="652" y="555" width="24" height="82" rx="8" fill="#ffffff" ${THIN}/>
+      <!-- Slide Support Legs (behind front slide chute) -->
+      <path d="M 624 552 L 644 656 L 668 656 L 648 548 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 738 614 L 748 668 L 770 668 L 760 612 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Observation Deck Support Rim -->
-      <path d="M 310 302 L 630 302 L 602 340 L 338 340 Z" fill="#ffffff" ${LINE}/>
+      <!-- Clean Sweeping Spiral Slide (curving gracefully across front and down to the right!) -->
+      <path d="M 322 466 C 412 518 552 514 646 566 C 712 602 754 636 818 634 C 844 634 854 668 824 676 C 742 692 676 644 606 604 C 518 554 388 558 308 504 C 282 486 292 452 322 466 Z" fill="#ffffff" ${LINE}/>
+      <!-- Slide Inner Chute Rim Line (for clean 3D depth) -->
+      <path d="M 330 486 C 416 534 548 532 634 580 C 696 614 744 654 814 654" fill="none" ${FINE}/>
 
-      <!-- Observation Deck Room -->
-      <rect x="305" y="210" width="330" height="92" rx="18" fill="#ffffff" ${LINE}/>
-      <!-- Observation Windows -->
-      <rect x="332" y="228" width="76" height="54" rx="12" fill="#ffffff" ${THIN}/>
-      <rect x="432" y="228" width="76" height="54" rx="12" fill="#ffffff" ${THIN}/>
-      <rect x="532" y="228" width="76" height="54" rx="12" fill="#ffffff" ${THIN}/>
+      <!-- Wide Saucer-Shaped Observation Deck Underside Funnel -->
+      <path d="M 244 268 L 646 268 C 618 310 562 324 504 326 L 386 326 C 328 324 272 310 244 268 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Domed Roof & Periscope Spire -->
-      <path d="M 278 214 Q 470 110 662 214 Z" fill="#ffffff" ${LINE}/>
-      <rect x="454" y="88" width="32" height="56" rx="10" fill="#ffffff" ${LINE}/>
-      <path d="M 454 96 C 454 66 516 66 516 96 L 516 112 L 486 112 L 486 98 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="516" cy="100" r="14" fill="#ffffff" ${THIN}/>
+      <!-- Wide Saucer Panoramic Window Band -->
+      <path d="M 246 184 L 644 184 C 660 208 660 244 644 266 L 246 266 C 230 244 230 208 246 184 Z" fill="#ffffff" ${LINE}/>
+      <!-- Panoramic Curved Windows (3 wide bays) -->
+      <path d="M 268 198 L 366 198 L 366 250 L 268 250 C 256 234 256 214 268 198 Z" fill="#ffffff" ${THIN}/>
+      <rect x="386" y="198" width="118" height="52" rx="10" fill="#ffffff" ${THIN}/>
+      <path d="M 524 198 L 622 198 C 634 214 634 234 622 250 L 524 250 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Iconic Big Paw Shield Sign on Tower -->
-      <path d="M 412 365 Q 470 348 528 365 L 522 444 Q 470 486 418 444 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 448 430 C 444 414 456 404 470 404 C 484 404 496 414 492 430 C 489 442 478 446 470 442 C 462 446 451 442 448 430 Z" fill="#ffffff" ${THIN}/>
-      <circle cx="446" cy="392" r="10" fill="#ffffff" ${THIN}/>
-      <circle cx="462" cy="382" r="10" fill="#ffffff" ${THIN}/>
-      <circle cx="478" cy="382" r="10" fill="#ffffff" ${THIN}/>
-      <circle cx="494" cy="392" r="10" fill="#ffffff" ${THIN}/>
+      <!-- Iconic Red Saucer Deck Rim Belt -->
+      <path d="M 218 252 Q 445 276 672 252 C 680 266 674 282 656 286 Q 445 312 234 286 C 216 282 210 266 218 252 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Fluffy Hill Bushes -->
-      <path d="M 105 685 C 88 685 82 652 108 640 C 110 610 152 602 174 624 C 198 606 238 622 238 652 C 258 658 258 685 236 685 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 815 692 C 798 692 792 660 818 648 C 820 620 860 612 882 634 C 906 616 942 632 942 662 C 960 668 960 692 938 692 Z" fill="#ffffff" ${LINE}/>
+      <!-- Domed Saucer Roof -->
+      <path d="M 224 186 Q 445 96 666 186 Q 445 204 224 186 Z" fill="#ffffff" ${LINE}/>
+      <!-- Roof Trim Band -->
+      <path d="M 294 156 Q 445 128 596 156" fill="none" ${THIN}/>
 
-      <!-- Winding Path on Grass -->
-      <path d="M 426 668 C 405 715 340 755 295 810 L 535 810 C 525 750 515 710 514 668 Z" fill="#ffffff" ${LINE}/>
+      <!-- Oversized Iconic Periscope on Roof -->
+      <path d="M 418 144 L 424 72 C 424 44 468 42 508 50 L 522 96 L 468 94 L 472 144 Q 445 138 418 144 Z" fill="#ffffff" ${LINE}/>
+      <!-- Periscope Big Front Lens -->
+      <ellipse cx="520" cy="73" rx="22" ry="26" fill="#ffffff" ${LINE}/>
+      <ellipse cx="522" cy="73" rx="11" ry="14" fill="#ffffff" ${FINE}/>
+
+      <!-- Bold PAW Patrol Shield Badge Centered on Front Deck Rim! -->
+      <path d="${shieldD(445, 314, 126, 134)}" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(445, 314, 98, 106)}" fill="#ffffff" ${THIN}/>
+      ${pawPrint(445, 318, 1.05, FINE)}
+
+      <!-- Winding Front Path -->
+      <path d="M 402 678 C 382 724 316 762 272 810 L 522 810 C 504 756 492 716 488 678 Z" fill="#ffffff" ${LINE}/>
+
+      <!-- Fluffy Adventure Bay Bushes (tucked neatly beside tower & slide exit) -->
+      <path d="M 78 688 C 58 688 54 652 82 638 C 84 606 130 598 152 622 C 178 602 222 618 220 652 C 242 658 242 688 216 688 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 852 722 C 834 722 830 688 856 676 C 858 648 898 640 918 662 C 942 644 980 660 978 690 C 994 696 994 722 970 722 Z" fill="#ffffff" ${LINE}/>
     </svg>`
   },
 
+  // 2. CHASE (POLICE PUP) — Heroic 3/4 German Shepherd with Megaphone & Pup-Pack
   {
     id: 'paw-chase',
     theme: 'paw-patrol',
@@ -93,92 +200,90 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Ground Meadow -->
-      <path d="M -10 665 Q 500 625 1010 665 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Ground Hill -->
+      <path d="M -10 666 Q 480 626 1010 668 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Floating Stars -->
-      <path d="M 145 145 L 160 182 L 200 186 L 170 212 L 178 252 L 145 230 L 112 252 L 120 212 L 90 186 L 130 182 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 855 155 L 870 192 L 910 196 L 880 222 L 888 262 L 855 240 L 822 262 L 830 222 L 800 196 L 840 192 Z" fill="#ffffff" ${LINE}/>
+      <!-- Hero Stars & Sound Waves -->
+      ${star(142, 168, 46, 20, LINE)}
+      ${star(864, 178, 46, 20, LINE)}
+      <path d="M 106 392 Q 86 420 106 448 M 80 374 Q 52 420 80 466" fill="none" ${THIN}/>
 
-      <!-- Decorative Paw Prints -->
-      <g>
-        <ellipse cx="165" cy="540" rx="28" ry="22" fill="#ffffff" ${THIN}/>
-        <circle cx="136" cy="510" r="11" fill="#ffffff" ${THIN}/>
-        <circle cx="158" cy="496" r="11" fill="#ffffff" ${THIN}/>
-        <circle cx="182" cy="498" r="11" fill="#ffffff" ${THIN}/>
-        <circle cx="200" cy="516" r="11" fill="#ffffff" ${THIN}/>
-      </g>
-      <g>
-        <ellipse cx="835" cy="535" rx="28" ry="22" fill="#ffffff" ${THIN}/>
-        <circle cx="806" cy="505" r="11" fill="#ffffff" ${THIN}/>
-        <circle cx="828" cy="491" r="11" fill="#ffffff" ${THIN}/>
-        <circle cx="852" cy="493" r="11" fill="#ffffff" ${THIN}/>
-        <circle cx="870" cy="511" r="11" fill="#ffffff" ${THIN}/>
-      </g>
+      <!-- Decorative Paw Print on Ground Right -->
+      ${pawPrint(834, 560, 1.35, THIN)}
 
-      <!-- Wagging Shepherd Tail -->
-      <path d="M 605 585 C 675 585 735 535 748 465 C 756 422 715 412 698 448 C 682 484 652 522 602 532 Z" fill="#ffffff" ${LINE}/>
+      <!-- Bushy German Shepherd Tail Sweeping Up Left -->
+      <path d="M 326 576 C 242 582 184 534 182 472 C 180 436 220 432 238 462 C 258 494 286 520 338 524 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Back Haunches & Paws -->
-      <path d="M 358 552 C 318 575 316 655 362 678 L 418 678 L 418 585 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 642 552 C 682 575 684 655 638 678 L 582 678 L 582 585 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="362" cy="672" rx="44" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="638" cy="672" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Deployed Police Megaphone & Pup-Pack on Back -->
+      <path d="M 272 440 L 146 378 L 138 468 L 270 486 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="142" cy="423" rx="16" ry="45" fill="#ffffff" ${THIN}/>
+      <path d="M 276 436 C 274 398 324 388 372 414 L 386 520 L 296 526 C 276 502 276 468 276 436 Z" fill="#ffffff" ${LINE}/>
+      <rect x="294" y="454" width="54" height="36" rx="10" fill="#ffffff" ${THIN}/>
 
-      <!-- Rescue Police Vest Body -->
-      <path d="M 378 446 C 354 510 358 606 396 652 L 604 652 C 642 606 646 510 622 446 Z" fill="#ffffff" ${LINE}/>
-      <!-- Vest Center Stripe & Pockets -->
-      <rect x="478" y="472" width="44" height="176" rx="10" fill="#ffffff" ${THIN}/>
-      <rect x="386" y="534" width="66" height="58" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="548" y="534" width="66" height="58" rx="14" fill="#ffffff" ${THIN}/>
+      <!-- Curved Hind Thigh & Back Paw (natural puppy sitting/ready haunch!) -->
+      <path d="M 330 532 C 282 558 276 644 334 676 L 404 676 C 414 634 402 568 370 538 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 308 666 C 302 642 346 632 396 646 C 416 656 416 692 384 696 L 328 696 C 308 696 304 680 308 666 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Front Legs & Paws -->
-      <path d="M 412 560 L 404 686 C 404 708 468 708 468 686 L 468 560 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 532 560 L 532 686 C 532 708 596 708 596 686 L 588 560 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="436" cy="690" rx="44" ry="28" fill="#ffffff" ${LINE}/>
-      <ellipse cx="564" cy="690" rx="44" ry="28" fill="#ffffff" ${LINE}/>
-      <path d="M 422 688 L 422 712 M 450 688 L 450 712 M 550 688 L 550 712 M 578 688 L 578 712" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <!-- Compact Athletic Police Vest Body (3/4 turned slightly right!) -->
+      <path d="M 366 436 C 344 504 358 594 422 628 L 578 622 C 626 588 634 494 596 426 Z" fill="#ffffff" ${LINE}/>
+      <!-- Vest Zipper, Pockets & Trim -->
+      <path d="M 498 460 L 508 622 L 542 620 L 532 458 Z" fill="#ffffff" ${THIN}/>
+      <rect x="386" y="514" width="76" height="58" rx="14" fill="#ffffff" ${THIN}/>
+      <rect x="554" y="510" width="52" height="54" rx="12" fill="#ffffff" ${THIN}/>
 
-      <!-- Collar & Shield Badge -->
-      <path d="M 392 430 Q 500 468 608 430 L 600 470 Q 500 506 400 470 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 464 472 Q 500 460 536 472 L 530 526 Q 500 554 470 526 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 500 482 L 506 498 L 522 500 L 510 510 L 514 526 L 500 517 L 486 526 L 490 510 L 478 500 L 494 498 Z" fill="#ffffff" ${THIN}/>
+      <!-- Far Front Leg (Natural curved stride forward-right!) -->
+      <path d="M 552 552 C 578 588 596 632 598 676 L 656 672 C 652 616 634 562 602 526 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 588 666 C 594 646 654 642 686 664 C 698 674 692 702 662 704 L 604 704 C 584 704 582 682 588 666 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 638 676 L 642 700 M 664 676 L 668 698" fill="none" ${FINE}/>
 
-      <!-- Big Pointy German Shepherd Ears -->
-      <path d="M 366 284 L 288 124 L 428 210 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 368 264 L 318 164 L 406 218 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 634 284 L 712 124 L 572 210 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 632 264 L 682 164 L 594 218 Z" fill="#ffffff" ${THIN}/>
+      <!-- Near Front Leg (Organic curved shoulder -> tapered forearm -> plump paw!) -->
+      <path d="M 412 542 C 396 588 416 640 416 688 L 484 688 C 488 638 490 584 474 536 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 408 682 C 412 658 476 656 508 678 C 520 690 512 716 482 718 L 424 718 C 402 718 402 698 408 682 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 456 690 L 458 714 M 484 690 L 486 712" fill="none" ${FINE}/>
 
-      <!-- Pup Head -->
-      <path d="M 346 312 C 344 234 408 192 500 192 C 592 192 656 234 654 312 C 652 396 592 446 500 446 C 408 446 348 396 346 312 Z" fill="#ffffff" ${LINE}/>
+      <!-- Curved Police Collar & Star Shield Pup-Tag -->
+      <path d="M 382 418 Q 504 464 606 416 L 600 456 Q 504 500 390 456 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(520, 496, 76, 86)}" fill="#ffffff" ${LINE}/>
+      ${star(520, 496, 22, 9, FINE)}
 
-      <!-- Tan Shepherd Muzzle Mask -->
-      <path d="M 390 366 C 390 326 436 318 468 326 C 482 308 518 308 532 326 C 564 318 610 326 610 366 C 610 418 558 442 500 442 C 442 442 390 418 390 366 Z" fill="#ffffff" ${THIN}/>
+      <!-- Tall Alert Pointed German Shepherd Ears -->
+      <!-- Back Right Ear -->
+      <path d="M 594 252 C 626 178 676 112 704 106 C 708 158 684 238 644 294 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 612 246 C 636 192 668 148 684 140 C 684 178 666 232 636 272 Z" fill="#ffffff" ${THIN}/>
+      <!-- Near Left Ear -->
+      <path d="M 378 274 C 334 198 302 122 292 98 C 344 108 406 168 438 228 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 378 256 C 350 202 326 154 318 134 C 354 144 394 186 418 228 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Police Peaked Cap -->
-      <path d="M 382 194 L 366 112 Q 500 72 634 112 L 618 194 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 378 188 Q 500 166 622 188 L 626 216 Q 500 194 374 216 Z" fill="#ffffff" ${LINE}/>
-      <!-- Cap Visor -->
-      <path d="M 366 214 Q 500 190 634 214 Q 580 256 500 256 Q 420 256 366 214 Z" fill="#ffffff" ${LINE}/>
-      <!-- Cap Star Emblem -->
-      <circle cx="500" cy="144" r="32" fill="#ffffff" ${THIN}/>
-      <path d="M 500 120 L 507 136 L 524 138 L 511 149 L 515 166 L 500 156 L 485 166 L 489 149 L 476 138 L 493 136 Z" fill="#ffffff" ${THIN}/>
+      <!-- Expressive 3/4 German Shepherd Head -->
+      <path d="M 366 306 C 362 222 426 180 512 182 C 594 184 646 226 648 298 C 668 320 676 356 654 388 C 632 422 574 446 502 444 C 414 442 368 388 366 306 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Eyes, Brows, Nose & Happy Smile -->
-      <ellipse cx="436" cy="306" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="430" cy="297" r="7" fill="#ffffff"/>
-      <ellipse cx="564" cy="306" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="558" cy="297" r="7" fill="#ffffff"/>
-      <path d="M 408 274 Q 436 260 458 274 M 542 274 Q 564 260 592 274" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Iconic German Shepherd Mask & Tan Cheek/Muzzle Fur Marking -->
+      <path d="M 412 374 C 402 336 446 318 498 326 C 534 302 608 302 648 332 C 674 352 664 402 618 422 C 566 444 452 444 418 404 C 412 394 414 384 412 374 Z" fill="#ffffff" ${THIN}/>
+      <!-- Cute Shepherd Tan Eyebrow Dots -->
+      <ellipse cx="478" cy="248" rx="19" ry="11" transform="rotate(-10 478 248)" fill="#ffffff" ${FINE}/>
+      <ellipse cx="590" cy="248" rx="17" ry="10" transform="rotate(10 590 248)" fill="#ffffff" ${FINE}/>
 
-      <!-- Nose & Tongue Smile -->
-      <path d="M 474 344 C 474 330 526 330 526 344 C 526 362 508 372 500 372 C 492 372 474 362 474 344 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 464 388 Q 500 412 536 388" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <path d="M 484 398 C 484 426 516 426 516 398 Z" fill="#ffffff" ${THIN}/>
+      <!-- Peaked Police Officer Cap with Gold Star Crest -->
+      <path d="M 392 192 L 372 108 Q 508 62 634 106 L 618 190 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 388 182 Q 508 158 622 182 L 626 212 Q 508 188 384 212 Z" fill="#ffffff" ${LINE}/>
+      <!-- Curved Police Cap Visor -->
+      <path d="M 384 208 Q 518 182 652 212 C 638 248 566 254 494 246 C 436 240 398 228 384 208 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cap Badge Emblem -->
+      <circle cx="512" cy="138" r="30" fill="#ffffff" ${THIN}/>
+      ${star(512, 138, 19, 8, FINE)}
+
+      <!-- Big Expressive PAW Patrol Eyes (looking heroically right) -->
+      ${pupEye(478, 298, { rx: 24, ry: 29, lx: 5, ly: 1 })}
+      ${pupEye(588, 296, { rx: 21, ry: 27, lx: 4, ly: 1 })}
+
+      <!-- Sculpted Snout Nose & Confident Smile -->
+      ${pupNose(570, 346, 48, 30)}
+      <path d="M 508 386 Q 558 416 616 382" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 544 396 C 546 426 582 426 586 394 Z" fill="#ffffff" ${FINE}/>
     </svg>`
   },
 
+  // 3. MARSHALL (FIRE PUP) — Joyful Waving Dalmatian with Authentic Fire Helmet & Hydrant
   {
     id: 'paw-marshall',
     theme: 'paw-patrol',
@@ -188,92 +293,103 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Ground Line -->
-      <path d="M -10 668 Q 500 638 1010 668 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Ground Hill -->
+      <path d="M -10 668 Q 500 634 1010 668 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Fire Hydrant on Left -->
-      <rect x="112" y="636" width="116" height="32" rx="12" fill="#ffffff" ${LINE}/>
-      <rect x="128" y="492" width="84" height="146" rx="14" fill="#ffffff" ${LINE}/>
-      <rect x="92" y="534" width="38" height="36" rx="10" fill="#ffffff" ${LINE}/>
-      <rect x="210" y="534" width="38" height="36" rx="10" fill="#ffffff" ${LINE}/>
-      <path d="M 118 494 Q 170 432 222 494 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="170" cy="450" r="14" fill="#ffffff" ${THIN}/>
+      <!-- Cheerful Fire Hydrant on Right -->
+      <rect x="752" y="640" width="124" height="32" rx="12" fill="#ffffff" ${LINE}/>
+      <rect x="770" y="502" width="88" height="140" rx="14" fill="#ffffff" ${LINE}/>
+      <rect x="734" y="544" width="38" height="34" rx="10" fill="#ffffff" ${LINE}/>
+      <rect x="856" y="544" width="38" height="34" rx="10" fill="#ffffff" ${LINE}/>
+      <path d="M 760 504 Q 814 440 868 504 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="814" cy="458" r="14" fill="#ffffff" ${THIN}/>
 
-      <!-- Splashy Water Droplets -->
-      <path d="M 172 346 C 172 346 204 386 204 406 C 204 424 190 436 172 436 C 154 436 140 424 140 406 C 140 386 172 346 172 346 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 244 268 C 244 268 270 302 270 318 C 270 332 258 342 244 342 C 230 342 218 332 218 318 C 218 302 244 268 244 268 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 116 276 C 116 276 140 306 140 322 C 140 334 128 344 116 344 C 104 344 92 334 92 322 C 92 306 116 276 116 276 Z" fill="#ffffff" ${THIN}/>
+      <!-- Playful Water Splashes & Star -->
+      <path d="M 814 358 C 814 358 842 396 842 414 C 842 430 830 442 814 442 C 798 442 786 430 786 414 C 786 396 814 358 814 358 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 876 292 C 876 292 898 322 898 336 C 898 348 888 358 876 358 C 864 358 854 348 854 336 C 854 322 876 292 876 292 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 744 294 C 744 294 766 322 766 336 C 766 348 756 358 744 358 C 732 358 722 348 722 336 C 722 322 744 294 744 294 Z" fill="#ffffff" ${THIN}/>
+      ${star(142, 186, 44, 19, LINE)}
 
-      <!-- Stars on Right -->
-      <path d="M 852 178 L 866 212 L 902 216 L 874 240 L 882 276 L 852 256 L 822 276 L 830 240 L 802 216 L 838 212 Z" fill="#ffffff" ${LINE}/>
+      <!-- Spotted Wagging Tail on Right -->
+      <path d="M 604 592 C 674 584 720 532 722 478 C 724 444 686 442 674 472 C 660 506 636 534 596 544 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="688" cy="508" r="13" fill="#ffffff" ${FINE}/>
 
-      <!-- Spotted Wagging Tail -->
-      <path d="M 632 586 C 708 584 768 532 778 468 C 784 428 742 424 726 458 C 712 490 682 526 630 538 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="732" cy="494" r="14" fill="#ffffff" ${THIN}/>
+      <!-- Water-Cannon Pup-Pack Angled Up-Right Clearly Above Hydrant -->
+      <path d="M 556 436 C 608 422 656 440 652 490 L 636 538 L 564 528 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 616 436 L 682 362 L 708 386 L 642 462 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="696" cy="374" r="16" fill="#ffffff" ${THIN}/>
 
-      <!-- Back Legs & Paws -->
-      <path d="M 382 556 C 344 580 344 658 390 680 L 444 680 L 444 585 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 664 556 C 702 580 702 658 656 680 L 602 680 L 602 585 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="388" cy="674" rx="44" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="658" cy="674" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Seated Curved Hind Leg & Paw -->
+      <path d="M 548 544 C 608 558 638 632 598 674 L 528 674 C 522 624 528 574 548 544 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 554 668 C 558 646 624 644 656 668 C 668 678 662 706 634 708 L 574 708 C 554 708 550 686 554 668 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="584" cy="614" r="14" fill="#ffffff" ${FINE}/>
 
-      <!-- Firefighter Rescue Vest -->
-      <path d="M 404 452 C 380 514 384 610 420 656 L 626 656 C 662 610 666 514 642 452 Z" fill="#ffffff" ${LINE}/>
+      <!-- Firefighter Rescue Vest Torso (3/4 leaning joyfully left-front) -->
+      <path d="M 374 444 C 344 510 356 606 408 648 L 574 648 C 618 606 624 510 592 444 Z" fill="#ffffff" ${LINE}/>
       <!-- Reflective Safety Stripes -->
-      <rect x="394" y="544" width="258" height="28" rx="8" fill="#ffffff" ${THIN}/>
-      <rect x="398" y="592" width="250" height="28" rx="8" fill="#ffffff" ${THIN}/>
+      <path d="M 362 536 Q 486 554 612 536 L 608 566 Q 486 584 366 566 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 372 588 Q 486 606 602 588 L 594 618 Q 486 634 380 618 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Front Legs with Dalmatian Spots -->
-      <path d="M 436 566 L 428 690 C 428 712 492 712 492 690 L 492 566 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 554 566 L 554 690 C 554 712 618 712 618 690 L 610 566 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="462" cy="616" r="15" fill="#ffffff" ${THIN}/>
-      <circle cx="586" cy="634" r="15" fill="#ffffff" ${THIN}/>
-      <ellipse cx="460" cy="692" rx="44" ry="28" fill="#ffffff" ${LINE}/>
-      <ellipse cx="586" cy="692" rx="44" ry="28" fill="#ffffff" ${LINE}/>
+      <!-- Joyfully Raised Waving Left Front Paw! -->
+      <path d="M 382 474 C 324 468 274 434 248 392 C 232 366 266 334 298 358 C 324 378 354 412 404 428 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cute Spotted Paw Pad Waving -->
+      <ellipse cx="262" cy="368" rx="34" ry="26" transform="rotate(-32 262 368)" fill="#ffffff" ${LINE}/>
+      <circle cx="246" cy="354" r="7" fill="#ffffff" ${FINE}/>
+      <circle cx="264" cy="346" r="7" fill="#ffffff" ${FINE}/>
+      <circle cx="280" cy="354" r="7" fill="#ffffff" ${FINE}/>
+      <circle cx="326" cy="430" r="12" fill="#ffffff" ${FINE}/>
 
-      <!-- Collar & Flame Shield Badge -->
-      <path d="M 416 438 Q 523 476 630 438 L 622 478 Q 523 514 424 478 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 488 478 Q 523 466 558 478 L 552 532 Q 523 560 494 532 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 523 486 C 538 504 542 522 523 534 C 504 522 508 504 523 486 Z" fill="#ffffff" ${THIN}/>
+      <!-- Planted Curved Right Front Leg with Dalmatian Spots -->
+      <path d="M 436 548 C 430 600 416 646 418 688 L 486 688 C 492 640 502 592 496 546 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="462" cy="616" r="14" fill="#ffffff" ${FINE}/>
+      <path d="M 392 682 C 400 656 466 656 496 678 C 506 690 498 716 470 718 L 414 718 C 390 718 386 698 392 682 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 420 690 L 418 714 M 448 690 L 446 714" fill="none" ${FINE}/>
 
-      <!-- Big Floppy Spotted Dalmatian Ears -->
-      <path d="M 382 262 C 322 280 302 368 326 424 C 344 462 396 446 402 394 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="352" cy="348" r="16" fill="#ffffff" ${THIN}/>
-      <circle cx="366" cy="404" r="14" fill="#ffffff" ${THIN}/>
-      <path d="M 664 262 C 724 280 744 368 720 424 C 702 462 650 446 644 394 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="692" cy="348" r="16" fill="#ffffff" ${THIN}/>
-      <circle cx="678" cy="404" r="14" fill="#ffffff" ${THIN}/>
+      <!-- Curved Collar & Flame Shield Pup-Tag -->
+      <path d="M 384 432 Q 486 476 588 432 L 580 472 Q 486 512 392 472 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(472, 506, 74, 84)}" fill="#ffffff" ${LINE}/>
+      <path d="M 472 478 C 490 498 494 522 472 534 C 450 522 454 498 472 478 Z" fill="#ffffff" ${FINE}/>
 
-      <!-- Dalmatian Head -->
-      <path d="M 378 320 C 378 242 436 202 523 202 C 610 202 668 242 668 320 C 668 400 612 450 523 450 C 434 450 378 400 378 320 Z" fill="#ffffff" ${LINE}/>
+      <!-- Big Bouncing Floppy Spotted Dalmatian Ears -->
+      <!-- Left Ear Bouncing Out -->
+      <path d="M 358 264 C 288 262 246 334 268 392 C 284 434 342 426 364 374 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="304" cy="336" r="16" fill="#ffffff" ${FINE}/>
+      <circle cx="322" cy="386" r="13" fill="#ffffff" ${FINE}/>
+      <!-- Right Ear Flopping Down -->
+      <path d="M 608 268 C 668 286 686 374 656 428 C 636 464 584 446 582 392 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="634" cy="356" r="16" fill="#ffffff" ${FINE}/>
+      <circle cx="618" cy="408" r="13" fill="#ffffff" ${FINE}/>
 
-      <!-- Cute Cheek Dalmatian Spots -->
-      <circle cx="422" cy="382" r="15" fill="#ffffff" ${THIN}/>
-      <circle cx="624" cy="370" r="17" fill="#ffffff" ${THIN}/>
+      <!-- Lovable Sculpted Dalmatian Head (3/4 slightly left) -->
+      <path d="M 342 308 C 344 228 402 188 486 188 C 572 188 624 232 624 312 C 624 396 568 448 482 448 C 402 448 344 410 330 374 C 316 342 328 320 342 308 Z" fill="#ffffff" ${LINE}/>
+      <!-- Dalmatian Cheek & Brow Spots -->
+      <circle cx="576" cy="364" r="17" fill="#ffffff" ${FINE}/>
+      <circle cx="554" cy="242" r="12" fill="#ffffff" ${FINE}/>
+      <circle cx="378" cy="396" r="13" fill="#ffffff" ${FINE}/>
 
-      <!-- Iconic Big Firefighter Helmet -->
-      <!-- Back Wide Brim -->
-      <path d="M 332 246 C 332 204 416 184 523 184 C 630 184 714 204 714 246 C 714 274 672 284 646 274 C 618 240 428 240 400 274 C 374 284 332 274 332 246 Z" fill="#ffffff" ${LINE}/>
-      <!-- Helmet Dome -->
-      <path d="M 380 228 C 380 122 442 86 523 86 C 604 86 666 122 666 228 Q 523 202 380 228 Z" fill="#ffffff" ${LINE}/>
-      <!-- Helmet Center Ridge -->
-      <path d="M 504 88 L 542 88 L 548 158 L 498 158 Z" fill="#ffffff" ${THIN}/>
-      <!-- Front Helmet Shield Badge -->
-      <path d="M 480 132 Q 523 118 566 132 L 560 198 Q 523 222 486 198 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="523" cy="168" r="18" fill="#ffffff" ${THIN}/>
+      <!-- Authentic Curved Firefighter Helmet with Rear Neck Guard & Shield Crest -->
+      <!-- Sweeping Wide Rear Neck-Guard Brim -->
+      <path d="M 308 242 C 304 196 392 174 494 176 C 606 178 696 208 694 258 C 692 288 646 298 616 282 C 584 242 406 236 368 268 C 340 278 310 266 308 242 Z" fill="#ffffff" ${LINE}/>
+      <!-- High Curved Helmet Dome -->
+      <path d="M 352 224 C 350 116 414 78 492 80 C 574 82 634 122 634 228 Q 492 200 352 224 Z" fill="#ffffff" ${LINE}/>
+      <!-- Helmet Center Ridge Comb -->
+      <path d="M 468 80 C 482 64 510 66 520 84 L 524 148 L 464 148 Z" fill="#ffffff" ${THIN}/>
+      <!-- Front Firefighter Shield Crest -->
+      <path d="${shieldD(472, 168, 86, 94)}" fill="#ffffff" ${LINE}/>
+      ${pawPrint(472, 170, 0.72, FINE)}
 
-      <!-- Eyes, Nose & Cheerful Grin -->
-      <ellipse cx="464" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="458" cy="308" r="7" fill="#ffffff"/>
-      <ellipse cx="582" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="576" cy="308" r="7" fill="#ffffff"/>
+      <!-- Big Joyful Cartoon Eyes -->
+      ${pupEye(416, 306, { rx: 22, ry: 28, lx: -4, ly: 1 })}
+      ${pupEye(528, 308, { rx: 24, ry: 29, lx: -5, ly: 1 })}
 
-      <ellipse cx="523" cy="356" rx="26" ry="18" fill="#ffffff" ${THIN}/>
-      <path d="M 484 394 Q 523 424 562 394" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <path d="M 505 406 C 505 434 541 434 541 406 Z" fill="#ffffff" ${THIN}/>
+      <!-- Sculpted Muzzle, Cute Nose & Wide Open Laughing Tongue-Out Smile! -->
+      ${pupNose(448, 354, 46, 28)}
+      <path d="M 392 384 Q 454 416 516 386 C 508 432 414 434 392 384 Z" fill="#2b2236"/>
+      <path d="M 426 404 C 424 446 476 448 480 404 Q 454 396 426 404 Z" fill="#ffffff" ${FINE}/>
     </svg>`
   },
 
+  // 4. SKYE (FLYING PUP) — Soaring Cockapoo with Sleek Mechanical Aviator Jetpack Wings!
   {
     id: 'paw-skye',
     theme: 'paw-patrol',
@@ -283,84 +399,95 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Fluffy Sky Clouds -->
-      <path d="M 70 230 C 46 230 38 196 64 182 C 62 150 102 134 132 152 C 154 128 206 140 212 172 C 238 176 246 212 224 226 C 214 230 190 230 168 230 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 754 220 C 730 220 722 186 748 172 C 746 140 786 124 816 142 C 838 118 890 130 896 162 C 922 166 930 202 908 216 C 898 220 874 220 852 220 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 96 710 C 66 710 54 668 88 652 C 88 614 138 596 172 618 C 200 586 266 598 274 638 C 308 644 316 692 288 708 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 692 712 C 662 712 650 670 684 654 C 684 616 734 598 768 620 C 796 588 862 600 870 640 C 904 646 912 694 884 710 Z" fill="#ffffff" ${LINE}/>
+      <!-- Fluffy Sky Clouds & Twinkling Stars -->
+      ${cloud(146, 176, 0.85)}
+      ${cloud(828, 172, 0.9)}
+      ${cloud(182, 682, 1.05)}
+      ${cloud(796, 686, 1.0)}
+      ${star(868, 342, 34, 15, THIN)}
+      ${star(142, 464, 30, 13, THIN)}
 
-      <!-- Floating Stars -->
-      <path d="M 278 134 L 290 164 L 322 168 L 296 188 L 304 220 L 278 202 L 252 220 L 260 188 L 234 168 L 266 164 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 728 134 L 740 164 L 772 168 L 746 188 L 754 220 L 728 202 L 702 220 L 710 188 L 684 168 L 716 164 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 142 512 L 154 538 L 182 544 L 154 554 L 142 582 L 130 554 L 102 544 L 130 538 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 862 512 L 874 538 L 902 544 L 874 554 L 862 582 L 850 554 L 822 544 L 850 538 Z" fill="#ffffff" ${THIN}/>
+      <!-- Far Sleek Mechanical Aviator Jetpack Wing-Fin (bold swept aircraft airfoil, NOT fairy!) -->
+      <path d="M 422 414 L 184 226 C 160 212 132 232 146 258 L 284 446 L 410 456 Z" fill="#ffffff" ${LINE}/>
+      <!-- Far Wing Racing Stripe & Aileron Flap -->
+      <path d="M 382 414 L 186 258 L 166 276 L 334 434 Z" fill="#ffffff" ${THIN}/>
+      <!-- Wingtip Navigation Pod -->
+      <ellipse cx="164" cy="242" rx="22" ry="13" transform="rotate(-38 164 242)" fill="#ffffff" ${THIN}/>
 
-      <!-- Winged Jetpack Wings (Spread Wide!) -->
-      <path d="M 420 456 C 308 380 166 364 102 406 C 90 434 128 468 186 472 C 138 494 148 534 218 532 C 194 558 228 584 304 562 C 358 546 402 524 426 504 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 580 456 C 692 380 834 364 898 406 C 910 434 872 468 814 472 C 862 494 852 534 782 532 C 806 558 772 584 696 562 C 642 546 598 524 574 504 Z" fill="#ffffff" ${LINE}/>
-      <!-- Wing Stripe Details -->
-      <path d="M 380 468 C 306 426 218 416 158 432 C 204 456 296 476 376 492 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 620 468 C 694 426 782 416 842 432 C 796 456 704 476 624 492 Z" fill="#ffffff" ${THIN}/>
+      <!-- Fluffy Cockapoo Tail & Trailing Hind Paws in Soaring Flight -->
+      <path d="M 278 524 C 232 518 202 474 226 444 C 246 420 288 446 304 494 Z" fill="#ffffff" ${LINE}/>
+      <!-- Trailing Back Legs (graceful flying tuck!) -->
+      <path d="M 326 558 C 266 592 216 608 188 584 C 166 566 184 532 232 524 L 336 510 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 368 576 C 316 624 276 654 244 636 C 218 622 234 584 276 564 L 372 528 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Fluffy Tail -->
-      <path d="M 578 602 C 632 612 670 658 646 694 C 626 720 584 700 572 652 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sleek Fitted Flight Vest Torso (angled dynamically in flight!) -->
+      <path d="M 322 496 C 358 438 456 398 548 418 C 574 468 552 544 486 574 C 408 608 326 572 322 496 Z" fill="#ffffff" ${LINE}/>
+      <!-- Vest Zipper & Trim Band -->
+      <path d="M 382 558 Q 478 532 552 466" fill="none" ${THIN}/>
 
-      <!-- Flying Outstretched Back Paws -->
-      <path d="M 422 598 C 394 646 392 708 430 722 C 464 734 488 696 486 632 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 578 598 C 606 646 608 708 570 722 C 536 734 512 696 514 632 Z" fill="#ffffff" ${LINE}/>
+      <!-- Aviator Jetpack Backpack Housing with Twin Jet Thrusters -->
+      <path d="M 332 454 C 356 404 426 382 478 408 L 444 492 C 392 508 342 494 332 454 Z" fill="#ffffff" ${LINE}/>
+      <!-- Jet Engine Exhaust Nozzle & Speed Puffs -->
+      <path d="M 338 468 L 288 486 L 298 518 L 352 496 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 268 498 L 218 518 M 276 524 L 236 540" fill="none" ${THIN}/>
 
-      <!-- Aviation Vest Body -->
-      <path d="M 404 438 C 386 502 396 598 446 638 L 554 638 C 604 598 614 502 596 438 Z" fill="#ffffff" ${LINE}/>
-      <rect x="480" y="468" width="40" height="168" rx="10" fill="#ffffff" ${THIN}/>
+      <!-- Near Sleek Mechanical Aviator Jetpack Wing-Fin (wide tapered aircraft wing with flap!) -->
+      <path d="M 418 446 L 194 556 C 174 568 182 602 210 604 L 354 584 L 486 488 Z" fill="#ffffff" ${LINE}/>
+      <!-- Wing Stripe & Flap Line -->
+      <path d="M 424 470 L 222 568 L 240 590 L 446 490 Z" fill="#ffffff" ${THIN}/>
+      <!-- Wingtip Pod -->
+      <ellipse cx="204" cy="580" rx="22" ry="13" transform="rotate(-24 204 580)" fill="#ffffff" ${THIN}/>
 
-      <!-- Joyful Outstretched Front Paws -->
-      <path d="M 412 486 C 344 506 296 544 308 578 C 320 608 378 596 426 550 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 588 486 C 656 506 704 544 692 578 C 680 608 622 596 574 550 Z" fill="#ffffff" ${LINE}/>
+      <!-- Joyful Outstretched Front Paws Gliding Forward! -->
+      <!-- Far Front Paw -->
+      <path d="M 552 440 C 614 420 676 416 704 446 C 722 466 694 498 646 492 L 548 484 Z" fill="#ffffff" ${LINE}/>
+      <!-- Near Front Paw -->
+      <path d="M 508 492 C 566 512 628 538 644 574 C 656 600 618 624 576 600 C 542 580 508 552 480 536 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 616 574 L 636 588 M 604 592 L 622 606" fill="none" ${FINE}/>
 
-      <!-- Collar & Wing Shield Tag -->
-      <path d="M 412 426 Q 500 462 588 426 L 580 462 Q 500 494 420 462 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 468 468 Q 500 456 532 468 L 526 518 Q 500 544 474 518 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 480 494 L 520 494 L 500 478 Z" fill="#ffffff" ${THIN}/>
+      <!-- Collar & Propeller-Wing Shield Badge -->
+      <path d="M 484 412 Q 558 456 592 406 L 598 446 Q 556 494 484 452 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(588, 474, 70, 78)}" fill="#ffffff" ${LINE}/>
+      <ellipse cx="588" cy="474" rx="22" ry="7" fill="#ffffff" ${FINE}/>
+      <circle cx="588" cy="474" r="7" fill="#ffffff" ${FINE}/>
 
-      <!-- Fluffy Wavy Cockapoo Ears -->
-      <path d="M 366 266 C 322 256 290 294 308 326 C 284 352 296 396 332 404 C 324 436 364 452 392 426 C 406 410 402 360 390 296 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 634 266 C 678 256 710 294 692 326 C 716 352 704 396 668 404 C 676 436 636 452 608 426 C 594 410 598 360 610 296 Z" fill="#ffffff" ${LINE}/>
+      <!-- Back Fluffy Wavy Feathered Cockapoo Ear (sweeping back in the breeze) -->
+      <path d="M 664 256 C 718 232 764 268 746 312 C 774 334 756 382 714 388 C 724 420 682 436 654 404 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Cockapoo Head -->
-      <path d="M 368 318 C 368 242 424 198 500 198 C 576 198 632 242 632 318 C 632 394 580 438 500 438 C 420 438 368 394 368 318 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sweet Round Cockapoo Head (3/4 right) -->
+      <path d="M 470 296 C 470 218 526 174 606 178 C 684 182 728 228 726 298 C 742 322 744 358 722 384 C 696 414 646 432 588 428 C 514 424 470 374 470 296 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Aviator Helmet & Big Flight Goggles -->
-      <path d="M 368 264 C 366 156 426 112 500 112 C 574 112 634 156 632 264 C 608 230 564 218 500 218 C 436 218 392 230 368 264 Z" fill="#ffffff" ${LINE}/>
-      <!-- Goggle Strap & Bridge -->
-      <rect x="366" y="196" width="268" height="30" rx="12" fill="#ffffff" ${THIN}/>
-      <!-- Goggle Frames & Lenses -->
-      <circle cx="446" cy="212" r="46" fill="#ffffff" ${LINE}/>
-      <circle cx="446" cy="212" r="28" fill="#ffffff" ${THIN}/>
-      <circle cx="554" cy="212" r="46" fill="#ffffff" ${LINE}/>
-      <circle cx="554" cy="212" r="28" fill="#ffffff" ${THIN}/>
+      <!-- Fluffy Forehead Hair Tuft -->
+      <path d="M 594 236 C 608 212 642 212 652 238 C 636 254 608 254 594 236 Z" fill="#ffffff" ${FINE}/>
 
-      <!-- Fluffy Forehead Tuft -->
-      <path d="M 468 248 C 482 228 518 228 532 248 C 516 266 484 266 468 248 Z" fill="#ffffff" ${THIN}/>
+      <!-- Near Fluffy Wavy Feathered Cockapoo Ear (framing her cheek & flowing back!) -->
+      <path d="M 498 258 C 440 248 402 288 422 328 C 392 356 406 404 448 410 C 440 444 486 456 516 426 C 534 406 534 342 518 282 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 464 314 Q 444 346 462 386" fill="none" ${FINE}/>
 
-      <!-- Rosy Cheeks -->
-      <ellipse cx="408" cy="364" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="592" cy="364" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <!-- Iconic Fitted Aviator Helmet Cap with Big Round Flight Goggles Perched on Forehead -->
+      <path d="M 476 248 C 478 142 544 102 618 108 C 686 114 728 158 724 246 C 696 218 652 208 602 208 C 546 208 504 220 476 248 Z" fill="#ffffff" ${LINE}/>
+      <!-- Goggle Strap -->
+      <path d="M 476 196 Q 608 172 726 198 L 724 224 Q 608 198 476 224 Z" fill="#ffffff" ${THIN}/>
+      <!-- Big Round Aviator Flight Goggles -->
+      <circle cx="574" cy="196" r="44" fill="#ffffff" ${LINE}/>
+      <circle cx="574" cy="196" r="26" fill="#ffffff" ${THIN}/>
+      <path d="M 560 184 Q 574 176 588 186" fill="none" ${FINE}/>
+      <circle cx="672" cy="198" r="42" fill="#ffffff" ${LINE}/>
+      <circle cx="672" cy="198" r="24" fill="#ffffff" ${THIN}/>
+      <path d="M 658 186 Q 672 178 684 188" fill="none" ${FINE}/>
 
-      <!-- Big Sparkling Eyes with Lashes -->
-      <ellipse cx="444" cy="322" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="438" cy="313" r="7" fill="#ffffff"/>
-      <path d="M 424 302 L 408 292 M 434 294 L 424 280" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <!-- Big Sparkling Eyes with Cute Eyelashes! -->
+      ${pupEye(582, 304, { rx: 23, ry: 28, lx: 5, ly: 1, lashes: -1 })}
+      ${pupEye(678, 304, { rx: 20, ry: 26, lx: 4, ly: 1, lashes: 1 })}
 
-      <ellipse cx="556" cy="322" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="550" cy="313" r="7" fill="#ffffff"/>
-      <path d="M 576 302 L 592 292 M 566 294 L 576 280" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
-
-      <!-- Cute Nose & Sweet Smile -->
-      <path d="M 482 354 C 482 342 518 342 518 354 C 518 368 506 376 500 376 C 494 376 482 368 482 354 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 468 394 Q 500 416 532 394" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <!-- Cute Rosy Cheek, Nose & Sweet Smile -->
+      <ellipse cx="546" cy="356" rx="18" ry="11" fill="#ffffff" ${FINE}/>
+      ${pupNose(654, 344, 38, 24)}
+      <path d="M 608 378 Q 646 404 686 376" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
     </svg>`
   },
 
+  // 5. RUBBLE (BUILDER PUP) — Sturdy Stocky English Bulldog with Mini Bulldozer Scoop Behind Him
   {
     id: 'paw-rubble',
     theme: 'paw-patrol',
@@ -370,83 +497,97 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Dirt Construction Ground -->
-      <path d="M -10 662 Q 300 622 650 652 Q 860 672 1010 640 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Construction Dirt Ground -->
+      <path d="M -10 662 Q 320 626 650 652 Q 850 668 1010 644 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Floating Stars -->
-      <path d="M 148 158 L 162 192 L 198 196 L 170 220 L 178 256 L 148 236 L 118 256 L 126 220 L 98 196 L 134 192 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 852 152 L 866 186 L 902 190 L 874 214 L 882 250 L 852 230 L 822 250 L 830 214 L 802 190 L 838 186 Z" fill="#ffffff" ${LINE}/>
+      <!-- Stars -->
+      ${star(144, 158, 42, 18, LINE)}
+      ${star(864, 166, 42, 18, LINE)}
 
-      <!-- Chunky Mini Digger Scoop & Arm on Right -->
-      <path d="M 624 532 L 732 480 L 752 514 L 642 568 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 730 472 L 858 494 C 892 504 900 562 872 608 C 844 654 780 662 736 632 L 704 592 Z" fill="#ffffff" ${LINE}/>
+      <!-- Chunky Mini Bulldozer Parked Cleanly Behind Rubble on Right! -->
+      <!-- Bulldozer Body & Exhaust -->
+      <rect x="646" y="424" width="24" height="62" rx="8" fill="#ffffff" ${THIN}/>
+      <path d="M 594 484 L 748 484 C 774 484 788 504 788 534 L 788 618 L 594 618 Z" fill="#ffffff" ${LINE}/>
+      <!-- Bulldozer Caterpillar Tread Track -->
+      <rect x="614" y="600" width="182" height="72" rx="36" fill="#ffffff" ${LINE}/>
+      <circle cx="652" cy="636" r="20" fill="#ffffff" ${THIN}/>
+      <circle cx="705" cy="636" r="20" fill="#ffffff" ${THIN}/>
+      <circle cx="758" cy="636" r="20" fill="#ffffff" ${THIN}/>
+      <!-- Hydraulic Arm & Chunky Bulldozer Scoop Blade -->
+      <path d="M 738 544 L 824 558 L 820 590 L 734 576 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 816 516 C 858 518 892 558 906 628 C 912 658 884 676 844 674 L 792 670 C 818 624 824 568 816 516 Z" fill="#ffffff" ${LINE}/>
       <!-- Scoop Teeth -->
-      <polygon points="866,512 912,504 888,538" fill="#ffffff" ${THIN}/>
-      <polygon points="884,548 928,554 892,580" fill="#ffffff" ${THIN}/>
-      <polygon points="870,588 910,606 868,622" fill="#ffffff" ${THIN}/>
-      <circle cx="744" cy="500" r="18" fill="#ffffff" ${THIN}/>
+      <path d="M 896 638 L 934 656 L 892 670 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Rocks / Dirt Mound on Left -->
-      <path d="M 88 688 C 82 646 122 624 156 644 C 178 624 224 636 226 672 C 244 676 244 698 220 698 L 106 698 Z" fill="#ffffff" ${LINE}/>
+      <!-- Construction Rocks Mound on Left -->
+      <path d="M 76 686 C 68 644 112 620 146 642 C 170 622 214 636 216 672 C 234 676 232 698 208 698 L 94 698 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Stubby Bulldog Tail -->
-      <path d="M 326 594 C 282 586 274 544 306 534 C 324 528 342 548 342 572 Z" fill="#ffffff" ${LINE}/>
+      <!-- Stubby Curled Bulldog Tail -->
+      <path d="M 578 584 C 618 578 628 538 598 526 C 580 520 562 540 562 564 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Chubby Back Paws -->
-      <ellipse cx="328" cy="672" rx="48" ry="28" fill="#ffffff" ${LINE}/>
-      <ellipse cx="628" cy="672" rx="48" ry="28" fill="#ffffff" ${LINE}/>
+      <!-- Sturdy Curved Hind Leg & Paw -->
+      <path d="M 522 554 C 578 574 592 648 548 680 L 486 680 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 508 674 C 512 652 572 650 600 672 C 610 684 602 708 574 710 L 520 710 C 504 710 502 690 508 674 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Stout Builder Vest Body -->
-      <path d="M 332 454 C 306 522 316 626 364 666 L 592 666 C 640 626 650 522 624 454 Z" fill="#ffffff" ${LINE}/>
-      <!-- Caution Stripes & Tool Pockets -->
-      <rect x="348" y="544" width="76" height="62" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="532" y="544" width="76" height="62" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="454" y="480" width="48" height="184" rx="10" fill="#ffffff" ${THIN}/>
+      <!-- Stocky Barrel-Chested Bulldog Builder Vest Body -->
+      <path d="M 306 446 C 276 516 288 616 346 654 L 542 654 C 594 616 604 516 572 446 Z" fill="#ffffff" ${LINE}/>
+      <!-- Utility Vest Pockets & Center Zip -->
+      <rect x="314" y="534" width="76" height="58" rx="14" fill="#ffffff" ${THIN}/>
+      <rect x="488" y="534" width="74" height="58" rx="14" fill="#ffffff" ${THIN}/>
+      <rect x="412" y="486" width="44" height="164" rx="10" fill="#ffffff" ${THIN}/>
 
-      <!-- Chunky Front Legs & Paws -->
-      <path d="M 378 564 L 372 690 C 372 714 446 714 446 690 L 444 564 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 512 564 L 510 690 C 510 714 584 714 584 690 L 578 564 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="408" cy="694" rx="48" ry="30" fill="#ffffff" ${LINE}/>
-      <ellipse cx="548" cy="694" rx="48" ry="30" fill="#ffffff" ${LINE}/>
+      <!-- Natural Short Chunky Curved Bulldog Front Legs (sturdy bowed English Bulldog stance!) -->
+      <!-- Left Front Leg -->
+      <path d="M 326 542 C 282 582 288 640 318 688 L 388 688 C 384 640 394 592 396 552 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 294 682 C 300 656 372 656 402 680 C 412 692 402 720 372 722 L 316 722 C 290 722 286 700 294 682 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 324 694 L 322 718 M 354 694 L 352 718" fill="none" ${FINE}/>
 
-      <!-- Collar & Wrench Shield Badge -->
-      <path d="M 358 438 Q 478 478 598 438 L 590 478 Q 478 516 366 478 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 442 478 Q 478 466 514 478 L 508 534 Q 478 562 448 534 Z" fill="#ffffff" ${LINE}/>
-      <rect x="470" y="490" width="16" height="44" rx="6" fill="#ffffff" ${THIN}/>
-      <circle cx="478" cy="492" r="12" fill="#ffffff" ${THIN}/>
+      <!-- Right Front Leg -->
+      <path d="M 470 552 C 472 592 482 640 478 688 L 548 688 C 578 640 584 582 540 542 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 464 680 C 494 656 566 656 572 682 C 580 700 576 722 550 722 L 494 722 C 464 720 454 692 464 680 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 508 694 L 510 718 M 538 694 L 540 718" fill="none" ${FINE}/>
 
-      <!-- Small Folded Bulldog Ears -->
-      <path d="M 340 264 C 292 266 284 328 314 352 C 334 366 356 344 356 312 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 616 264 C 664 266 672 328 642 352 C 622 366 600 344 600 312 Z" fill="#ffffff" ${LINE}/>
+      <!-- Collar & Wrench Shield Pup-Tag -->
+      <path d="M 326 432 Q 436 476 546 432 L 538 474 Q 436 514 334 474 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(434, 508, 76, 86)}" fill="#ffffff" ${LINE}/>
+      <!-- Chunky Wrench Icon inside Tag -->
+      <path d="M 426 494 L 442 494 L 442 534 L 426 534 Z" fill="#ffffff" ${FINE}/>
+      <path d="M 418 484 C 418 474 450 474 450 484 C 450 496 442 500 434 500 C 426 500 418 496 418 484 Z" fill="#ffffff" ${FINE}/>
 
-      <!-- Wide Chubby Bulldog Head -->
-      <path d="M 328 330 C 328 248 390 202 478 202 C 566 202 628 248 628 330 C 628 408 568 456 478 456 C 388 456 328 408 328 330 Z" fill="#ffffff" ${LINE}/>
+      <!-- Small Folded Rose-Shaped Bulldog Ears -->
+      <path d="M 304 268 C 254 274 248 334 282 356 C 304 368 322 344 322 312 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 564 268 C 614 274 620 334 586 356 C 564 368 546 344 546 312 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Puffy Bulldog Jowls / Muzzle -->
-      <path d="M 370 378 C 370 338 418 330 478 330 C 538 330 586 338 586 378 C 586 426 536 452 478 452 C 420 452 370 426 370 378 Z" fill="#ffffff" ${THIN}/>
+      <!-- Wide Chubby English Bulldog Head with Broad Cheeks -->
+      <path d="M 294 334 C 292 246 352 198 434 198 C 516 198 576 246 574 334 C 588 370 572 418 534 438 C 498 456 370 456 334 438 C 296 418 280 370 294 334 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Construction Hard Hat -->
-      <path d="M 332 232 C 332 132 396 92 478 92 C 560 92 624 132 624 232 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 454 94 L 502 94 L 508 214 L 448 214 Z" fill="#ffffff" ${THIN}/>
-      <!-- Hard Hat Brim -->
-      <path d="M 306 232 Q 478 206 650 232 Q 644 264 478 258 Q 312 264 306 232 Z" fill="#ffffff" ${LINE}/>
-      <!-- Hard Hat Front Badge -->
-      <circle cx="478" cy="164" r="32" fill="#ffffff" ${LINE}/>
-      <path d="M 464 152 L 492 176 M 492 152 L 464 176" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Cute Bulldog Fur Eye Patch & Short Broad Muzzle/Jowls -->
+      <ellipse cx="372" cy="306" rx="46" ry="38" fill="#ffffff" ${THIN}/>
+      <path d="M 326 382 C 324 344 374 334 434 336 C 494 334 544 344 542 382 C 540 430 492 452 434 452 C 376 452 328 430 326 382 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Eyes, Broad Nose & Big Friendly Grin -->
-      <ellipse cx="418" cy="312" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="412" cy="303" r="7" fill="#ffffff"/>
-      <ellipse cx="538" cy="312" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="532" cy="303" r="7" fill="#ffffff"/>
+      <!-- Ribbed Construction Hard Hat with Paw Emblem -->
+      <path d="M 294 232 C 294 128 356 88 434 88 C 512 88 574 128 574 232 Z" fill="#ffffff" ${LINE}/>
+      <!-- Hard Hat Center Rib -->
+      <path d="M 408 90 L 460 90 L 466 218 L 402 218 Z" fill="#ffffff" ${THIN}/>
+      <!-- Hard Hat Front Brim -->
+      <path d="M 268 232 Q 434 204 600 232 C 594 266 516 258 434 256 C 352 258 274 266 268 232 Z" fill="#ffffff" ${LINE}/>
+      <!-- Paw Emblem Circle on Hard Hat -->
+      <circle cx="434" cy="160" r="34" fill="#ffffff" ${LINE}/>
+      ${pawPrint(434, 162, 0.62, FINE)}
 
-      <path d="M 448 352 C 448 336 508 336 508 352 C 508 370 490 380 478 380 C 466 380 448 370 448 352 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 432 396 Q 478 430 524 396" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <!-- Cute Little Bulldog Tooth -->
-      <polygon points="444,404 458,412 452,394" fill="#ffffff" ${THIN}/>
+      <!-- Big Expressive Bulldog Eyes -->
+      ${pupEye(374, 306, { rx: 22, ry: 27, lx: -2, ly: 1 })}
+      ${pupEye(492, 306, { rx: 22, ry: 27, lx: -2, ly: 1 })}
+
+      <!-- Broad Short Bulldog Nose, Big Happy Grin & Adorable Underbite Tooth! -->
+      ${pupNose(432, 356, 54, 30)}
+      <path d="M 380 396 Q 434 432 488 396" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Cute Bulldog Underbite Tooth -->
+      <path d="M 396 406 L 412 388 L 420 412 Z" fill="#ffffff" ${FINE}/>
     </svg>`
   },
 
+  // 6. ROCKY (ECO PUP) — Scruffy Mixed-Breed Pup with Eye Patch, Baseball Cap & Tool!
   {
     id: 'paw-rocky',
     theme: 'paw-patrol',
@@ -459,81 +600,90 @@ export const PAW_PATROL_PAGES = [
       <!-- Rolling Eco Meadow -->
       <path d="M -10 662 Q 500 626 1010 662 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Floating Leafy Hearts -->
-      <path d="M 134 218 C 134 190 172 186 180 212 C 188 186 226 190 226 218 C 226 250 180 282 180 282 C 180 282 134 250 134 218 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 180 198 C 184 162 214 146 232 162 C 218 184 198 196 180 198 Z" fill="#ffffff" ${THIN}/>
+      <!-- Eco Leaves & Sprouts -->
+      <path d="M 142 674 L 142 606" fill="none" ${LINE}/>
+      <path d="M 142 628 C 102 612 96 574 132 578 C 148 580 148 608 142 628 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 142 616 C 182 600 188 562 152 566 C 136 568 136 596 142 616 Z" fill="#ffffff" ${THIN}/>
 
-      <path d="M 780 202 C 780 174 818 170 826 196 C 834 170 872 174 872 202 C 872 234 826 266 826 266 C 826 266 780 234 780 202 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 826 182 C 830 146 860 130 878 146 C 864 168 844 180 826 182 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 852 674 L 852 606" fill="none" ${LINE}/>
+      <path d="M 852 628 C 812 612 806 574 842 578 C 858 580 858 608 852 628 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 852 616 C 892 600 898 562 862 566 C 846 568 846 596 852 616 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Little Sprout Plants on Grass -->
-      <path d="M 148 672 L 148 612" fill="none" ${LINE}/>
-      <path d="M 148 632 C 110 618 102 580 138 584 C 154 586 154 614 148 632 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 148 620 C 186 606 194 568 158 572 C 142 574 142 602 148 620 Z" fill="#ffffff" ${THIN}/>
+      <!-- Floating Eco Leaf-Hearts -->
+      <path d="M 134 226 C 118 176 168 144 214 166 C 218 214 176 254 134 226 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 138 222 Q 174 196 206 172" fill="none" ${FINE}/>
+      <path d="M 862 214 C 878 164 828 132 782 154 C 778 202 820 242 862 214 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 858 210 Q 822 184 790 160" fill="none" ${FINE}/>
 
-      <path d="M 852 672 L 852 612" fill="none" ${LINE}/>
-      <path d="M 852 632 C 814 618 806 580 842 584 C 858 586 858 614 852 632 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 852 620 C 890 606 898 568 862 572 C 846 574 846 602 852 620 Z" fill="#ffffff" ${THIN}/>
+      <!-- Fluffy Scruffy Tail on Left -->
+      <path d="M 358 586 C 282 590 226 540 226 476 C 226 442 266 436 278 466 C 292 496 320 526 364 536 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Fluffy Scruffy Tail -->
-      <path d="M 616 588 C 686 590 742 540 748 474 C 752 444 714 434 700 460 C 684 488 656 522 610 534 Z" fill="#ffffff" ${LINE}/>
+      <!-- Eco Pup-Pack on Back with Mechanical Claw Tool Peeking Out -->
+      <path d="M 304 440 C 304 402 354 396 392 422 L 404 524 L 318 526 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 318 424 L 258 368 L 280 348 L 338 402 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 262 372 C 232 374 218 346 238 326 L 260 346 L 248 318 C 268 302 296 318 286 348 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Back Haunches & Paws -->
-      <path d="M 360 554 C 322 578 322 656 368 678 L 422 678 L 422 586 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 640 554 C 678 578 678 656 632 678 L 578 678 L 578 586 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="366" cy="674" rx="44" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="634" cy="674" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Seated Curved Hind Haunch & Paw -->
+      <path d="M 358 544 C 306 566 298 648 352 678 L 420 678 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 326 668 C 324 644 378 638 416 658 C 432 670 426 698 398 700 L 344 700 C 324 700 322 684 326 668 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Eco Tool Vest -->
-      <path d="M 380 448 C 358 512 362 608 398 654 L 602 654 C 638 608 642 512 620 448 Z" fill="#ffffff" ${LINE}/>
-      <rect x="390" y="532" width="68" height="62" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="542" y="532" width="68" height="62" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="478" y="474" width="44" height="176" rx="10" fill="#ffffff" ${THIN}/>
+      <!-- Eco Tool Vest Body (3/4 turned right) -->
+      <path d="M 380 444 C 356 508 368 602 422 642 L 584 642 C 626 602 632 508 604 444 Z" fill="#ffffff" ${LINE}/>
+      <rect x="400" y="528" width="70" height="58" rx="14" fill="#ffffff" ${THIN}/>
+      <rect x="498" y="476" width="40" height="162" rx="10" fill="#ffffff" ${THIN}/>
 
-      <!-- Front Legs & Paws -->
-      <path d="M 412 564 L 404 688 C 404 710 468 710 468 688 L 468 564 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 532 564 L 532 688 C 532 710 596 710 596 688 L 588 564 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="436" cy="692" rx="44" ry="28" fill="#ffffff" ${LINE}/>
-      <ellipse cx="564" cy="692" rx="44" ry="28" fill="#ffffff" ${LINE}/>
+      <!-- Raised Front Right Paw Holding a Friendly Cartoon Wrench! -->
+      <path d="M 578 516 C 626 506 672 480 704 452 L 736 488 C 696 534 636 562 574 562 Z" fill="#ffffff" ${LINE}/>
+      <!-- Chunky Classic C-Head Cartoon Wrench Held in Paw -->
+      <path d="M 678 442 L 754 372 L 776 396 L 700 466 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 744 358 C 756 328 796 322 814 344 L 784 372 L 798 386 L 828 360 C 836 390 806 420 772 412 C 748 406 734 382 744 358 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="716" cy="468" rx="30" ry="26" transform="rotate(-24 716 468)" fill="#ffffff" ${LINE}/>
 
-      <!-- Collar & Recycling Symbol Shield Badge -->
-      <path d="M 392 434 Q 500 472 608 434 L 600 474 Q 500 510 400 474 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 462 474 Q 500 462 538 474 L 532 532 Q 500 562 468 532 Z" fill="#ffffff" ${LINE}/>
-      <!-- Chunky Recycling Triangle Emblem -->
-      <polygon points="500,484 522,522 478,522" fill="#ffffff" ${THIN}/>
+      <!-- Planted Curved Front Left Leg & Paw -->
+      <path d="M 434 552 C 436 602 440 648 434 690 L 498 690 C 502 644 504 596 498 548 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 426 684 C 432 660 494 658 524 680 C 534 692 526 718 498 720 L 442 720 C 420 720 420 700 426 684 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 472 692 L 474 716 M 500 692 L 502 714" fill="none" ${FINE}/>
 
-      <!-- Perky Scruffy Ears -->
-      <path d="M 370 278 L 296 154 L 430 214 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 372 260 L 326 186 L 408 224 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 630 278 L 708 166 L 570 216 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 628 260 L 678 192 L 592 224 Z" fill="#ffffff" ${THIN}/>
+      <!-- Collar & Recycling Symbol Shield Tag -->
+      <path d="M 396 430 Q 508 474 606 430 L 598 470 Q 508 510 404 470 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(520, 504, 76, 86)}" fill="#ffffff" ${LINE}/>
+      <path d="M 520 478 L 544 518 L 496 518 Z" fill="#ffffff" ${FINE}/>
 
-      <!-- Head with Fluffy Cheek Tufts -->
-      <path d="M 358 318 C 358 242 416 198 500 198 C 584 198 642 242 642 318 L 678 342 L 644 364 L 664 388 L 620 400 C 594 434 550 448 500 448 C 450 448 406 434 380 400 L 336 388 L 356 364 L 322 342 Z" fill="#ffffff" ${LINE}/>
+      <!-- Asymmetric Scruffy Mixed-Breed Ears -->
+      <!-- Tall Perky Left Ear -->
+      <path d="M 390 278 L 310 144 L 444 206 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 390 258 L 340 176 L 424 216 Z" fill="#ffffff" ${THIN}/>
+      <!-- Slightly Tilted Scruffy Right Ear -->
+      <path d="M 610 264 L 716 176 L 634 316 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 616 266 L 682 210 L 634 294 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Cute Eye Patch Marking (colorable!) -->
-      <ellipse cx="438" cy="316" rx="46" ry="42" fill="#ffffff" ${THIN}/>
+      <!-- Scruffy Mixed-Breed Head with Asymmetric Fluffy Cheek Fur Tufts! -->
+      <path d="M 374 308 C 374 228 432 188 512 188 C 594 188 644 232 644 304 L 680 326 L 648 352 L 668 378 L 626 396 C 600 430 556 446 504 446 C 452 446 408 430 384 396 L 340 382 L 362 356 L 328 332 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Iconic Baseball Cap -->
-      <path d="M 374 224 C 374 128 430 94 500 94 C 570 94 626 128 626 224 Z" fill="#ffffff" ${LINE}/>
-      <!-- Cap Side Panel Lines -->
-      <path d="M 432 216 C 436 146 462 104 500 96 C 538 104 564 146 568 216 Z" fill="#ffffff" ${THIN}/>
-      <!-- Baseball Cap Brim -->
-      <path d="M 360 220 Q 500 194 644 220 Q 674 256 592 256 Q 500 242 360 220 Z" fill="#ffffff" ${LINE}/>
-      <!-- Cap Front Patch -->
-      <circle cx="500" cy="158" r="24" fill="#ffffff" ${THIN}/>
+      <!-- Iconic Cute Eye Patch Marking Around Left Eye -->
+      <path d="M 412 310 C 410 268 446 250 482 262 C 512 272 518 318 498 344 C 474 372 414 358 412 310 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Eyes, Nose & Clever Smile -->
-      <ellipse cx="440" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="434" cy="307" r="7" fill="#ffffff"/>
-      <ellipse cx="560" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="554" cy="307" r="7" fill="#ffffff"/>
+      <!-- Sporty Baseball Cap with Curved Bill & Recycling Emblem -->
+      <path d="M 382 222 C 382 126 438 92 508 92 C 578 92 632 126 632 222 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 442 214 C 446 146 472 104 508 94 C 544 104 570 146 574 214 Z" fill="#ffffff" ${THIN}/>
+      <!-- Curved Sporty Baseball Cap Brim (tilted slightly right!) -->
+      <path d="M 380 218 Q 522 186 678 214 C 696 244 646 260 564 250 C 482 240 412 238 380 218 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cap Recycle Patch -->
+      <circle cx="514" cy="154" r="26" fill="#ffffff" ${THIN}/>
+      <path d="M 514 138 L 528 164 L 500 164 Z" fill="#ffffff" ${FINE}/>
 
-      <path d="M 476 352 C 476 338 524 338 524 352 C 524 368 508 378 500 378 C 492 378 476 368 476 352 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 464 396 Q 500 422 536 396" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Big Expressive Eyes -->
+      ${pupEye(464, 306, { rx: 22, ry: 27, lx: 4, ly: 1 })}
+      ${pupEye(576, 304, { rx: 21, ry: 26, lx: 4, ly: 1 })}
+
+      <!-- Sculpted Muzzle, Nose & Clever Smile -->
+      ${pupNose(544, 352, 44, 28)}
+      <path d="M 490 388 Q 538 418 592 384" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 526 398 C 528 424 560 424 564 396 Z" fill="#ffffff" ${FINE}/>
     </svg>`
   },
 
+  // 7. ZUMA (WATER PUP) — Chill Chocolate Lab Surfing Ocean Waves!
   {
     id: 'paw-zuma',
     theme: 'paw-patrol',
@@ -543,72 +693,94 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Cheerful Sun in Top-Left -->
-      <circle cx="144" cy="140" r="52" fill="#ffffff" ${LINE}/>
-      <path d="M 144 58 L 156 80 L 132 80 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 144 222 L 156 200 L 132 200 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 62 140 L 84 128 L 84 152 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 226 140 L 204 128 L 204 152 Z" fill="#ffffff" ${THIN}/>
+      <!-- Cheerful Sun -->
+      <circle cx="136" cy="132" r="48" fill="#ffffff" ${LINE}/>
+      <path d="M 136 54 L 147 76 L 125 76 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 136 210 L 147 188 L 125 188 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 58 132 L 80 121 L 80 143 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 214 132 L 192 121 L 192 143 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Floating Ocean Bubbles -->
-      <circle cx="164" cy="390" r="34" fill="#ffffff" ${LINE}/>
-      <circle cx="222" cy="322" r="22" fill="#ffffff" ${THIN}/>
-      <circle cx="836" cy="238" r="38" fill="#ffffff" ${LINE}/>
-      <circle cx="776" cy="314" r="24" fill="#ffffff" ${THIN}/>
-      <circle cx="876" cy="368" r="28" fill="#ffffff" ${THIN}/>
+      <!-- Ocean Bubbles -->
+      <circle cx="176" cy="364" r="32" fill="#ffffff" ${LINE}/>
+      <circle cx="228" cy="296" r="20" fill="#ffffff" ${THIN}/>
+      <circle cx="842" cy="224" r="36" fill="#ffffff" ${LINE}/>
+      <circle cx="788" cy="306" r="22" fill="#ffffff" ${THIN}/>
+      <circle cx="888" cy="348" r="26" fill="#ffffff" ${THIN}/>
 
-      <!-- Back Ocean Wave Layer -->
-      <path d="M -10 584 Q 115 524 240 584 Q 365 644 490 584 Q 615 524 740 584 Q 875 644 1010 584 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Back Ocean Wave Crest -->
+      <path d="M -10 564 Q 130 502 270 564 Q 410 626 550 564 Q 690 502 830 564 Q 920 602 1010 564 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Wagging Retriever Tail -->
-      <path d="M 616 566 C 692 562 746 508 750 450 C 752 418 712 416 698 446 C 682 480 656 512 612 522 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sleek Water-Rescue Surfboard Riding the Waves! -->
+      <path d="M 186 644 C 242 598 442 586 672 592 C 774 596 846 618 852 642 C 846 676 742 702 536 704 C 338 706 214 680 186 644 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 232 646 Q 536 626 814 644" fill="none" ${THIN}/>
 
-      <!-- Buoyant Life Vest Body -->
-      <path d="M 370 438 C 344 504 352 606 394 648 L 606 648 C 648 606 656 504 630 438 Z" fill="#ffffff" ${LINE}/>
+      <!-- Wagging Chocolate Lab Tail -->
+      <path d="M 346 534 C 276 526 232 474 236 422 C 238 392 276 392 288 420 C 302 454 326 482 362 492 Z" fill="#ffffff" ${LINE}/>
+
+      <!-- Underwater Scuba Pup-Pack on Back -->
+      <path d="M 314 434 C 322 396 376 392 414 422 L 420 510 L 332 510 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="332" cy="466" r="22" fill="#ffffff" ${THIN}/>
+
+      <!-- Curved Balanced Back Lab Leg Leaned Back on Surfboard Tail -->
+      <path d="M 358 532 C 304 562 296 614 316 648 L 382 648 C 386 606 398 566 402 534 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="348" cy="650" rx="44" ry="22" fill="#ffffff" ${LINE}/>
+
+      <!-- Buoyant Life-Vest Torso (energetic forward surfing lean!) -->
+      <path d="M 378 432 C 358 494 374 576 432 606 L 584 604 C 626 568 634 484 598 424 Z" fill="#ffffff" ${LINE}/>
       <!-- Horizontal Life Vest Float Panels -->
-      <rect x="372" y="498" width="256" height="36" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="374" y="554" width="252" height="36" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="478" y="472" width="44" height="172" rx="10" fill="#ffffff" ${THIN}/>
+      <path d="M 376 486 Q 496 504 614 484 L 610 518 Q 496 538 378 518 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 386 538 Q 496 556 604 536 L 598 568 Q 496 586 394 568 Z" fill="#ffffff" ${THIN}/>
+      <rect x="498" y="458" width="38" height="142" rx="10" fill="#ffffff" ${THIN}/>
 
-      <!-- Happy Paddling Front Paws -->
-      <path d="M 382 518 C 314 532 276 576 292 612 C 308 644 368 628 408 576 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 618 518 C 686 532 724 576 708 612 C 692 644 632 628 592 576 Z" fill="#ffffff" ${LINE}/>
+      <!-- Natural Curved Surfing Front Legs Planted Wide on Board! -->
+      <!-- Far Front Leg Reaching Forward Toward Board Nose -->
+      <path d="M 556 520 C 600 554 636 598 652 640 L 706 634 C 686 582 652 534 604 504 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="684" cy="638" rx="44" ry="22" fill="#ffffff" ${LINE}/>
+      <!-- Near Front Leg Planted Confidently Mid-Board -->
+      <path d="M 442 534 C 464 580 478 618 482 656 L 544 656 C 540 612 528 568 506 528 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="518" cy="658" rx="44" ry="22" fill="#ffffff" ${LINE}/>
 
-      <!-- Collar & Anchor Shield Badge -->
-      <path d="M 392 426 Q 500 464 608 426 L 600 466 Q 500 502 400 466 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 464 468 Q 500 456 536 468 L 530 526 Q 500 554 470 526 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="488" r="10" fill="#ffffff" ${THIN}/>
-      <path d="M 500 498 L 500 532 M 484 510 L 516 510 M 480 520 Q 500 542 520 520" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <!-- Collar & Anchor Shield Pup-Tag -->
+      <path d="M 398 418 Q 512 462 610 416 L 602 456 Q 512 496 406 456 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(534, 492, 74, 84)}" fill="#ffffff" ${LINE}/>
+      <!-- Anchor Icon -->
+      <circle cx="534" cy="472" r="8" fill="#ffffff" ${FINE}/>
+      <path d="M 534 480 L 534 516 M 520 492 L 548 492 M 516 504 Q 534 524 552 504" fill="none" ${FINE}/>
 
-      <!-- Soft Floppy Retriever Ears -->
-      <path d="M 362 260 C 300 274 282 362 312 414 C 334 450 384 432 390 378 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 638 260 C 700 274 718 362 688 414 C 666 450 616 432 610 378 Z" fill="#ffffff" ${LINE}/>
+      <!-- Smooth Rounded Floppy Labrador Ears -->
+      <path d="M 630 256 C 684 268 704 348 676 398 C 656 432 612 414 612 368 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Happy Retriever Head -->
-      <path d="M 358 318 C 358 240 416 198 500 198 C 584 198 642 240 642 318 C 642 398 586 446 500 446 C 414 446 358 398 358 318 Z" fill="#ffffff" ${LINE}/>
+      <!-- Chill Chocolate Lab Head (3/4 right) -->
+      <path d="M 386 300 C 386 222 444 182 528 184 C 608 186 658 228 656 300 C 674 322 676 358 652 388 C 626 420 568 440 502 438 C 424 436 386 382 386 300 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Water-Rescue Helmet -->
-      <path d="M 356 266 C 352 146 418 102 500 102 C 582 102 648 146 644 266 C 618 228 570 218 500 218 C 430 218 382 228 356 266 Z" fill="#ffffff" ${LINE}/>
-      <!-- Sporty Center Helmet Stripe & Visor -->
-      <path d="M 476 104 L 524 104 L 530 218 L 470 218 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 382 220 Q 500 198 618 220 Q 596 250 500 248 Q 404 250 382 220 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="162" r="22" fill="#ffffff" ${THIN}/>
+      <!-- Near Smooth Floppy Lab Ear (emerging cleanly from helmet ear cutout!) -->
+      <path d="M 426 256 C 362 272 344 358 374 410 C 396 446 446 426 452 374 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Eyes, Nose & Joyful Smile -->
-      <ellipse cx="442" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="436" cy="307" r="7" fill="#ffffff"/>
-      <ellipse cx="558" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="552" cy="307" r="7" fill="#ffffff"/>
+      <!-- Sporty Open-Ear Water-Rescue Helmet with Visor Rim -->
+      <path d="M 384 258 C 380 136 446 96 528 98 C 608 100 662 142 660 252 C 632 218 586 208 524 208 C 464 208 424 222 384 258 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 502 100 L 548 100 L 556 210 L 496 210 Z" fill="#ffffff" ${THIN}/>
+      <!-- Helmet Visor Rim -->
+      <path d="M 422 214 Q 546 188 672 216 C 658 248 594 250 530 244 C 474 238 438 232 422 214 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="526" cy="154" r="22" fill="#ffffff" ${THIN}/>
 
-      <path d="M 474 352 C 474 338 526 338 526 352 C 526 368 508 378 500 378 C 492 378 474 368 474 352 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 462 394 Q 500 422 538 394" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <path d="M 484 406 C 484 434 516 434 516 406 Z" fill="#ffffff" ${THIN}/>
+      <!-- Big Chill Happy Eyes -->
+      ${pupEye(498, 298, { rx: 23, ry: 28, lx: 5, ly: 1 })}
+      ${pupEye(602, 296, { rx: 20, ry: 26, lx: 4, ly: 1 })}
 
-      <!-- Front Ocean Wave Layer (framing bottom!) -->
-      <path d="M -10 664 Q 140 606 290 664 Q 440 722 590 664 Q 740 606 890 664 Q 950 688 1010 664 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sculpted Lab Muzzle, Nose & Laid-Back Grin -->
+      ${pupNose(582, 344, 46, 28)}
+      <path d="M 520 382 Q 568 412 624 380" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 556 392 C 558 422 592 422 596 392 Z" fill="#ffffff" ${FINE}/>
+
+      <!-- Front Splashing Cartoon Ocean Wave Framing Bottom! -->
+      <path d="M -10 688 Q 126 626 260 688 Q 396 750 532 688 Q 668 626 804 688 Q 912 738 1010 688 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <!-- Wave Splash Droplets -->
+      <path d="M 858 588 C 878 564 908 574 902 602 C 896 620 864 614 858 588 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 142 604 C 122 578 92 590 98 616 C 104 634 136 628 142 604 Z" fill="#ffffff" ${THIN}/>
     </svg>`
   },
 
+  // 8. EVEREST (SNOW PUP) — Fluffy Siberian Husky with Snow Beanie, Curled Tail & Snowflakes
   {
     id: 'paw-everest',
     theme: 'paw-patrol',
@@ -619,88 +791,84 @@ export const PAW_PATROL_PAGES = [
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
       <!-- Snowy Mountain Hills -->
-      <path d="M -10 650 Q 250 578 500 632 Q 760 684 1010 608 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <path d="M -10 656 Q 260 584 510 634 Q 760 684 1010 612 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Big Chunky Geometric Snowflakes -->
+      <!-- Big Crystalline Geometric Snowflakes -->
       <g>
-        <path d="M 150 135 L 166 175 L 208 164 L 184 200 L 216 230 L 172 226 L 160 268 L 140 230 L 96 238 L 122 204 L 94 170 L 136 176 Z" fill="#ffffff" ${THIN}/>
-        <circle cx="154" cy="202" r="18" fill="#ffffff" ${THIN}/>
+        <path d="M 152 126 L 168 166 L 210 156 L 186 192 L 218 222 L 174 218 L 162 260 L 142 222 L 98 230 L 124 196 L 96 162 L 138 168 Z" fill="#ffffff" ${THIN}/>
+        <circle cx="156" cy="194" r="18" fill="#ffffff" ${THIN}/>
       </g>
       <g>
-        <path d="M 850 135 L 866 175 L 908 164 L 884 200 L 916 230 L 872 226 L 860 268 L 840 230 L 796 238 L 822 204 L 794 170 L 836 176 Z" fill="#ffffff" ${THIN}/>
-        <circle cx="854" cy="202" r="18" fill="#ffffff" ${THIN}/>
+        <path d="M 852 132 L 868 172 L 910 162 L 886 198 L 918 228 L 874 224 L 862 266 L 842 228 L 798 236 L 824 202 L 796 168 L 838 174 Z" fill="#ffffff" ${THIN}/>
+        <circle cx="856" cy="200" r="18" fill="#ffffff" ${THIN}/>
       </g>
       <g>
-        <path d="M 164 446 L 174 474 L 204 478 L 180 496 L 188 524 L 164 508 L 140 524 L 148 496 L 124 478 L 154 474 Z" fill="#ffffff" ${THIN}/>
+        <path d="M 218 358 L 228 380 L 252 384 L 234 400 L 240 424 L 218 410 L 196 424 L 202 400 L 184 384 L 208 380 Z" fill="#ffffff" ${FINE}/>
       </g>
 
-      <!-- Fluffy Curled Husky Tail -->
-      <path d="M 616 598 C 708 602 778 532 764 452 C 752 384 684 378 674 432 C 668 466 704 468 700 502 C 696 534 654 548 612 546 Z" fill="#ffffff" ${LINE}/>
+      <!-- Big Fluffy Curled Husky Tail Sweeping Up Right -->
+      <path d="M 604 596 C 708 600 784 526 768 442 C 754 374 684 370 676 426 C 672 462 710 466 704 504 C 698 538 652 552 602 548 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Back Haunches & Paws -->
-      <path d="M 362 558 C 324 582 324 658 370 680 L 424 680 L 424 588 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 638 558 C 676 582 676 658 630 680 L 576 680 L 576 588 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="368" cy="676" rx="44" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="632" cy="676" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Snow Pup-Pack Peeking Behind Back -->
+      <path d="M 564 446 C 618 434 656 460 652 516 L 614 554 L 568 524 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Snow Rescue Vest Body -->
-      <path d="M 380 452 C 358 516 362 612 398 656 L 602 656 C 638 612 642 516 620 452 Z" fill="#ffffff" ${LINE}/>
-      <rect x="478" y="484" width="44" height="170" rx="10" fill="#ffffff" ${THIN}/>
-      <!-- Vest Fur Trim Hem -->
-      <path d="M 386 634 Q 442 616 500 634 Q 558 616 614 634 L 606 664 Q 554 648 500 664 Q 446 648 394 664 Z" fill="#ffffff" ${THIN}/>
+      <!-- Curved Seated Hind Haunch & Paw (clearly separated on right) -->
+      <path d="M 556 548 C 622 566 648 642 606 680 L 538 680 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 562 672 C 568 650 630 648 660 672 C 670 684 662 710 634 712 L 580 712 C 560 712 558 690 562 672 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Front Legs & Snow Paws -->
-      <path d="M 412 566 L 404 690 C 404 712 468 712 468 690 L 468 566 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 532 566 L 532 690 C 532 712 596 712 596 690 L 588 566 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="436" cy="694" rx="44" ry="28" fill="#ffffff" ${LINE}/>
-      <ellipse cx="564" cy="694" rx="44" ry="28" fill="#ffffff" ${LINE}/>
+      <!-- Cozy Teal Snow Rescue Vest Body (3/4 turned slightly left) -->
+      <path d="M 380 448 C 352 512 362 608 412 652 L 578 652 C 622 608 628 512 596 448 Z" fill="#ffffff" ${LINE}/>
+      <rect x="466" y="482" width="42" height="168" rx="10" fill="#ffffff" ${THIN}/>
+      <!-- Fluffy Fur Trim Along Vest Hem -->
+      <path d="M 392 632 Q 442 614 494 632 Q 546 614 596 632 L 588 664 Q 542 648 494 664 Q 446 648 400 664 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Cozy Striped Winter Scarf & Pine-Tree Badge -->
-      <!-- Hanging Scarf Tail -->
-      <path d="M 548 456 L 602 462 L 622 574 L 564 568 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 556 502 L 610 508 L 614 534 L 560 528 Z" fill="#ffffff" ${THIN}/>
-      <!-- Scarf Wrap -->
-      <path d="M 382 428 Q 500 468 618 428 L 612 480 Q 500 518 388 480 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 432 444 L 456 448 L 452 496 L 428 492 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 544 448 L 568 444 L 572 492 L 548 496 Z" fill="#ffffff" ${THIN}/>
-      <!-- Pine-Tree Shield Tag -->
-      <path d="M 466 478 Q 500 466 534 478 L 528 534 Q 500 562 472 534 Z" fill="#ffffff" ${LINE}/>
-      <polygon points="500,486 520,518 480,518" fill="#ffffff" ${THIN}/>
-      <rect x="494" y="518" width="12" height="16" fill="#ffffff" ${THIN}/>
+      <!-- Playfully Raised Left Paw Catching a Snowflake! -->
+      <path d="M 388 492 C 332 486 286 456 266 420 C 254 396 286 368 318 390 C 344 408 368 436 410 450 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="278" cy="400" rx="30" ry="24" transform="rotate(-28 278 400)" fill="#ffffff" ${LINE}/>
 
-      <!-- Pointy Fluffy Husky Ears -->
-      <path d="M 366 286 L 302 152 L 426 218 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 368 268 L 328 188 L 406 226 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 634 286 L 698 152 L 574 218 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 632 268 L 672 188 L 594 226 Z" fill="#ffffff" ${THIN}/>
+      <!-- Planted Curved Right Front Leg & Fluffy Snow Paw -->
+      <path d="M 432 554 C 414 602 406 648 412 692 L 478 692 C 482 646 492 598 490 552 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 386 686 C 394 660 460 660 490 684 C 500 696 492 722 464 724 L 408 724 C 384 724 380 702 386 686 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 414 696 L 412 720 M 442 696 L 440 720" fill="none" ${FINE}/>
 
-      <!-- Husky Head -->
-      <path d="M 358 320 C 358 244 416 200 500 200 C 584 200 642 244 642 320 C 642 398 586 446 500 446 C 414 446 358 398 358 320 Z" fill="#ffffff" ${LINE}/>
+      <!-- Fluffy Collar & Pine-Tree Shield Pup-Tag -->
+      <path d="M 386 434 Q 488 476 592 434 L 584 474 Q 488 514 394 474 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(474, 508, 76, 86)}" fill="#ffffff" ${LINE}/>
+      <!-- Pine Tree Icon inside Tag -->
+      <path d="M 474 478 L 496 506 L 484 506 L 498 524 L 450 524 L 464 506 L 452 506 Z" fill="#ffffff" ${FINE}/>
+      <rect x="469" y="524" width="10" height="12" fill="#ffffff" ${FINE}/>
 
-      <!-- Classic Husky Heart-Shaped Facial Mask -->
-      <path d="M 384 352 C 384 284 442 254 500 292 C 558 254 616 284 616 352 C 616 408 564 442 500 442 C 436 442 384 408 384 352 Z" fill="#ffffff" ${THIN}/>
+      <!-- Pointy Fluffy Siberian Husky Ears -->
+      <path d="M 366 276 L 304 142 L 424 206 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 370 258 L 328 176 L 404 216 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 616 276 L 682 142 L 560 206 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 612 258 L 656 176 L 580 216 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Cozy Beanie Hat with Big Pom-Pom -->
-      <circle cx="500" cy="86" r="34" fill="#ffffff" ${LINE}/>
-      <path d="M 384 216 C 384 126 434 94 500 94 C 566 94 616 126 616 216 Z" fill="#ffffff" ${LINE}/>
-      <!-- Beanie Ribbed Cuff -->
-      <path d="M 372 204 Q 500 184 628 204 L 626 244 Q 500 224 374 244 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 424 198 L 424 236 M 474 194 L 474 232 M 526 194 L 526 232 M 576 198 L 576 236" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <!-- Fluffy Husky Head with Cheek Fur Tufts -->
+      <path d="M 354 310 C 354 232 412 192 492 192 C 574 192 630 232 630 310 L 664 334 L 634 360 L 648 386 L 606 402 C 580 436 538 450 490 450 C 442 450 400 436 376 402 L 334 386 L 350 360 L 320 334 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Sweet Eyes with Lashes, Nose & Smile -->
-      <ellipse cx="444" cy="322" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="438" cy="313" r="7" fill="#ffffff"/>
-      <path d="M 424 304 L 410 294 M 434 296 L 424 282" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <!-- Iconic Heart-Shaped Siberian Husky Facial Mask -->
+      <path d="M 374 352 C 372 280 430 250 488 292 C 546 250 606 280 606 352 C 606 410 554 444 488 444 C 424 444 374 410 374 352 Z" fill="#ffffff" ${THIN}/>
 
-      <ellipse cx="556" cy="322" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="550" cy="313" r="7" fill="#ffffff"/>
-      <path d="M 576 304 L 590 294 M 566 296 L 576 282" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <!-- Cozy Winter Snow Beanie with Fluffy Pom-Pom & Knit Cuff -->
+      <circle cx="492" cy="80" r="34" fill="#ffffff" ${LINE}/>
+      <path d="M 380 212 C 380 120 428 88 492 88 C 556 88 604 120 604 212 Z" fill="#ffffff" ${LINE}/>
+      <!-- Beanie Folded Ear-Trim Cuff -->
+      <path d="M 366 198 Q 492 178 618 198 L 616 240 Q 492 220 368 240 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 418 194 L 418 232 M 466 190 L 466 228 M 518 190 L 518 228 M 566 194 L 566 232" fill="none" ${FINE}/>
 
-      <path d="M 476 356 C 476 342 524 342 524 356 C 524 370 508 380 500 380 C 492 380 476 370 476 356 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 466 398 Q 500 422 534 398" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Big Sparkling Husky Eyes with Cute Eyelashes -->
+      ${pupEye(432, 316, { rx: 22, ry: 27, lx: -3, ly: 1, lashes: -1 })}
+      ${pupEye(542, 316, { rx: 23, ry: 28, lx: -3, ly: 1, lashes: 1 })}
+
+      <!-- Sculpted Husky Nose & Sweet Smile -->
+      ${pupNose(480, 358, 42, 26)}
+      <path d="M 442 396 Q 482 424 524 396" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 468 406 C 470 430 496 430 498 406 Z" fill="#ffffff" ${FINE}/>
     </svg>`
   },
 
+  // 9. TRACKER (JUNGLE PUP) — Cute Chihuahua with HUGE Oversized Pointed Ears & Safari Hat
   {
     id: 'paw-tracker',
     theme: 'paw-patrol',
@@ -713,75 +881,84 @@ export const PAW_PATROL_PAGES = [
       <!-- Jungle Ground -->
       <path d="M -10 662 Q 500 626 1010 662 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Hanging Jungle Vines & Leaves -->
-      <path d="M 92 -10 C 110 120 72 220 124 330" fill="none" ${LINE}/>
-      <path d="M 98 110 C 148 90 176 122 142 152 C 122 168 98 142 98 110 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 96 224 C 46 210 24 244 62 272 C 82 286 98 258 96 224 Z" fill="#ffffff" ${THIN}/>
+      <!-- Hanging Jungle Vines & Tropical Leaves (tucked cleanly in top corners away from Tracker's giant ears!) -->
+      <path d="M 62 -10 C 78 96 48 188 86 292" fill="none" ${LINE}/>
+      <path d="M 68 88 C 114 70 138 100 108 128 C 90 144 68 118 68 88 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 66 196 C 22 184 8 214 42 240 C 60 254 70 228 66 196 Z" fill="#ffffff" ${THIN}/>
 
-      <path d="M 908 -10 C 890 120 928 220 876 330" fill="none" ${LINE}/>
-      <path d="M 902 110 C 852 90 824 122 858 152 C 878 168 902 142 902 110 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 904 224 C 954 210 976 244 938 272 C 918 286 902 258 904 224 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 938 -10 C 922 96 952 188 914 292" fill="none" ${LINE}/>
+      <path d="M 932 88 C 886 70 862 100 892 128 C 910 144 932 118 932 88 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 934 196 C 978 184 992 214 958 240 C 940 254 930 228 934 196 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Big Tropical Palm Leaves Framing Bottom Sides -->
-      <path d="M 50 692 C 74 584 156 516 244 522 C 216 574 170 634 114 692 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 60 704 C 132 632 214 600 282 626 C 242 664 178 696 112 714 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 950 692 C 926 584 844 516 756 522 C 784 574 830 634 886 692 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 940 704 C 868 632 786 600 718 626 C 758 664 822 696 888 714 Z" fill="#ffffff" ${LINE}/>
+      <!-- Lush Tropical Palm Leaves Framing Bottom -->
+      <path d="M 46 692 C 72 586 154 518 242 524 C 214 576 168 634 112 692 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 56 706 C 128 636 210 604 278 628 C 238 666 174 698 108 716 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 954 692 C 928 586 846 518 758 524 C 786 576 832 634 888 692 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 944 706 C 872 636 790 604 722 628 C 762 666 826 698 892 716 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Perky Tail -->
-      <path d="M 608 588 C 668 584 714 536 716 480 C 718 448 682 444 670 472 C 658 500 636 526 602 536 Z" fill="#ffffff" ${LINE}/>
+      <!-- Perky Chihuahua Tail -->
+      <path d="M 368 582 C 306 578 266 530 266 476 C 266 444 300 442 312 470 C 324 498 344 522 374 532 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Back Paws -->
-      <ellipse cx="372" cy="674" rx="42" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="628" cy="674" rx="42" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Jungle Cable Pup-Pack on Back -->
+      <path d="M 326 452 C 330 416 374 412 408 438 L 414 526 L 338 526 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Jungle Explorer Vest -->
-      <path d="M 388 450 C 366 514 370 608 404 654 L 596 654 C 630 608 634 514 612 450 Z" fill="#ffffff" ${LINE}/>
-      <rect x="396" y="534" width="64" height="58" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="540" y="534" width="64" height="58" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="480" y="476" width="40" height="174" rx="10" fill="#ffffff" ${THIN}/>
+      <!-- Curved Hind Leg & Paw -->
+      <path d="M 366 544 C 322 568 318 646 368 678 L 428 678 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 342 670 C 344 648 394 644 426 664 C 438 676 432 702 406 704 L 358 704 C 340 704 338 688 342 670 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Front Legs & Paws -->
-      <path d="M 416 566 L 408 690 C 408 712 470 712 470 690 L 470 566 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 530 566 L 530 690 C 530 712 592 712 592 690 L 584 566 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="438" cy="692" rx="42" ry="28" fill="#ffffff" ${LINE}/>
-      <ellipse cx="562" cy="692" rx="42" ry="28" fill="#ffffff" ${LINE}/>
+      <!-- Compact Agile Jungle Explorer Vest Body (3/4 eager stance right!) -->
+      <path d="M 392 448 C 370 512 380 604 428 642 L 574 642 C 614 604 620 512 594 448 Z" fill="#ffffff" ${LINE}/>
+      <rect x="406" y="528" width="64" height="56" rx="14" fill="#ffffff" ${THIN}/>
+      <rect x="498" y="476" width="38" height="162" rx="10" fill="#ffffff" ${THIN}/>
 
-      <!-- Collar & Compass Shield Tag -->
-      <path d="M 400 434 Q 500 472 600 434 L 592 474 Q 500 508 408 474 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 464 474 Q 500 462 536 474 L 530 532 Q 500 560 470 532 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 500 482 L 508 504 L 524 510 L 508 516 L 500 536 L 492 516 L 476 510 L 492 504 Z" fill="#ffffff" ${THIN}/>
+      <!-- Eagerly Lifted Front Right Paw (ready to explore!) -->
+      <path d="M 564 534 C 606 546 648 566 672 604 C 686 626 656 656 624 636 C 594 618 570 594 544 580 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 642 612 L 660 626 M 628 624 L 644 638" fill="none" ${FINE}/>
 
-      <!-- HUGE Adorable Chihuahua Ears! -->
-      <path d="M 374 334 C 242 326 178 228 202 152 C 266 136 370 190 408 264 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 366 312 C 276 302 228 232 238 184 C 284 176 352 218 386 272 Z" fill="#ffffff" ${THIN}/>
+      <!-- Slender Natural Curved Planted Front Left Leg & Paw -->
+      <path d="M 434 552 C 436 602 440 648 436 692 L 494 692 C 498 644 500 596 494 548 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 426 686 C 432 662 490 660 518 682 C 528 694 520 718 494 720 L 442 720 C 422 720 422 702 426 686 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 468 694 L 470 716 M 494 694 L 496 714" fill="none" ${FINE}/>
 
-      <path d="M 626 334 C 758 326 822 228 798 152 C 734 136 630 190 592 264 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 634 312 C 724 302 772 232 762 184 C 716 176 648 218 614 272 Z" fill="#ffffff" ${THIN}/>
+      <!-- Collar & Compass Shield Pup-Tag -->
+      <path d="M 404 434 Q 508 474 600 434 L 592 472 Q 508 508 412 472 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(522, 506, 74, 84)}" fill="#ffffff" ${LINE}/>
+      <!-- Compass Rose Star inside Tag -->
+      <path d="M 522 476 L 530 498 L 548 506 L 530 514 L 522 534 L 514 514 L 496 506 L 514 498 Z" fill="#ffffff" ${FINE}/>
 
-      <!-- Cute Chihuahua Head -->
-      <path d="M 368 322 C 368 244 422 204 500 204 C 578 204 632 244 632 322 C 632 398 580 446 500 446 C 420 446 368 398 368 322 Z" fill="#ffffff" ${LINE}/>
+      <!-- HUGE Oversized Iconic Pointed Chihuahua Ears! -->
+      <!-- Giant Left Ear -->
+      <path d="M 386 336 C 234 328 158 220 182 134 C 254 114 374 176 420 262 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 378 312 C 272 300 214 224 226 168 C 280 158 356 208 396 270 Z" fill="#ffffff" ${THIN}/>
+      <!-- Giant Right Ear -->
+      <path d="M 626 334 C 772 326 846 218 820 134 C 748 114 634 176 590 262 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 634 310 C 736 298 792 222 780 168 C 728 158 652 208 614 270 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Safari Explorer Hat -->
-      <path d="M 392 206 C 398 122 436 96 500 96 C 564 96 602 122 608 206 Z" fill="#ffffff" ${LINE}/>
-      <!-- Hat Band -->
-      <path d="M 394 174 Q 500 160 606 174 L 608 206 Q 500 192 392 206 Z" fill="#ffffff" ${THIN}/>
-      <!-- Wide Safari Hat Brim -->
-      <path d="M 326 218 Q 500 176 674 218 Q 664 252 500 238 Q 336 252 326 218 Z" fill="#ffffff" ${LINE}/>
-      <!-- Compass Hat Pin -->
-      <circle cx="500" cy="144" r="22" fill="#ffffff" ${THIN}/>
+      <!-- Cute Chihuahua Head (3/4 right) with Sculpted Muzzle -->
+      <path d="M 378 312 C 378 232 434 192 512 194 C 588 196 638 236 638 308 C 654 330 656 364 634 392 C 608 424 556 444 498 442 C 424 440 378 390 378 312 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cute Chihuahua Cheek Fur Marking -->
+      <path d="M 418 372 C 414 336 456 322 504 328 C 540 308 604 310 636 338 C 656 356 646 400 604 420 C 556 442 454 440 424 402 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Big Expressive Eyes, Nose & Smile -->
-      <ellipse cx="444" cy="316" rx="20" ry="24" fill="#2b2236"/>
-      <circle cx="437" cy="306" r="8" fill="#ffffff"/>
-      <ellipse cx="556" cy="316" rx="20" ry="24" fill="#2b2236"/>
-      <circle cx="549" cy="306" r="8" fill="#ffffff"/>
+      <!-- Safari Explorer Brimmed Hat with Paw Emblem -->
+      <path d="M 400 202 C 406 116 446 90 508 90 C 570 90 610 116 616 202 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 402 170 Q 508 154 614 170 L 616 202 Q 508 186 400 202 Z" fill="#ffffff" ${THIN}/>
+      <!-- Wide Curved Safari Brim -->
+      <path d="M 332 214 Q 510 172 688 214 C 676 250 584 242 510 236 C 436 242 344 250 332 214 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="512" cy="140" r="24" fill="#ffffff" ${THIN}/>
+      ${pawPrint(512, 142, 0.42, FINE)}
 
-      <path d="M 476 356 C 476 342 524 342 524 356 C 524 370 508 380 500 380 C 492 380 476 370 476 356 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 464 398 Q 500 424 536 398" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Huge Cheerful Chihuahua Eyes -->
+      ${pupEye(474, 304, { rx: 24, ry: 29, lx: 5, ly: 1 })}
+      ${pupEye(582, 302, { rx: 21, ry: 27, lx: 4, ly: 1 })}
+
+      <!-- Cute Nose & Eager Happy Smile -->
+      ${pupNose(560, 348, 42, 26)}
+      <path d="M 504 386 Q 550 416 600 384" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 538 396 C 540 422 570 422 574 394 Z" fill="#ffffff" ${FINE}/>
     </svg>`
   },
 
+  // 10. LIBERTY (CITY PUP) — Energetic Long-Haired Dachshund Trotting in Adventure City!
   {
     id: 'paw-liberty',
     theme: 'paw-patrol',
@@ -791,90 +968,89 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Adventure City Skyline Silhouettes -->
-      <rect x="52" y="340" width="118" height="330" rx="8" fill="#ffffff" ${LINE}/>
-      <rect x="78" y="376" width="26" height="32" rx="4" fill="#ffffff" ${THIN}/>
-      <rect x="118" y="376" width="26" height="32" rx="4" fill="#ffffff" ${THIN}/>
-      <rect x="78" y="432" width="26" height="32" rx="4" fill="#ffffff" ${THIN}/>
-      <rect x="118" y="432" width="26" height="32" rx="4" fill="#ffffff" ${THIN}/>
+      <!-- Adventure City Skyline Background -->
+      <rect x="46" y="344" width="114" height="320" rx="8" fill="#ffffff" ${LINE}/>
+      <rect x="70" y="378" width="24" height="30" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="110" y="378" width="24" height="30" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="70" y="432" width="24" height="30" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="110" y="432" width="24" height="30" rx="4" fill="#ffffff" ${THIN}/>
 
-      <rect x="170" y="424" width="104" height="246" rx="8" fill="#ffffff" ${LINE}/>
-      <rect x="194" y="456" width="24" height="28" rx="4" fill="#ffffff" ${THIN}/>
-      <rect x="230" y="456" width="24" height="28" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="160" y="432" width="98" height="232" rx="8" fill="#ffffff" ${LINE}/>
+      <rect x="182" y="464" width="22" height="26" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="218" y="464" width="22" height="26" rx="4" fill="#ffffff" ${THIN}/>
 
-      <rect x="726" y="408" width="108" height="262" rx="8" fill="#ffffff" ${LINE}/>
-      <rect x="750" y="442" width="24" height="28" rx="4" fill="#ffffff" ${THIN}/>
-      <rect x="786" y="442" width="24" height="28" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="742" y="416" width="100" height="248" rx="8" fill="#ffffff" ${LINE}/>
+      <rect x="764" y="448" width="22" height="26" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="800" y="448" width="22" height="26" rx="4" fill="#ffffff" ${THIN}/>
 
-      <rect x="834" y="316" width="116" height="354" rx="8" fill="#ffffff" ${LINE}/>
-      <rect x="860" y="352" width="26" height="32" rx="4" fill="#ffffff" ${THIN}/>
-      <rect x="900" y="352" width="26" height="32" rx="4" fill="#ffffff" ${THIN}/>
-      <rect x="860" y="410" width="26" height="32" rx="4" fill="#ffffff" ${THIN}/>
-      <rect x="900" y="410" width="26" height="32" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="842" y="314" width="112" height="350" rx="8" fill="#ffffff" ${LINE}/>
+      <rect x="866" y="348" width="24" height="30" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="906" y="348" width="24" height="30" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="866" y="402" width="24" height="30" rx="4" fill="#ffffff" ${THIN}/>
+      <rect x="906" y="402" width="24" height="30" rx="4" fill="#ffffff" ${THIN}/>
 
-      <!-- Floating City Stars -->
-      <path d="M 186 154 L 200 186 L 234 190 L 208 212 L 216 246 L 186 228 L 156 246 L 164 212 L 138 190 L 172 186 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 814 148 L 828 180 L 862 184 L 836 206 L 844 240 L 814 222 L 784 240 L 792 206 L 766 184 L 800 180 Z" fill="#ffffff" ${THIN}/>
+      <!-- City Stars -->
+      ${star(178, 174, 38, 16, THIN)}
+      ${star(832, 164, 38, 16, THIN)}
 
-      <!-- City Sidewalk Ground -->
+      <!-- City Sidewalk -->
       <path d="M -10 662 L 1010 662 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Perky Wagging Dachshund Tail -->
-      <path d="M 610 584 C 676 580 726 528 730 468 C 732 436 694 434 684 464 C 672 496 646 524 606 534 Z" fill="#ffffff" ${LINE}/>
+      <!-- Bouncy Wagging Dachshund Tail on Left -->
+      <path d="M 278 526 C 216 514 176 462 184 412 C 188 384 224 386 232 414 C 242 448 264 476 298 486 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Back Paws -->
-      <ellipse cx="378" cy="676" rx="42" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="622" cy="676" rx="42" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Far Hind Leg & Far Front Leg (Prancing Mid-Stride!) -->
+      <path d="M 332 580 C 314 624 316 664 338 688 L 386 684 C 380 652 380 618 388 584 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="366" cy="688" rx="38" ry="20" fill="#ffffff" ${LINE}/>
 
-      <!-- Sporty City Scooter Vest -->
-      <path d="M 388 446 C 366 514 370 612 406 656 L 594 656 C 630 612 634 514 612 446 Z" fill="#ffffff" ${LINE}/>
-      <!-- Racing Stripes on Vest -->
-      <path d="M 384 522 L 478 522 L 478 560 L 380 560 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 522 522 L 616 522 L 620 560 L 522 560 Z" fill="#ffffff" ${THIN}/>
-      <rect x="478" y="472" width="44" height="180" rx="10" fill="#ffffff" ${THIN}/>
+      <path d="M 624 536 C 674 534 720 554 736 588 C 746 610 714 636 684 614 C 656 594 634 578 606 574 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Cute Little Dachshund Front Legs & Paws -->
-      <path d="M 418 572 L 412 692 C 412 712 472 712 472 692 L 470 572 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 530 572 L 528 692 C 528 712 588 712 588 692 L 582 572 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="442" cy="694" rx="42" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="558" cy="694" rx="42" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Authentic Longer Dachshund Body in Coral City-Rescue Vest! -->
+      <path d="M 272 522 C 276 462 356 446 472 446 C 562 446 632 456 648 518 C 660 568 622 616 544 620 L 368 620 C 296 618 268 576 272 522 Z" fill="#ffffff" ${LINE}/>
+      <!-- Coral City Vest Panel & Racing Stripe -->
+      <path d="M 326 452 C 424 442 544 446 626 468 L 622 574 C 542 592 416 592 332 574 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 330 508 L 624 508 L 622 542 L 330 542 Z" fill="#ffffff" ${THIN}/>
+      <!-- City Scooter Pup-Pack on Back -->
+      <path d="M 366 448 C 378 408 456 402 496 444 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Collar & Star Shield Badge -->
-      <path d="M 400 430 Q 500 468 600 430 L 592 470 Q 500 506 408 470 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 464 472 Q 500 460 536 472 L 530 530 Q 500 558 470 530 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 500 482 L 506 498 L 522 500 L 510 510 L 514 526 L 500 517 L 486 526 L 490 510 L 478 500 L 494 498 Z" fill="#ffffff" ${THIN}/>
+      <!-- Near Short Cute Curved Dachshund Hind Leg & Front Leg -->
+      <path d="M 284 558 C 258 602 254 648 268 692 L 324 692 C 324 654 334 614 342 574 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="300" cy="694" rx="40" ry="22" fill="#ffffff" ${LINE}/>
 
-      <!-- BIG Long Bouncy Dachshund Ears! -->
-      <path d="M 380 232 C 296 244 252 362 276 476 C 288 532 346 534 366 474 C 384 420 390 330 396 276 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 620 232 C 704 244 748 362 724 476 C 712 532 654 534 634 474 C 616 420 610 330 604 276 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 526 566 C 524 612 528 652 528 692 L 584 692 C 588 648 594 606 588 564 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="562" cy="694" rx="40" ry="22" fill="#ffffff" ${LINE}/>
+      <path d="M 556 678 L 558 712 M 580 680 L 582 710" fill="none" ${FINE}/>
 
-      <!-- Energetic Dachshund Head -->
-      <path d="M 366 306 C 366 226 422 184 500 184 C 578 184 634 226 634 306 C 634 392 580 442 500 442 C 420 442 366 392 366 306 Z" fill="#ffffff" ${LINE}/>
+      <!-- Curved Collar & City-Star Shield Pup-Tag -->
+      <path d="M 520 426 Q 598 468 658 430 L 652 468 Q 596 504 522 464 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(626, 502, 70, 78)}" fill="#ffffff" ${LINE}/>
+      ${star(626, 502, 18, 8, FINE)}
 
-      <!-- Bouncy Fluffy Hair Tuft on Top -->
-      <path d="M 442 198 C 446 144 486 128 508 156 C 534 128 574 152 558 202 C 532 194 468 194 442 198 Z" fill="#ffffff" ${LINE}/>
+      <!-- Extra-Long Flowing Wavy Dachshund Back Ear -->
+      <path d="M 654 248 C 722 258 764 358 746 460 C 736 516 682 518 670 460 C 660 412 666 332 652 284 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Sporty Headband Visor -->
-      <path d="M 378 238 Q 500 202 622 238 L 616 266 Q 500 232 384 266 Z" fill="#ffffff" ${THIN}/>
+      <!-- Energetic Long-Haired Dachshund Head (3/4 right with sculpted protruding dachshund snout!) -->
+      <path d="M 456 298 C 456 218 514 176 596 180 C 674 184 716 226 716 294 C 756 312 768 354 740 386 C 712 418 648 438 578 434 C 502 430 456 378 456 298 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Rosy Cheeks, Big Sparkling Eyes, Nose & Smile -->
-      <ellipse cx="408" cy="360" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="592" cy="360" rx="22" ry="14" fill="#ffffff" ${THIN}/>
+      <!-- Bouncy Fluffy Hair Tuft on Forehead -->
+      <path d="M 548 188 C 554 136 594 120 616 148 C 642 122 678 148 662 194 C 632 184 578 184 548 188 Z" fill="#ffffff" ${LINE}/>
 
-      <ellipse cx="444" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="438" cy="307" r="7" fill="#ffffff"/>
-      <path d="M 424 298 L 410 288 M 434 290 L 424 276" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <!-- Extra-Long Flowing Wavy Dachshund Front Ear! -->
+      <path d="M 488 236 C 414 252 364 368 386 482 C 398 544 456 544 476 482 C 492 430 492 332 504 276 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 432 336 C 414 388 438 432 426 486" fill="none" ${FINE}/>
 
-      <ellipse cx="556" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="550" cy="307" r="7" fill="#ffffff"/>
-      <path d="M 576 298 L 590 288 M 566 290 L 576 276" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <!-- Expressive Lashed Eyes, Sculpted Dachshund Muzzle & Joyful Smile -->
+      ${pupEye(562, 294, { rx: 23, ry: 28, lx: 5, ly: 1, lashes: -1 })}
+      ${pupEye(660, 292, { rx: 20, ry: 26, lx: 4, ly: 1, lashes: 1 })}
 
-      <path d="M 476 352 C 476 338 524 338 524 352 C 524 368 508 378 500 378 C 492 378 476 368 476 352 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 464 394 Q 500 422 536 394" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <path d="M 484 406 C 484 432 516 432 516 406 Z" fill="#ffffff" ${THIN}/>
+      <ellipse cx="534" cy="350" rx="18" ry="11" fill="#ffffff" ${FINE}/>
+      ${pupNose(688, 340, 44, 26)}
+      <path d="M 608 378 Q 662 410 714 374" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 644 390 C 646 418 680 418 684 388 Z" fill="#ffffff" ${FINE}/>
     </svg>`
   },
 
+  // 11. REX (DINO PUP) — Happy Bernese Mountain Pup in Iconic Rear-Wheel Mobility Cart!
   {
     id: 'paw-rex',
     theme: 'paw-patrol',
@@ -884,94 +1060,102 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Prehistoric Ground Hill -->
+      <!-- Prehistoric Meadow Ground -->
       <path d="M -10 662 Q 480 622 1010 662 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Dino Footprints in Upper Corners -->
+      <!-- Dino Footprints in Upper Sky Corners -->
       <g>
-        <ellipse cx="148" cy="212" rx="34" ry="30" fill="#ffffff" ${LINE}/>
-        <ellipse cx="114" cy="166" rx="14" ry="22" fill="#ffffff" ${THIN}/>
-        <ellipse cx="148" cy="152" rx="14" ry="22" fill="#ffffff" ${THIN}/>
-        <ellipse cx="182" cy="166" rx="14" ry="22" fill="#ffffff" ${THIN}/>
+        <ellipse cx="136" cy="204" rx="30" ry="26" fill="#ffffff" ${LINE}/>
+        <ellipse cx="106" cy="162" rx="12" ry="20" fill="#ffffff" ${THIN}/>
+        <ellipse cx="136" cy="148" rx="12" ry="20" fill="#ffffff" ${THIN}/>
+        <ellipse cx="166" cy="162" rx="12" ry="20" fill="#ffffff" ${THIN}/>
       </g>
       <g>
-        <ellipse cx="852" cy="212" rx="34" ry="30" fill="#ffffff" ${LINE}/>
-        <ellipse cx="818" cy="166" rx="14" ry="22" fill="#ffffff" ${THIN}/>
-        <ellipse cx="852" cy="152" rx="14" ry="22" fill="#ffffff" ${THIN}/>
-        <ellipse cx="886" cy="166" rx="14" ry="22" fill="#ffffff" ${THIN}/>
+        <ellipse cx="864" cy="204" rx="30" ry="26" fill="#ffffff" ${LINE}/>
+        <ellipse cx="834" cy="162" rx="12" ry="20" fill="#ffffff" ${THIN}/>
+        <ellipse cx="864" cy="148" rx="12" ry="20" fill="#ffffff" ${THIN}/>
+        <ellipse cx="894" cy="162" rx="12" ry="20" fill="#ffffff" ${THIN}/>
       </g>
 
-      <!-- Prehistoric Fern Leaves -->
-      <path d="M 74 676 C 84 590 132 538 192 544 C 174 594 146 644 108 682 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 926 676 C 916 590 868 538 808 544 C 826 594 854 644 892 682 Z" fill="#ffffff" ${LINE}/>
+      <!-- Prehistoric Fern Leaves Framing Bottom -->
+      <path d="M 64 676 C 76 588 126 534 188 542 C 170 594 140 644 102 682 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 936 676 C 924 588 874 534 812 542 C 830 594 860 644 898 682 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Wagging Fluffy Bernese Tail -->
-      <path d="M 656 544 C 734 532 786 474 786 418 C 786 382 746 380 734 414 C 722 448 696 482 652 496 Z" fill="#ffffff" ${LINE}/>
+      <!-- Fluffy Wagging Bernese Tail -->
+      <path d="M 664 532 C 742 520 792 464 790 408 C 788 372 748 372 738 404 C 726 440 700 474 656 488 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Far Back Wheel of Rex's Cart -->
-      <circle cx="574" cy="636" r="80" fill="#ffffff" ${LINE}/>
-      <circle cx="574" cy="636" r="46" fill="#ffffff" ${THIN}/>
-      <circle cx="574" cy="636" r="18" fill="#ffffff" ${THIN}/>
+      <!-- Far Rear Mobility Cart Wheel (clean 3D depth perspective!) -->
+      <circle cx="562" cy="618" r="70" fill="#ffffff" ${LINE}/>
+      <circle cx="562" cy="618" r="40" fill="#ffffff" ${THIN}/>
+      <circle cx="562" cy="618" r="15" fill="#ffffff" ${FINE}/>
 
-      <!-- Pup Body (Side-Angled Heroic Stance!) -->
-      <path d="M 358 438 C 350 510 384 584 474 594 L 622 594 C 668 584 686 520 662 470 C 638 424 556 426 480 430 Z" fill="#ffffff" ${LINE}/>
+      <!-- Rex's Bernese Puppy Body Seated Happily in Cart -->
+      <path d="M 358 438 C 352 508 386 582 474 592 L 624 592 C 670 582 688 518 664 468 C 640 422 558 424 480 428 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Dino Rescue Vest -->
-      <path d="M 366 436 C 436 426 524 434 566 468 L 548 586 C 474 594 402 586 368 534 Z" fill="#ffffff" ${LINE}/>
-      <rect x="448" y="484" width="66" height="58" rx="14" fill="#ffffff" ${THIN}/>
+      <!-- Dino-Rescue Vest -->
+      <path d="M 364 436 C 436 424 526 432 568 468 L 548 584 C 474 592 402 584 366 534 Z" fill="#ffffff" ${LINE}/>
+      <rect x="444" y="484" width="66" height="56" rx="14" fill="#ffffff" ${THIN}/>
 
-      <!-- Wheeled Cart Harness Frame -->
-      <path d="M 556 468 L 664 476 L 680 512 L 548 504 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 588 504 L 642 636 L 672 624 L 618 498 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 538 564 L 646 620 L 634 646 L 526 590 Z" fill="#ffffff" ${LINE}/>
+      <!-- Iconic Rear-Wheel Mobility Cart Harness & Frame -->
+      <path d="M 556 468 L 668 476 L 682 510 L 548 502 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 592 502 L 650 634 L 680 622 L 622 496 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 538 560 L 652 618 L 640 644 L 526 586 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Near Chunky Off-Road Wheel of Rex's Cart -->
-      <circle cx="678" cy="636" r="88" fill="#ffffff" ${LINE}/>
-      <circle cx="678" cy="636" r="52" fill="#ffffff" ${LINE}/>
-      <circle cx="678" cy="636" r="20" fill="#ffffff" ${THIN}/>
+      <!-- Near Big Chunky Off-Road Treaded Mobility Wheel -->
+      <circle cx="688" cy="634" r="90" fill="#ffffff" ${LINE}/>
+      <!-- Wheel Tread Notches -->
+      <path d="M 688 544 L 688 564 M 688 704 L 688 724 M 598 634 L 618 634 M 758 634 L 778 634 M 624 570 L 638 584 M 738 684 L 752 698 M 752 570 L 738 584 M 638 684 L 624 698" fill="none" ${THIN}/>
+      <circle cx="688" cy="634" r="54" fill="#ffffff" ${LINE}/>
+      <circle cx="688" cy="634" r="22" fill="#ffffff" ${THIN}/>
 
-      <!-- Strong Front Legs & Paws -->
-      <path d="M 342 544 L 328 690 C 328 712 390 712 390 690 L 398 552 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 426 552 L 424 690 C 424 712 486 712 486 690 L 480 554 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="358" cy="692" rx="44" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="456" cy="692" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Strong Natural Curved Front Puppy Legs Striding Forward! -->
+      <!-- Far Front Leg Stepping Forward-Left -->
+      <path d="M 358 538 C 326 584 304 632 296 680 L 354 684 C 364 638 386 592 408 552 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 264 674 C 276 650 338 652 362 676 C 370 688 360 712 334 714 L 284 714 C 260 714 256 692 264 674 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Collar & Dino-Paw Shield Badge -->
-      <path d="M 332 418 Q 414 456 502 424 L 494 462 Q 412 492 338 456 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 378 462 Q 412 450 446 462 L 440 516 Q 412 542 384 516 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="412" cy="496" r="14" fill="#ffffff" ${THIN}/>
+      <!-- Near Front Leg Planted Confidently -->
+      <path d="M 418 548 C 424 598 428 644 422 690 L 486 690 C 490 642 494 594 484 546 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 398 684 C 406 660 470 660 498 684 C 508 696 500 720 472 722 L 420 722 C 396 722 392 702 398 684 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 426 694 L 424 718 M 454 694 L 452 718" fill="none" ${FINE}/>
 
-      <!-- Floppy Bernese Ears -->
-      <path d="M 294 260 C 238 274 222 356 248 408 C 266 442 316 426 320 374 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 546 260 C 602 274 618 356 592 408 C 574 442 524 426 520 374 Z" fill="#ffffff" ${LINE}/>
+      <!-- Collar & Dino-Claw Shield Pup-Tag -->
+      <path d="M 332 418 Q 414 458 504 424 L 496 462 Q 412 494 338 456 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(404, 496, 72, 82)}" fill="#ffffff" ${LINE}/>
+      <!-- Dino Claw Icon inside Tag -->
+      <path d="M 388 514 C 384 488 400 476 404 476 C 408 476 424 488 420 514 Z" fill="#ffffff" ${FINE}/>
+      <path d="M 398 480 L 398 514 M 410 480 L 410 514" fill="none" ${FINE}/>
 
-      <!-- Cheerful Bernese Head -->
-      <path d="M 288 312 C 288 234 344 192 420 192 C 496 192 552 234 552 312 C 552 392 498 440 420 440 C 342 440 288 392 288 312 Z" fill="#ffffff" ${LINE}/>
+      <!-- Floppy Bernese Mountain Dog Ears -->
+      <path d="M 294 260 C 236 276 220 356 246 408 C 264 442 314 426 320 374 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 526 262 C 584 278 598 358 572 410 C 554 444 504 428 502 376 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Bernese Muzzle Mask & Eyebrow Spots -->
-      <path d="M 334 366 C 334 326 376 318 420 326 C 464 318 506 326 506 366 C 506 414 464 436 420 436 C 376 436 334 414 334 366 Z" fill="#ffffff" ${THIN}/>
-      <ellipse cx="364" cy="272" rx="18" ry="12" fill="#ffffff" ${THIN}/>
-      <ellipse cx="476" cy="272" rx="18" ry="12" fill="#ffffff" ${THIN}/>
+      <!-- Cheerful 3/4 Bernese Mountain Pup Head -->
+      <path d="M 278 308 C 280 230 338 190 416 190 C 494 190 546 232 546 310 C 546 390 492 440 412 440 C 334 440 282 400 272 366 C 262 336 270 318 278 308 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Rugged Dino-Whisperer Helmet -->
-      <path d="M 288 242 C 288 134 346 94 420 94 C 494 94 552 134 552 242 Q 420 212 288 242 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 398 96 L 442 96 L 448 214 L 392 214 Z" fill="#ffffff" ${THIN}/>
-      <!-- Helmet Front Visor -->
-      <path d="M 284 226 Q 420 198 556 226 Q 536 258 420 250 Q 304 258 284 226 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="420" cy="156" r="24" fill="#ffffff" ${THIN}/>
+      <!-- Distinctive Bernese Forehead Blaze, Eyebrow Dots & White Muzzle Marking -->
+      <path d="M 382 226 L 416 226 L 424 320 C 458 322 490 336 490 374 C 490 416 448 436 402 436 C 354 436 314 416 314 374 C 314 336 346 322 374 320 Z" fill="#ffffff" ${THIN}/>
+      <ellipse cx="348" cy="264" rx="18" ry="11" fill="#ffffff" ${FINE}/>
+      <ellipse cx="458" cy="264" rx="18" ry="11" fill="#ffffff" ${FINE}/>
 
-      <!-- Eyes, Nose & Joyful Grin -->
-      <ellipse cx="368" cy="312" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="362" cy="303" r="7" fill="#ffffff"/>
-      <ellipse cx="472" cy="312" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="466" cy="303" r="7" fill="#ffffff"/>
+      <!-- Rugged Dino-Whisperer Rescue Helmet -->
+      <path d="M 284 238 C 284 132 342 92 416 92 C 490 92 546 132 546 238 Q 416 208 284 238 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 392 94 L 436 94 L 442 212 L 386 212 Z" fill="#ffffff" ${THIN}/>
+      <!-- Curved Front Visor -->
+      <path d="M 268 226 Q 408 194 550 226 C 534 258 468 250 408 248 C 348 250 286 258 268 226 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="412" cy="154" r="24" fill="#ffffff" ${THIN}/>
 
-      <path d="M 396 350 C 396 336 444 336 444 350 C 444 366 428 374 420 374 C 412 374 396 366 396 350 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 384 390 Q 420 416 456 390" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <path d="M 404 402 C 404 428 436 428 436 402 Z" fill="#ffffff" ${THIN}/>
+      <!-- Big Happy Eyes -->
+      ${pupEye(354, 308, { rx: 21, ry: 27, lx: -4, ly: 1 })}
+      ${pupEye(458, 308, { rx: 23, ry: 28, lx: -5, ly: 1 })}
+
+      <!-- Bernese Nose & Happy Open Smile -->
+      ${pupNose(388, 352, 44, 28)}
+      <path d="M 342 388 Q 394 420 448 388" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 378 398 C 380 426 414 426 418 398 Z" fill="#ffffff" ${FINE}/>
     </svg>`
   },
 
+  // 12. RYDER & RESCUE ATV — Iconic 10-Year-Old Boy Leader with High Spiky Hair, Pup-Pad & ATV!
   {
     id: 'paw-ryder',
     theme: 'paw-patrol',
@@ -981,89 +1165,89 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Road & Hills Ground -->
+      <!-- Adventure Bay Road Ground -->
       <path d="M -10 662 Q 500 626 1010 662 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Floating Clouds & Stars -->
-      <path d="M 76 196 C 54 196 46 164 72 152 C 70 124 106 110 132 126 C 154 106 198 116 204 146 C 228 150 234 182 214 194 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 850 130 L 864 166 L 902 170 L 872 194 L 880 232 L 850 212 L 820 232 L 828 194 L 798 170 L 836 166 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 142 356 L 154 382 L 182 388 L 154 398 L 142 426 L 130 398 L 102 388 L 130 382 Z" fill="#ffffff" ${THIN}/>
+      <!-- Sky Cloud & Star -->
+      ${cloud(142, 162, 0.78)}
+      ${star(864, 152, 44, 19, LINE)}
 
-      <!-- Chunky Rescue ATV on Right -->
-      <!-- ATV Handlebars & Mirror -->
-      <path d="M 656 358 L 836 358" fill="none" stroke="#2b2236" stroke-width="14" stroke-linecap="round"/>
-      <rect x="636" y="344" width="44" height="28" rx="12" fill="#ffffff" ${LINE}/>
-      <rect x="812" y="344" width="44" height="28" rx="12" fill="#ffffff" ${LINE}/>
-      <!-- ATV Front Shield Cowling -->
-      <path d="M 664 380 Q 746 354 828 380 L 856 544 L 636 544 Z" fill="#ffffff" ${LINE}/>
-      <!-- ATV Windshield & Headlight -->
-      <path d="M 692 388 Q 746 372 800 388 L 792 442 Q 746 432 700 442 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 712 462 Q 746 452 780 462 L 774 510 Q 746 534 718 510 Z" fill="#ffffff" ${THIN}/>
-      <!-- ATV Front Bumper -->
-      <rect x="620" y="544" width="252" height="44" rx="18" fill="#ffffff" ${LINE}/>
-      <!-- Big Chunky Knobby ATV Wheels -->
-      <rect x="590" y="556" width="84" height="148" rx="28" fill="#ffffff" ${LINE}/>
-      <path d="M 596 592 L 668 592 M 596 630 L 668 630 M 596 668 L 668 668" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
-      <rect x="818" y="556" width="84" height="148" rx="28" fill="#ffffff" ${LINE}/>
-      <path d="M 824 592 L 896 592 M 824 630 L 896 630 M 824 668 L 896 668" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Chunky Rescue ATV on Right (3/4 View!) -->
+      <!-- ATV Handlebars & Grips -->
+      <path d="M 624 358 Q 732 342 840 364" fill="none" stroke="#2b2236" stroke-width="14" stroke-linecap="round"/>
+      <rect x="602" y="344" width="44" height="28" rx="12" fill="#ffffff" ${LINE}/>
+      <rect x="816" y="350" width="44" height="28" rx="12" fill="#ffffff" ${LINE}/>
+      <!-- ATV Dashboard & Sleek Front Shield Cowling -->
+      <path d="M 652 380 Q 740 350 828 380 L 866 544 L 614 544 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 684 388 Q 740 370 796 388 L 788 438 Q 740 428 692 438 Z" fill="#ffffff" ${THIN}/>
+      <!-- PAW Emblem on ATV Nose -->
+      <path d="${shieldD(740, 490, 68, 74)}" fill="#ffffff" ${THIN}/>
+      ${pawPrint(740, 492, 0.56, FINE)}
+      <!-- Twin ATV Headlights -->
+      <circle cx="654" cy="496" r="22" fill="#ffffff" ${THIN}/>
+      <circle cx="826" cy="496" r="22" fill="#ffffff" ${THIN}/>
+      <!-- ATV Front Bull-Bar Bumper -->
+      <rect x="598" y="544" width="284" height="42" rx="18" fill="#ffffff" ${LINE}/>
+      <!-- Big Chunky Knobby ATV Tires -->
+      <rect x="572" y="556" width="88" height="148" rx="28" fill="#ffffff" ${LINE}/>
+      <path d="M 578 592 L 654 592 M 578 630 L 654 630 M 578 668 L 654 668" fill="none" ${THIN}/>
+      <rect x="820" y="556" width="88" height="148" rx="28" fill="#ffffff" ${LINE}/>
+      <path d="M 826 592 L 902 592 M 826 630 L 902 630 M 826 668 L 902 668" fill="none" ${THIN}/>
       <!-- ATV Under-chassis -->
-      <rect x="674" y="588" width="144" height="58" rx="14" fill="#ffffff" ${LINE}/>
+      <rect x="660" y="586" width="160" height="58" rx="14" fill="#ffffff" ${LINE}/>
 
-      <!-- Ryder (Boy Leader on Left-Center) -->
-      <!-- Pants & Legs -->
-      <path d="M 272 536 L 260 662 L 330 662 L 344 568 L 358 662 L 428 662 L 416 536 Z" fill="#ffffff" ${LINE}/>
-      <!-- Chunky Rescue Boots -->
-      <path d="M 248 656 L 336 656 L 336 708 C 336 722 238 722 238 700 C 238 682 248 672 248 656 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 352 656 L 440 656 C 440 672 450 682 450 700 C 450 722 352 722 352 708 Z" fill="#ffffff" ${LINE}/>
+      <!-- RYDER (10-Year-Old Hero Boy Leader on Left-Center) -->
+      <!-- Jeans & Legs -->
+      <path d="M 258 534 L 244 666 L 314 666 L 332 572 L 350 666 L 420 666 L 406 534 Z" fill="#ffffff" ${LINE}/>
+      <!-- Chunky Rescue Sneakers / Boots -->
+      <path d="M 226 662 L 318 662 L 318 712 C 318 726 216 726 216 702 C 216 684 226 674 226 662 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 346 662 L 438 662 C 438 674 448 684 448 702 C 448 726 346 726 346 712 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Left Arm Waving / On Hip -->
-      <path d="M 262 390 C 216 404 196 456 216 502 L 260 502 C 254 468 264 446 286 436 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="236" cy="510" r="24" fill="#ffffff" ${LINE}/>
+      <!-- Left Arm Confidently on Hip with Rounded Hand -->
+      <path d="M 252 384 C 194 402 174 456 202 504 L 252 518 L 260 482 L 236 474 C 228 450 244 434 272 426 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="256" cy="500" r="20" fill="#ffffff" ${LINE}/>
 
-      <!-- Right Arm Holding Pup Pad -->
-      <path d="M 426 390 C 468 404 498 424 522 406 L 542 442 C 498 468 456 462 412 436 Z" fill="#ffffff" ${LINE}/>
+      <!-- Right Arm Extending Forward Holding Pup-Pad -->
+      <path d="M 412 386 C 454 398 486 418 514 402 L 534 440 C 488 468 446 458 400 432 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Ryder's Rescue Vest & Torso -->
-      <path d="M 260 368 L 428 368 L 434 548 L 254 548 Z" fill="#ffffff" ${LINE}/>
-      <!-- High Vest Collar -->
-      <path d="M 284 350 L 404 350 L 414 390 L 274 390 Z" fill="#ffffff" ${LINE}/>
-      <!-- Vest Stripes & Chest Shield -->
-      <rect x="330" y="388" width="28" height="158" rx="6" fill="#ffffff" ${THIN}/>
-      <rect x="262" y="476" width="68" height="44" rx="10" fill="#ffffff" ${THIN}/>
-      <rect x="358" y="476" width="68" height="44" rx="10" fill="#ffffff" ${THIN}/>
-      <path d="M 316 410 Q 344 400 372 410 L 368 454 Q 344 474 320 454 Z" fill="#ffffff" ${LINE}/>
+      <!-- Ryder's Red/White/Blue Zip-Up Rescue Vest -->
+      <path d="M 250 368 L 414 368 L 422 544 L 242 544 Z" fill="#ffffff" ${LINE}/>
+      <!-- Standing Vest Collar -->
+      <path d="M 278 346 L 386 346 L 398 390 L 266 390 Z" fill="#ffffff" ${LINE}/>
+      <!-- Vest Horizontal Stripes & Center Zipper -->
+      <path d="M 248 454 L 416 454 L 418 492 L 246 492 Z" fill="#ffffff" ${THIN}/>
+      <rect x="318" y="388" width="28" height="154" rx="6" fill="#ffffff" ${THIN}/>
+      <!-- PAW Shield Emblem on Chest -->
+      <path d="${shieldD(332, 424, 52, 56)}" fill="#ffffff" ${THIN}/>
+      ${pawPrint(332, 426, 0.38, FINE)}
 
-      <!-- Pup Pad Tablet in Hand -->
-      <rect x="492" y="318" width="114" height="148" rx="22" fill="#ffffff" ${LINE}/>
-      <rect x="510" y="340" width="78" height="96" rx="10" fill="#ffffff" ${THIN}/>
-      <!-- Paw Icon on Pup Pad Screen -->
-      <circle cx="549" cy="396" r="14" fill="#ffffff" ${THIN}/>
-      <circle cx="534" cy="374" r="6" fill="#ffffff" ${THIN}/>
-      <circle cx="549" cy="368" r="6" fill="#ffffff" ${THIN}/>
-      <circle cx="564" cy="374" r="6" fill="#ffffff" ${THIN}/>
-      <circle cx="516" cy="422" r="24" fill="#ffffff" ${LINE}/>
+      <!-- Pup-Pad Tablet Held in Right Hand -->
+      <rect x="486" y="308" width="114" height="150" rx="22" fill="#ffffff" ${LINE}/>
+      <rect x="504" y="330" width="78" height="96" rx="10" fill="#ffffff" ${THIN}/>
+      ${pawPrint(543, 380, 0.72, FINE)}
+      <circle cx="508" cy="418" r="22" fill="#ffffff" ${LINE}/>
 
-      <!-- Ryder's Ears -->
-      <circle cx="242" cy="272" r="24" fill="#ffffff" ${LINE}/>
-      <circle cx="446" cy="272" r="24" fill="#ffffff" ${LINE}/>
+      <!-- Ryder's Neck & Ears -->
+      <rect x="308" y="324" width="48" height="36" rx="10" fill="#ffffff" ${LINE}/>
+      <circle cx="236" cy="264" r="22" fill="#ffffff" ${LINE}/>
+      <circle cx="428" cy="264" r="22" fill="#ffffff" ${LINE}/>
 
-      <!-- Ryder's Friendly Cartoon Face -->
-      <path d="M 248 258 C 248 186 292 152 344 152 C 396 152 440 186 440 258 C 440 330 396 368 344 368 C 292 368 248 330 248 258 Z" fill="#ffffff" ${LINE}/>
+      <!-- Ryder's Expressive Sculpted Cartoon Boy Face -->
+      <path d="M 242 252 C 242 182 282 148 332 148 C 382 148 422 182 422 252 C 422 314 384 354 332 356 C 280 354 242 314 242 252 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Iconic Tall Spiky Hair -->
-      <path d="M 242 252 C 228 200 250 144 294 134 L 284 96 L 336 122 L 366 72 L 386 120 L 434 94 L 424 148 C 454 166 456 218 442 252 C 424 206 394 188 344 188 C 294 188 264 206 242 252 Z" fill="#ffffff" ${LINE}/>
+      <!-- Signature HIGH Swept-Up Spiky Brown Hair (sweeping dramatically up-right!) -->
+      <path d="M 234 252 C 218 196 242 138 292 124 L 278 86 L 334 108 L 378 52 L 392 104 L 448 80 L 430 144 C 460 166 456 218 426 254 C 414 202 384 180 332 182 C 282 184 254 202 234 252 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Ryder's Eyes, Brows, Nose & Big Smile -->
-      <ellipse cx="304" cy="262" rx="15" ry="20" fill="#2b2236"/>
-      <circle cx="299" cy="254" r="6" fill="#ffffff"/>
-      <ellipse cx="384" cy="262" rx="15" ry="20" fill="#2b2236"/>
-      <circle cx="379" cy="254" r="6" fill="#ffffff"/>
-      <path d="M 284 234 Q 304 224 322 234 M 366 234 Q 384 224 404 234" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
-      <path d="M 336 294 Q 344 304 352 294" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
-      <path d="M 304 318 Q 344 352 384 318 Z" fill="#ffffff" ${THIN}/>
+      <!-- Ryder's Big Expressive Cartoon Eyes, Brows, Nose & Confident Grin -->
+      ${pupEye(292, 256, { rx: 19, ry: 23, lx: 3, ly: 0 })}
+      ${pupEye(374, 256, { rx: 19, ry: 23, lx: 3, ly: 0 })}
+      <path d="M 268 222 Q 292 210 314 222 M 352 222 Q 374 210 398 222" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 326 286 Q 334 296 342 286" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 294 310 Q 332 344 372 310 Z" fill="#ffffff" ${THIN}/>
     </svg>`
   },
 
+  // 13. BIG PAW SHIELD — Authentic Layered Double-Bordered PAW Patrol Crest Shield!
   {
     id: 'paw-badge',
     theme: 'paw-patrol',
@@ -1073,46 +1257,40 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Twinkling Decorative Stars Around Shield -->
-      <path d="M 136 132 L 154 176 L 200 182 L 164 212 L 174 258 L 136 234 L 98 258 L 108 212 L 72 182 L 118 176 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 864 132 L 882 176 L 928 182 L 892 212 L 902 258 L 864 234 L 826 258 L 836 212 L 800 182 L 846 176 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 118 424 L 132 458 L 168 466 L 132 478 L 118 512 L 104 478 L 68 466 L 104 458 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 882 424 L 896 458 L 932 466 L 896 478 L 882 512 L 868 478 L 832 466 L 868 458 Z" fill="#ffffff" ${THIN}/>
+      <!-- Heroic Stars & Sparkles Framing Crest -->
+      ${star(138, 178, 56, 24, LINE)}
+      ${star(862, 178, 56, 24, LINE)}
+      ${star(120, 444, 34, 15, THIN)}
+      ${star(880, 444, 34, 15, THIN)}
+      <path d="M 152 634 L 164 660 L 190 666 L 164 676 L 152 702 L 140 676 L 114 666 L 140 660 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 848 634 L 860 660 L 886 666 L 860 676 L 848 702 L 836 676 L 810 666 L 836 660 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Mini Hearts -->
-      <path d="M 132 612 C 132 588 164 584 170 606 C 176 584 208 588 208 612 C 208 638 170 666 170 666 C 170 666 132 638 132 612 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 792 612 C 792 588 824 584 830 606 C 836 584 868 588 868 612 C 868 638 830 666 830 666 C 830 666 792 638 792 612 Z" fill="#ffffff" ${THIN}/>
+      <!-- Ribbon Swallowtail Ends (behind shield) -->
+      <path d="M 154 574 L 278 584 L 278 666 L 154 672 L 196 624 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 846 574 L 722 584 L 722 666 L 846 672 L 804 624 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Huge Ornate Rescue Shield (Outer Border) -->
-      <path d="M 244 136 Q 372 72 500 108 Q 628 72 756 136 L 746 392 C 742 544 632 652 500 714 C 368 652 258 544 254 392 Z" fill="#ffffff" ${LINE}/>
+      <!-- Authentic Bold Layered Double-Bordered PAW Patrol Crest Shield -->
+      <path d="${shieldD(500, 392, 524, 624)}" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(500, 392, 442, 534)}" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(500, 392, 396, 482)}" fill="#ffffff" ${THIN}/>
 
-      <!-- Inner Shield Field -->
-      <path d="M 294 174 Q 396 122 500 154 Q 604 122 706 174 L 698 386 C 694 510 604 602 500 656 C 396 602 306 510 302 386 Z" fill="#ffffff" ${LINE}/>
+      <!-- Giant Iconic Puppy Paw Print (4 plump angled toes + 3-lobed central pad!) -->
+      <ellipse cx="372" cy="312" rx="34" ry="48" transform="rotate(-24 372 312)" fill="#ffffff" ${LINE}/>
+      <ellipse cx="452" cy="252" rx="36" ry="52" transform="rotate(-8 452 252)" fill="#ffffff" ${LINE}/>
+      <ellipse cx="548" cy="252" rx="36" ry="52" transform="rotate(8 548 252)" fill="#ffffff" ${LINE}/>
+      <ellipse cx="628" cy="312" rx="34" ry="48" transform="rotate(24 628 312)" fill="#ffffff" ${LINE}/>
+      <path d="M 388 468 C 374 406 422 342 500 342 C 578 342 626 406 612 468 C 598 520 546 534 500 512 C 454 534 402 520 388 468 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Giant Chunky Paw Print Inside Shield -->
-      <!-- 4 Plump Oval Toe Pads -->
-      <ellipse cx="372" cy="316" rx="34" ry="48" transform="rotate(-24 372 316)" fill="#ffffff" ${LINE}/>
-      <ellipse cx="452" cy="256" rx="36" ry="52" transform="rotate(-8 452 256)" fill="#ffffff" ${LINE}/>
-      <ellipse cx="548" cy="256" rx="36" ry="52" transform="rotate(8 548 256)" fill="#ffffff" ${LINE}/>
-      <ellipse cx="628" cy="316" rx="34" ry="48" transform="rotate(24 628 316)" fill="#ffffff" ${LINE}/>
-
-      <!-- Giant Main Paw Pad -->
-      <path d="M 392 468 C 378 408 424 344 500 344 C 576 344 622 408 608 468 C 596 518 546 532 500 512 C 454 532 404 518 392 468 Z" fill="#ffffff" ${LINE}/>
-
-      <!-- Bone-Ended Ribbon Banner Across Bottom -->
-      <!-- Left Bone End -->
-      <path d="M 186 586 C 156 566 124 598 144 628 C 120 656 154 694 188 674 L 274 662 L 266 594 Z" fill="#ffffff" ${LINE}/>
-      <!-- Right Bone End -->
-      <path d="M 814 586 C 844 566 876 598 856 628 C 880 656 846 694 812 674 L 726 662 L 734 594 Z" fill="#ffffff" ${LINE}/>
-      <!-- Center Curved Ribbon -->
-      <path d="M 244 574 Q 500 626 756 574 L 748 666 Q 500 718 252 666 Z" fill="#ffffff" ${LINE}/>
-      <!-- Banner Decorative Stars -->
-      <circle cx="330" cy="636" r="14" fill="#ffffff" ${THIN}/>
-      <circle cx="670" cy="636" r="14" fill="#ffffff" ${THIN}/>
-      <path d="M 500 618 L 510 640 L 534 642 L 516 658 L 520 680 L 500 668 L 480 680 L 484 658 L 466 642 L 490 640 Z" fill="#ffffff" ${THIN}/>
+      <!-- Curved Heroic Ribbon Banner Across Bottom -->
+      <path d="M 224 570 Q 500 632 776 570 L 766 664 Q 500 726 234 664 Z" fill="#ffffff" ${LINE}/>
+      <!-- Ribbon Banner Decorative Stars -->
+      ${star(500, 646, 30, 13, THIN)}
+      ${star(336, 636, 20, 9, FINE)}
+      ${star(664, 636, 20, 9, FINE)}
     </svg>`
   },
 
+  // 14. PAW PATROLLER BUS — Sleek Aerodynamic Big-Rig Rescue Mobile HQ Truck!
   {
     id: 'paw-patroller',
     theme: 'paw-patrol',
@@ -1122,72 +1300,72 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Cheerful Sky Clouds -->
-      <path d="M 84 190 C 60 190 52 158 78 144 C 76 112 116 96 146 114 C 168 92 218 104 224 136 C 250 140 258 176 236 188 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 736 184 C 712 184 704 152 730 138 C 728 106 768 90 798 108 C 820 86 870 98 876 130 C 902 134 910 170 888 182 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sky Clouds -->
+      ${cloud(158, 152, 0.85)}
+      ${cloud(804, 152, 0.88)}
 
-      <!-- Wide Cartoon Road -->
-      <path d="M -10 642 L 1010 642 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
-      <rect x="64" y="718" width="110" height="26" rx="10" fill="#ffffff" ${THIN}/>
-      <rect x="284" y="718" width="110" height="26" rx="10" fill="#ffffff" ${THIN}/>
-      <rect x="504" y="718" width="110" height="26" rx="10" fill="#ffffff" ${THIN}/>
-      <rect x="724" y="718" width="110" height="26" rx="10" fill="#ffffff" ${THIN}/>
+      <!-- Adventure Bay Highway Road -->
+      <path d="M -10 644 L 1010 644 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
+      <rect x="64" y="718" width="110" height="24" rx="10" fill="#ffffff" ${THIN}/>
+      <rect x="284" y="718" width="110" height="24" rx="10" fill="#ffffff" ${THIN}/>
+      <rect x="504" y="718" width="110" height="24" rx="10" fill="#ffffff" ${THIN}/>
+      <rect x="724" y="718" width="110" height="24" rx="10" fill="#ffffff" ${THIN}/>
 
-      <!-- Roof Rescue Lightbar & Antenna -->
-      <rect x="206" y="216" width="104" height="44" rx="18" fill="#ffffff" ${LINE}/>
-      <rect x="244" y="218" width="28" height="40" fill="#ffffff" ${THIN}/>
-      <!-- Exhaust Puff Cloud on Back -->
-      <path d="M 898 258 C 878 258 872 232 894 224 C 896 202 924 196 942 210 C 962 204 980 226 966 246 C 958 258 932 258 898 258 Z" fill="#ffffff" ${THIN}/>
-      <rect x="868" y="266" width="28" height="90" rx="8" fill="#ffffff" ${LINE}/>
+      <!-- Roof Rescue Lightbar & Vertical Exhaust Stack -->
+      <rect x="196" y="218" width="106" height="42" rx="18" fill="#ffffff" ${LINE}/>
+      <rect x="234" y="220" width="30" height="38" fill="#ffffff" ${THIN}/>
+      <path d="M 898 256 C 878 256 872 230 894 222 C 896 200 924 194 942 208 C 962 202 980 224 966 244 C 958 256 932 256 898 256 Z" fill="#ffffff" ${THIN}/>
+      <rect x="868" y="264" width="28" height="88" rx="8" fill="#ffffff" ${LINE}/>
 
-      <!-- Main Chunky PAW Patroller Bus Body -->
-      <path d="M 114 446 C 114 358 158 256 266 256 L 866 256 C 900 256 916 278 916 312 L 916 588 C 916 610 898 624 872 624 L 138 624 C 102 624 86 600 88 564 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sleek Aerodynamic Big-Rig PAW Patroller Body -->
+      <!-- Main Trailer & Forward-Sloping Cab Silhouette -->
+      <path d="M 98 468 C 102 362 154 256 264 256 L 868 256 C 902 256 918 278 918 312 L 918 590 C 918 614 900 626 874 626 L 122 626 C 88 626 74 602 78 566 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Sweeping Side Racing Stripe -->
-      <path d="M 332 454 L 916 392 L 916 476 L 332 528 Z" fill="#ffffff" ${LINE}/>
+      <!-- Cab / Trailer Separation Seam -->
+      <path d="M 412 258 L 412 624" fill="none" ${LINE}/>
 
-      <!-- Big Cab Windshield -->
-      <path d="M 148 432 C 154 358 188 292 268 292 L 326 292 L 326 432 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sleek Sweeping Rescue Racing Stripe on Trailer -->
+      <path d="M 412 456 L 918 386 L 918 474 L 412 534 Z" fill="#ffffff" ${LINE}/>
+
+      <!-- Big Curved Aerodynamic Panoramic Cab Windshield -->
+      <path d="M 128 438 C 138 354 182 288 266 288 L 318 288 L 318 438 Z" fill="#ffffff" ${LINE}/>
       <!-- Cab Side Door Window -->
-      <rect x="352" y="294" width="114" height="122" rx="16" fill="#ffffff" ${LINE}/>
-      <!-- Upper Side Bus Windows -->
-      <rect x="498" y="294" width="110" height="82" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="632" y="294" width="110" height="82" rx="14" fill="#ffffff" ${THIN}/>
-      <rect x="766" y="294" width="110" height="82" rx="14" fill="#ffffff" ${THIN}/>
+      <path d="M 336 290 L 394 290 L 394 434 L 336 434 Z" fill="#ffffff" ${THIN}/>
+      <!-- Upper Trailer Side Observation Windows -->
+      <rect x="444" y="294" width="126" height="72" rx="14" fill="#ffffff" ${THIN}/>
+      <rect x="598" y="294" width="126" height="72" rx="14" fill="#ffffff" ${THIN}/>
+      <rect x="752" y="294" width="126" height="72" rx="14" fill="#ffffff" ${THIN}/>
 
-      <!-- Big Paw Shield Emblem on Trailer Side -->
-      <path d="M 548 410 Q 624 390 700 410 L 692 508 Q 624 556 556 508 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 594 494 C 588 474 604 456 624 456 C 644 456 660 474 654 494 C 648 510 634 514 624 508 C 614 514 600 510 594 494 Z" fill="#ffffff" ${THIN}/>
-      <circle cx="592" cy="446" r="11" fill="#ffffff" ${THIN}/>
-      <circle cx="614" cy="434" r="11" fill="#ffffff" ${THIN}/>
-      <circle cx="634" cy="434" r="11" fill="#ffffff" ${THIN}/>
-      <circle cx="656" cy="446" r="11" fill="#ffffff" ${THIN}/>
+      <!-- GIANT Bold PAW Patrol Shield Emblem Centered on Side Trailer Panel! -->
+      <path d="${shieldD(644, 466, 152, 166)}" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(644, 466, 120, 134)}" fill="#ffffff" ${THIN}/>
+      ${pawPrint(644, 470, 1.32, FINE)}
 
-      <!-- Friendly Headlight & Front Bumper -->
-      <circle cx="132" cy="512" r="28" fill="#ffffff" ${LINE}/>
-      <rect x="76" y="556" width="84" height="46" rx="16" fill="#ffffff" ${LINE}/>
-      <!-- Happy Smiling Grille -->
-      <path d="M 184 532 Q 214 554 244 532" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Headlight, Grille & Chunky Front Bumper -->
+      <ellipse cx="122" cy="512" rx="22" ry="28" fill="#ffffff" ${LINE}/>
+      <rect x="64" y="558" width="90" height="44" rx="16" fill="#ffffff" ${LINE}/>
+      <path d="M 176 518 L 284 518 M 176 544 L 274 544" fill="none" ${THIN}/>
 
-      <!-- Three Giant Chunky Tires -->
+      <!-- Three Big Chunky Wheels with Paw-Print Hubcaps! -->
       <g>
-        <circle cx="242" cy="624" r="78" fill="#ffffff" ${LINE}/>
-        <circle cx="242" cy="624" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="242" cy="624" r="18" fill="#ffffff" ${THIN}/>
+        <circle cx="238" cy="624" r="78" fill="#ffffff" ${LINE}/>
+        <circle cx="238" cy="624" r="46" fill="#ffffff" ${LINE}/>
+        ${pawPrint(238, 626, 0.72, FINE)}
       </g>
       <g>
-        <circle cx="660" cy="624" r="78" fill="#ffffff" ${LINE}/>
-        <circle cx="660" cy="624" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="660" cy="624" r="18" fill="#ffffff" ${THIN}/>
+        <circle cx="654" cy="624" r="78" fill="#ffffff" ${LINE}/>
+        <circle cx="654" cy="624" r="46" fill="#ffffff" ${LINE}/>
+        ${pawPrint(654, 626, 0.72, FINE)}
       </g>
       <g>
         <circle cx="826" cy="624" r="78" fill="#ffffff" ${LINE}/>
-        <circle cx="826" cy="624" r="44" fill="#ffffff" ${LINE}/>
-        <circle cx="826" cy="624" r="18" fill="#ffffff" ${THIN}/>
+        <circle cx="826" cy="624" r="46" fill="#ffffff" ${LINE}/>
+        ${pawPrint(826, 626, 0.72, FINE)}
       </g>
     </svg>`
   },
 
+  // 15. AIR PATROLLER JET — Sleek Chunky Tilt-Rotor VTOL Rescue Jet!
   {
     id: 'paw-air-patroller',
     theme: 'paw-patrol',
@@ -1197,67 +1375,69 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Fluffy Sky Clouds -->
-      <path d="M 74 198 C 48 198 40 164 68 150 C 66 118 106 100 138 118 C 160 94 214 106 220 140 C 248 144 256 182 232 196 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 744 194 C 718 194 710 160 738 146 C 736 114 776 96 808 114 C 830 90 884 102 890 136 C 918 140 926 178 902 192 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 104 716 C 74 716 62 674 96 658 C 96 620 146 602 180 624 C 208 592 276 604 284 644 C 318 650 326 698 298 714 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 686 716 C 656 716 644 674 678 658 C 678 620 728 602 762 624 C 790 592 858 604 866 644 C 900 650 908 698 880 714 Z" fill="#ffffff" ${LINE}/>
+      <!-- Fluffy Sky Clouds & Stars -->
+      ${cloud(144, 174, 0.85)}
+      ${cloud(836, 170, 0.88)}
+      ${cloud(182, 686, 1.05)}
+      ${cloud(792, 688, 1.0)}
+      ${star(500, 96, 36, 16, THIN)}
+      ${star(142, 566, 26, 12, FINE)}
+      ${star(862, 566, 26, 12, FINE)}
 
-      <!-- Twinkling Sky Stars -->
-      <path d="M 500 84 L 512 114 L 544 118 L 520 138 L 526 170 L 500 152 L 474 170 L 480 138 L 456 118 L 488 114 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 148 564 L 158 588 L 184 594 L 158 604 L 148 628 L 138 604 L 112 594 L 138 588 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 852 564 L 862 588 L 888 594 L 862 604 L 852 628 L 842 604 L 816 594 L 842 588 Z" fill="#ffffff" ${THIN}/>
+      <!-- Twin Angled VTOL Tail Stabilizer Fins with PAW Emblem -->
+      <path d="M 412 318 L 336 160 L 434 186 L 474 308 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 588 318 L 664 160 L 566 186 L 526 308 Z" fill="#ffffff" ${LINE}/>
+      <!-- Tail Fin PAW Shield -->
+      <path d="${shieldD(398, 224, 46, 52)}" fill="#ffffff" ${FINE}/>
+      <path d="${shieldD(602, 224, 46, 52)}" fill="#ffffff" ${FINE}/>
 
-      <!-- Twin Angled Tail Fins -->
-      <path d="M 412 316 L 348 168 L 434 188 L 472 308 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 588 316 L 652 168 L 566 188 L 528 308 Z" fill="#ffffff" ${LINE}/>
-
-      <!-- Swept Rescue Jet Wings -->
-      <path d="M 380 412 L 158 370 L 142 456 L 386 508 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 620 412 L 842 370 L 858 456 L 614 508 Z" fill="#ffffff" ${LINE}/>
+      <!-- High-Mounted Swept Rescue Wings -->
+      <path d="M 384 406 L 154 358 L 140 448 L 386 502 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 616 406 L 846 358 L 860 448 L 614 502 Z" fill="#ffffff" ${LINE}/>
       <!-- Wing Stripe Bands -->
-      <path d="M 346 426 L 204 402 L 198 438 L 348 466 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 654 426 L 796 402 L 802 438 L 652 466 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 352 422 L 198 392 L 192 430 L 354 462 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 648 422 L 802 392 L 808 430 L 646 462 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Twin Tilt-Rotor Propeller Pods (Left & Right) -->
-      <!-- Left Rotor Blades & Pod -->
-      <ellipse cx="144" cy="326" rx="18" ry="64" fill="#ffffff" ${LINE}/>
-      <ellipse cx="144" cy="494" rx="18" ry="64" fill="#ffffff" ${LINE}/>
-      <ellipse cx="76" cy="410" rx="54" ry="18" fill="#ffffff" ${LINE}/>
-      <ellipse cx="212" cy="410" rx="54" ry="18" fill="#ffffff" ${LINE}/>
-      <circle cx="144" cy="410" r="50" fill="#ffffff" ${LINE}/>
-      <circle cx="144" cy="410" r="22" fill="#ffffff" ${THIN}/>
+      <!-- Twin Wing-Tip Tilting Turbine Rotor Pods & Dynamic Tilted Spinning Blades -->
+      <!-- Left Tilt-Rotor -->
+      <g transform="rotate(-18 144 404)">
+        <ellipse cx="144" cy="316" rx="17" ry="66" fill="#ffffff" ${LINE}/>
+        <ellipse cx="144" cy="492" rx="17" ry="66" fill="#ffffff" ${LINE}/>
+        <ellipse cx="72" cy="404" rx="58" ry="17" fill="#ffffff" ${LINE}/>
+        <ellipse cx="216" cy="404" rx="58" ry="17" fill="#ffffff" ${LINE}/>
+      </g>
+      <circle cx="144" cy="404" r="52" fill="#ffffff" ${LINE}/>
+      <circle cx="144" cy="404" r="24" fill="#ffffff" ${THIN}/>
+      <!-- Right Tilt-Rotor -->
+      <g transform="rotate(18 856 404)">
+        <ellipse cx="856" cy="316" rx="17" ry="66" fill="#ffffff" ${LINE}/>
+        <ellipse cx="856" cy="492" rx="17" ry="66" fill="#ffffff" ${LINE}/>
+        <ellipse cx="784" cy="404" rx="58" ry="17" fill="#ffffff" ${LINE}/>
+        <ellipse cx="928" cy="404" rx="58" ry="17" fill="#ffffff" ${LINE}/>
+      </g>
+      <circle cx="856" cy="404" r="52" fill="#ffffff" ${LINE}/>
+      <circle cx="856" cy="404" r="24" fill="#ffffff" ${THIN}/>
 
-      <!-- Right Rotor Blades & Pod -->
-      <ellipse cx="856" cy="326" rx="18" ry="64" fill="#ffffff" ${LINE}/>
-      <ellipse cx="856" cy="494" rx="18" ry="64" fill="#ffffff" ${LINE}/>
-      <ellipse cx="788" cy="410" rx="54" ry="18" fill="#ffffff" ${LINE}/>
-      <ellipse cx="924" cy="410" rx="54" ry="18" fill="#ffffff" ${LINE}/>
-      <circle cx="856" cy="410" r="50" fill="#ffffff" ${LINE}/>
-      <circle cx="856" cy="410" r="22" fill="#ffffff" ${THIN}/>
+      <!-- Chunky Aerodynamic Jet Fuselage -->
+      <path d="M 356 468 C 356 322 420 250 500 250 C 580 250 644 322 644 468 C 644 592 586 648 500 648 C 414 648 356 592 356 468 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Chunky Jet Fuselage Body -->
-      <path d="M 358 468 C 358 326 420 256 500 256 C 580 256 642 326 642 468 C 642 590 584 646 500 646 C 416 646 358 590 358 468 Z" fill="#ffffff" ${LINE}/>
+      <!-- Rounded Panoramic Cockpit Glass -->
+      <path d="M 390 434 C 398 342 442 300 500 300 C 558 300 602 342 610 434 Q 500 404 390 434 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 500 302 L 500 416" fill="none" ${THIN}/>
+      <path d="M 416 368 Q 452 332 480 326" fill="none" ${FINE}/>
 
-      <!-- Big Curved Cockpit Window -->
-      <path d="M 392 432 C 398 344 442 304 500 304 C 558 304 602 344 608 432 Q 500 404 392 432 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 500 306 L 500 416" fill="none" ${THIN}/>
+      <!-- Nose Rescue Stripe & Bold PAW Shield Emblem -->
+      <path d="M 372 522 Q 500 556 628 522 L 614 572 Q 500 604 386 572 Z" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(500, 514, 102, 112)}" fill="#ffffff" ${LINE}/>
+      ${pawPrint(500, 518, 0.86, FINE)}
 
-      <!-- Nose Stripe & Shield Emblem -->
-      <path d="M 374 522 Q 500 554 626 522 L 614 570 Q 500 600 386 570 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 454 468 Q 500 452 546 468 L 540 538 Q 500 572 460 538 Z" fill="#ffffff" ${LINE}/>
-      <!-- Paw Pad on Nose Shield -->
-      <circle cx="500" cy="522" r="16" fill="#ffffff" ${THIN}/>
-      <circle cx="480" cy="496" r="8" fill="#ffffff" ${THIN}/>
-      <circle cx="500" cy="488" r="8" fill="#ffffff" ${THIN}/>
-      <circle cx="520" cy="496" r="8" fill="#ffffff" ${THIN}/>
-
-      <!-- Cute Landing Skids / Thrusters Underneath -->
-      <rect x="412" y="622" width="44" height="44" rx="14" fill="#ffffff" ${LINE}/>
-      <rect x="544" y="622" width="44" height="44" rx="14" fill="#ffffff" ${LINE}/>
+      <!-- Landing Thruster Skids -->
+      <rect x="410" y="626" width="44" height="44" rx="14" fill="#ffffff" ${LINE}/>
+      <rect x="546" y="626" width="44" height="44" rx="14" fill="#ffffff" ${LINE}/>
     </svg>`
   },
 
+  // 16. CHICKALETTA & PURSE — Silly Wide-Eyed Cartoon Hen Peeking Out of Quilted Handbag!
   {
     id: 'paw-chickaletta',
     theme: 'paw-patrol',
@@ -1267,65 +1447,62 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Floating Hearts -->
-      <path d="M 142 192 C 142 162 182 158 190 186 C 198 158 238 162 238 192 C 238 224 190 258 190 258 C 190 258 142 224 142 192 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 762 184 C 762 154 802 150 810 178 C 818 150 858 154 858 184 C 858 216 810 250 810 250 C 810 250 762 216 762 184 Z" fill="#ffffff" ${LINE}/>
+      <!-- Floating Hearts & Drifting Feathers -->
+      <path d="M 136 196 C 136 164 178 160 186 188 C 194 160 236 164 236 196 C 236 228 186 262 186 262 C 186 262 136 228 136 196 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 764 188 C 764 156 806 152 814 180 C 822 152 864 156 864 188 C 864 220 814 254 814 254 C 814 254 764 220 764 188 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 118 450 C 118 400 170 374 194 398 C 214 420 192 472 140 476 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 882 450 C 882 400 830 374 806 398 C 786 420 808 472 860 476 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Drifting Cute Feathers -->
-      <path d="M 122 446 C 122 396 174 370 198 394 C 218 416 196 468 144 472 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 878 446 C 878 396 826 370 802 394 C 782 416 804 468 856 472 Z" fill="#ffffff" ${THIN}/>
+      <!-- Fancy Handbag Arched Handle -->
+      <path d="M 326 432 C 326 276 674 276 674 432 L 632 432 C 632 330 368 330 368 432 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Purse Back Handle Arch -->
-      <path d="M 332 426 C 332 284 668 284 668 426 L 626 426 C 626 336 374 336 374 426 Z" fill="#ffffff" ${LINE}/>
+      <!-- Chickaletta Puffed Tail Feathers -->
+      <path d="M 594 386 C 660 338 718 346 712 390 C 740 398 732 444 688 454 C 698 482 652 504 606 472 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Chickaletta Puffed Tail Feathers (behind body) -->
-      <path d="M 594 388 C 658 344 714 352 708 394 C 734 402 728 446 686 456 C 696 482 652 504 606 472 Z" fill="#ffffff" ${LINE}/>
+      <!-- Chickaletta Plump Feathered Neck & Body Peeking Out -->
+      <path d="M 372 456 C 358 352 408 278 498 278 C 588 278 634 352 622 456 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Chickaletta Plump Body Peeking Out -->
-      <path d="M 374 456 C 362 356 410 282 496 282 C 582 282 630 356 618 456 Z" fill="#ffffff" ${LINE}/>
+      <!-- Big Bouncy Scalloped Hen Comb -->
+      <path d="M 424 198 C 408 142 456 122 478 158 C 494 108 552 114 548 166 C 582 146 614 182 580 218 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Chickaletta Fluffy Scalloped Crest Comb -->
-      <path d="M 426 206 C 414 152 460 132 480 166 C 494 120 546 124 544 172 C 574 152 604 186 574 220 Z" fill="#ffffff" ${LINE}/>
+      <!-- Chickaletta Silly Expressive Head -->
+      <ellipse cx="498" cy="272" rx="108" ry="94" fill="#ffffff" ${LINE}/>
 
-      <!-- Chickaletta Head -->
-      <ellipse cx="496" cy="276" rx="108" ry="96" fill="#ffffff" ${LINE}/>
+      <!-- Silly Wide-Eyed Goofy Cartoon Hen Eyes -->
+      <circle cx="448" cy="258" r="34" fill="#ffffff" ${THIN}/>
+      <circle cx="456" cy="256" r="15" fill="#2b2236"/>
+      <circle cx="450" cy="250" r="5.5" fill="#ffffff"/>
+      <circle cx="548" cy="258" r="34" fill="#ffffff" ${THIN}/>
+      <circle cx="540" cy="260" r="15" fill="#2b2236"/>
+      <circle cx="534" cy="254" r="5.5" fill="#ffffff"/>
 
-      <!-- Big Wide Funny Kawaii Eyes -->
-      <circle cx="448" cy="264" r="32" fill="#ffffff" ${THIN}/>
-      <circle cx="452" cy="264" r="14" fill="#2b2236"/>
-      <circle cx="447" cy="258" r="5" fill="#ffffff"/>
+      <!-- Cheerful Beak & Dangly Wattle -->
+      <path d="M 468 298 L 498 338 L 528 298 Q 498 286 468 298 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 480 332 C 466 364 494 378 498 356 C 502 378 530 364 516 332 Z" fill="#ffffff" ${THIN}/>
 
-      <circle cx="544" cy="264" r="32" fill="#ffffff" ${THIN}/>
-      <circle cx="540" cy="264" r="14" fill="#2b2236"/>
-      <circle cx="535" cy="258" r="5" fill="#ffffff"/>
+      <!-- Mayor Goodway's Fancy Quilted Handbag Body -->
+      <path d="M 240 434 L 760 434 L 792 674 C 798 718 764 744 716 744 L 284 744 C 236 744 202 718 208 674 Z" fill="#ffffff" ${LINE}/>
+      <!-- Crisp Quilted Diamond Pattern Lines Meeting Bag Borders Cleanly -->
+      <path d="M 226 538 L 414 744 M 346 520 L 556 744 M 498 520 L 704 744 M 646 520 L 784 670" fill="none" ${FINE}/>
+      <path d="M 774 538 L 586 744 M 654 520 L 444 744 M 502 520 L 296 744 M 354 520 L 216 670" fill="none" ${FINE}/>
 
-      <!-- Cute Beak & Wattle -->
-      <path d="M 468 302 L 496 340 L 524 302 Q 496 290 468 302 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 480 334 C 468 364 494 378 496 356 C 498 378 524 364 512 334 Z" fill="#ffffff" ${THIN}/>
+      <!-- Fancy Top Purse Flap & Gold Clasp -->
+      <path d="M 272 434 L 728 434 L 694 524 Q 500 570 306 524 Z" fill="#ffffff" ${LINE}/>
+      <rect x="466" y="496" width="68" height="62" rx="16" fill="#ffffff" ${LINE}/>
+      <circle cx="500" cy="527" r="14" fill="#ffffff" ${THIN}/>
 
-      <!-- Fancy Mayor Handbag / Purse Body -->
-      <path d="M 244 432 L 756 432 L 788 672 C 794 716 762 742 716 742 L 284 742 C 238 742 206 716 212 672 Z" fill="#ffffff" ${LINE}/>
+      <!-- Big Lush Ribbon Bow on Purse Corner -->
+      <path d="M 326 464 C 272 418 242 462 274 494 C 246 522 284 552 328 506 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 356 464 C 410 418 440 462 408 494 C 436 522 398 552 354 506 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="341" cy="486" r="22" fill="#ffffff" ${LINE}/>
 
-      <!-- Purse Patterned Stripe Panels -->
-      <path d="M 224 592 L 776 592 L 786 664 L 214 664 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 366 432 L 352 742 M 634 432 L 648 742" fill="none" ${THIN}/>
-
-      <!-- Fancy Decorative Purse Flap & Gold Clasp -->
-      <path d="M 278 432 L 722 432 L 690 524 Q 500 568 310 524 Z" fill="#ffffff" ${LINE}/>
-      <rect x="466" y="494" width="68" height="62" rx="16" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="525" r="14" fill="#ffffff" ${THIN}/>
-
-      <!-- Big Cute Ribbon Bow on Purse Corner -->
-      <path d="M 332 464 C 282 422 252 462 280 492 C 254 518 290 546 332 504 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 358 464 C 408 422 438 462 410 492 C 436 518 400 546 358 504 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="345" cy="484" r="22" fill="#ffffff" ${LINE}/>
-
-      <!-- Chickaletta Happy Flapping Wings Resting on Purse Rim -->
-      <path d="M 386 382 C 324 388 306 446 346 468 C 382 486 420 458 416 422 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 606 382 C 668 388 686 446 646 468 C 610 486 572 458 576 422 Z" fill="#ffffff" ${LINE}/>
+      <!-- Chickaletta Fluffy Feathered Wings Resting Playfully on Purse Rim -->
+      <path d="M 386 382 C 322 388 302 448 344 470 C 382 488 422 460 416 422 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 610 382 C 674 388 694 448 652 470 C 614 488 574 460 580 422 Z" fill="#ffffff" ${LINE}/>
     </svg>`
   },
 
+  // 17. WILD CAT — Cool Cat Pack Rescue Kitten in Motorcycle Helmet & Racing Goggles!
   {
     id: 'paw-wildcat',
     theme: 'paw-patrol',
@@ -1335,76 +1512,76 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Ground Track -->
+      <!-- Race Track Ground -->
       <path d="M -10 664 Q 500 634 1010 664 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Comic Lightning Bolts -->
-      <polygon points="186,122 114,242 168,242 132,356 238,216 180,216" fill="#ffffff" ${LINE}/>
-      <polygon points="846,122 774,242 828,242 792,356 898,216 840,216" fill="#ffffff" ${LINE}/>
+      <!-- Speed Lightning Bolts & Stars -->
+      <path d="M 184 124 L 112 242 L 166 242 L 130 356 L 236 216 L 178 216 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 848 124 L 776 242 L 830 242 L 794 356 L 900 216 L 842 216 Z" fill="#ffffff" ${LINE}/>
+      ${star(158, 506, 40, 17, THIN)}
+      ${star(844, 506, 40, 17, THIN)}
 
-      <!-- Stars -->
-      <path d="M 164 476 L 176 506 L 208 510 L 182 530 L 190 562 L 164 544 L 138 562 L 146 530 L 120 510 L 152 506 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 836 476 L 848 506 L 880 510 L 854 530 L 862 562 L 836 544 L 810 562 L 818 530 L 792 510 L 824 506 Z" fill="#ffffff" ${THIN}/>
+      <!-- Long Curled Striped Cat Tail -->
+      <path d="M 358 582 C 266 582 210 518 224 444 C 234 388 288 386 292 426 C 296 452 266 456 268 488 C 270 520 310 536 364 536 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 284 522 L 254 552 M 262 482 L 228 490" fill="none" ${THIN}/>
 
-      <!-- Curved Striped Cat Tail -->
-      <path d="M 616 586 C 704 584 762 522 750 450 C 740 392 686 388 682 428 C 678 454 708 456 706 488 C 704 522 664 538 612 538 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 692 522 L 720 554 M 714 484 L 748 492" fill="none" ${THIN}/>
+      <!-- Curved Agile Hind Leg & Paw (cleanly separated from front paw!) -->
+      <path d="M 358 544 C 296 570 288 648 336 678 L 404 678 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 304 670 C 306 648 360 644 394 664 C 406 676 400 702 372 704 L 322 704 C 302 704 300 686 304 670 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Back Paws -->
-      <ellipse cx="366" cy="674" rx="44" ry="26" fill="#ffffff" ${LINE}/>
-      <ellipse cx="634" cy="674" rx="44" ry="26" fill="#ffffff" ${LINE}/>
+      <!-- Sleek Racing Jacket Body (3/4 agile crouched stance right!) -->
+      <path d="M 378 446 C 354 510 368 604 422 642 L 586 642 C 628 602 634 508 604 446 Z" fill="#ffffff" ${LINE}/>
+      <!-- Jacket Racing Stripes & Zipper -->
+      <path d="M 376 520 L 494 520 L 494 556 L 372 556 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 534 520 L 620 520 L 622 556 L 534 556 Z" fill="#ffffff" ${THIN}/>
+      <rect x="494" y="472" width="40" height="166" rx="10" fill="#ffffff" ${THIN}/>
 
-      <!-- Racing Jacket Body -->
-      <path d="M 380 448 C 356 512 362 610 398 656 L 602 656 C 638 610 644 512 620 448 Z" fill="#ffffff" ${LINE}/>
-      <!-- Racing Jacket Stripes & Zip -->
-      <path d="M 382 522 L 478 522 L 478 558 L 378 558 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 522 522 L 618 522 L 622 558 L 522 558 Z" fill="#ffffff" ${THIN}/>
-      <rect x="478" y="472" width="44" height="180" rx="10" fill="#ffffff" ${THIN}/>
+      <!-- Agile Natural Curved Kitten Front Legs & Paws -->
+      <!-- Far Front Leg Stepping Forward-Right -->
+      <path d="M 556 544 C 584 584 602 630 606 678 L 664 674 C 658 618 638 564 604 526 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 596 670 C 602 648 662 646 692 668 C 702 680 694 704 666 706 L 610 706 C 592 706 590 686 596 670 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Front Legs & Paws -->
-      <path d="M 412 566 L 404 690 C 404 712 468 712 468 690 L 468 566 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 532 566 L 532 690 C 532 712 596 712 596 690 L 588 566 Z" fill="#ffffff" ${LINE}/>
-      <ellipse cx="436" cy="692" rx="44" ry="28" fill="#ffffff" ${LINE}/>
-      <ellipse cx="564" cy="692" rx="44" ry="28" fill="#ffffff" ${LINE}/>
+      <!-- Near Front Leg Planted Forward -->
+      <path d="M 426 552 C 428 602 432 648 426 692 L 490 692 C 492 644 496 596 488 548 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 418 686 C 424 662 486 660 516 682 C 526 694 518 720 490 722 L 434 722 C 412 722 412 702 418 686 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 464 694 L 466 718 M 492 694 L 494 716" fill="none" ${FINE}/>
 
-      <!-- Collar & Star Emblem Badge -->
-      <path d="M 392 434 Q 500 472 608 434 L 600 474 Q 500 508 400 474 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="508" r="36" fill="#ffffff" ${LINE}/>
-      <path d="M 500 482 L 508 500 L 526 502 L 512 514 L 516 532 L 500 522 L 484 532 L 488 514 L 474 502 L 492 500 Z" fill="#ffffff" ${THIN}/>
+      <!-- Collar & Lightning-Cat Badge -->
+      <path d="M 392 432 Q 506 474 606 432 L 598 472 Q 506 510 400 472 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="514" cy="506" r="36" fill="#ffffff" ${LINE}/>
+      <path d="M 520 480 L 494 510 L 514 510 L 504 534 L 536 502 L 516 502 Z" fill="#ffffff" ${FINE}/>
 
-      <!-- Motorcycle Helmet with Molded Cat Ears! -->
-      <path d="M 358 242 L 328 112 L 444 176 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 366 220 L 350 148 L 418 184 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 642 242 L 672 112 L 556 176 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 634 220 L 650 148 L 582 184 Z" fill="#ffffff" ${THIN}/>
+      <!-- Sleek Open-Face Motorcycle Helmet with Molded Cat-Ear Vents! -->
+      <path d="M 366 242 L 332 108 L 452 174 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 374 220 L 356 146 L 424 182 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 636 242 L 670 108 L 550 174 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 628 220 L 646 146 L 578 182 Z" fill="#ffffff" ${THIN}/>
 
       <!-- Outer Helmet Shell -->
-      <path d="M 332 308 C 332 192 404 140 500 140 C 596 140 668 192 668 308 C 668 398 608 446 500 446 C 392 446 332 398 332 308 Z" fill="#ffffff" ${LINE}/>
-      <!-- Helmet Racing Stripe -->
-      <path d="M 476 142 L 524 142 L 528 244 L 472 244 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 336 306 C 336 190 406 138 504 138 C 602 138 668 190 668 306 C 668 396 608 446 504 446 C 396 446 336 396 336 306 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 480 140 L 528 140 L 532 242 L 476 242 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Kitten Face Opening Inside Helmet -->
-      <path d="M 374 334 C 374 268 424 242 500 242 C 576 242 626 268 626 334 C 626 402 574 440 500 440 C 426 440 374 402 374 334 Z" fill="#ffffff" ${LINE}/>
+      <!-- Open Helmet Face Cutout & Cute Kitten Cheeks -->
+      <path d="M 380 332 C 380 266 430 240 508 240 C 584 240 634 266 634 332 C 634 402 582 440 508 440 C 434 440 380 402 380 332 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Racing Goggles Perched on Helmet Brow -->
-      <rect x="366" y="198" width="268" height="32" rx="12" fill="#ffffff" ${THIN}/>
-      <rect x="386" y="178" width="104" height="68" rx="28" fill="#ffffff" ${LINE}/>
-      <rect x="404" y="194" width="68" height="36" rx="16" fill="#ffffff" ${THIN}/>
-      <rect x="510" y="178" width="104" height="68" rx="28" fill="#ffffff" ${LINE}/>
-      <rect x="528" y="194" width="68" height="36" rx="16" fill="#ffffff" ${THIN}/>
+      <!-- Sporty Racing Goggles Perched on Helmet Brow -->
+      <rect x="374" y="196" width="268" height="32" rx="12" fill="#ffffff" ${THIN}/>
+      <rect x="394" y="176" width="104" height="68" rx="28" fill="#ffffff" ${LINE}/>
+      <rect x="412" y="192" width="68" height="36" rx="16" fill="#ffffff" ${THIN}/>
+      <rect x="516" y="176" width="104" height="68" rx="28" fill="#ffffff" ${LINE}/>
+      <rect x="534" y="192" width="68" height="36" rx="16" fill="#ffffff" ${THIN}/>
 
-      <!-- Kitten Eyes, Triangle Nose, Whiskers & Confident Grin -->
-      <ellipse cx="444" cy="322" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="438" cy="313" r="7" fill="#ffffff"/>
-      <ellipse cx="556" cy="322" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="550" cy="313" r="7" fill="#ffffff"/>
+      <!-- Confident Kitten Eyes, Triangle Nose, Whiskers & Cat Grin -->
+      ${pupEye(458, 318, { rx: 22, ry: 26, lx: 4, ly: 1 })}
+      ${pupEye(568, 318, { rx: 21, ry: 25, lx: 4, ly: 1 })}
 
-      <polygon points="482,350 518,350 500,372" fill="#ffffff" ${THIN}/>
-      <path d="M 470 388 Q 485 404 500 388 Q 515 404 530 388" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
-      <path d="M 382 346 L 420 354 M 380 374 L 418 374 M 618 346 L 580 354 M 620 374 L 582 374" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 498 348 L 534 348 L 516 370 Z" fill="#2b2236"/>
+      <path d="M 484 386 Q 500 404 516 386 Q 532 404 548 386" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 390 344 L 428 352 M 388 372 L 426 372 M 626 344 L 588 352 M 628 372 L 590 372" fill="none" ${FINE}/>
     </svg>`
   },
 
+  // 18. SWEETIE ROYAL PUP — Fluffy West Highland Terrier with Jeweled Tiara on Tasseled Velvet Pillow!
   {
     id: 'paw-sweetie',
     theme: 'paw-patrol',
@@ -1414,74 +1591,72 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Floating Royal Gems & Twinkling Stars -->
-      <polygon points="154,174 196,222 154,274 112,222" fill="#ffffff" ${LINE}/>
-      <polygon points="154,196 176,222 154,250 132,222" fill="#ffffff" ${THIN}/>
+      <!-- Floating Royal Gems & Sparkles -->
+      <path d="M 152 174 L 194 222 L 152 272 L 110 222 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 152 198 L 174 222 L 152 248 L 130 222 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 848 174 L 890 222 L 848 272 L 806 222 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 848 198 L 870 222 L 848 248 L 826 222 Z" fill="#ffffff" ${THIN}/>
+      ${star(160, 444, 34, 14, THIN)}
+      ${star(840, 444, 34, 14, THIN)}
 
-      <polygon points="846,174 888,222 846,274 804,222" fill="#ffffff" ${LINE}/>
-      <polygon points="846,196 868,222 846,250 824,222" fill="#ffffff" ${THIN}/>
+      <!-- Plush Velvet Royal Pillow with 4 Big Corner Tassels -->
+      <circle cx="170" cy="606" r="26" fill="#ffffff" ${LINE}/>
+      <circle cx="830" cy="606" r="26" fill="#ffffff" ${LINE}/>
+      <circle cx="174" cy="726" r="26" fill="#ffffff" ${LINE}/>
+      <circle cx="826" cy="726" r="26" fill="#ffffff" ${LINE}/>
+      <path d="M 188 602 Q 500 560 812 602 C 862 642 854 722 788 742 Q 500 778 212 742 C 146 722 138 642 188 602 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 176 672 Q 500 706 824 672" fill="none" ${THIN}/>
 
-      <path d="M 164 416 L 176 444 L 206 450 L 176 460 L 164 488 L 152 460 L 122 450 L 152 444 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 836 416 L 848 444 L 878 450 L 848 460 L 836 488 L 824 460 L 794 450 L 824 444 Z" fill="#ffffff" ${THIN}/>
+      <!-- Perky Fluffy Westie Terrier Tail -->
+      <path d="M 612 586 C 678 582 722 530 712 476 C 706 444 668 444 660 472 C 652 502 634 524 602 532 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Royal Pillow Cushion with Corner Tassels -->
-      <circle cx="174" cy="610" r="24" fill="#ffffff" ${LINE}/>
-      <circle cx="826" cy="610" r="24" fill="#ffffff" ${LINE}/>
-      <circle cx="178" cy="726" r="24" fill="#ffffff" ${LINE}/>
-      <circle cx="822" cy="726" r="24" fill="#ffffff" ${LINE}/>
-      <path d="M 192 606 Q 500 564 808 606 C 858 644 850 722 786 742 Q 500 778 214 742 C 150 722 142 644 192 606 Z" fill="#ffffff" ${LINE}/>
-      <!-- Pillow Decorative Stripe -->
-      <path d="M 176 672 Q 500 704 824 672" fill="none" ${THIN}/>
+      <!-- Seated Fluffy Terrier Hind Haunch & Body -->
+      <path d="M 358 552 C 322 578 326 646 376 666 L 444 666 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 642 552 C 678 578 674 646 624 666 L 556 666 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 380 444 C 352 512 362 610 412 652 C 462 674 538 674 588 652 C 638 610 648 512 620 444 Z" fill="#ffffff" ${LINE}/>
+      <!-- Scalloped Fluffy Chest Fur -->
+      <path d="M 432 496 C 414 554 436 622 500 630 C 564 622 586 554 568 496 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Fluffy Curled Terrier Tail -->
-      <path d="M 618 586 C 682 582 728 530 718 476 C 712 444 674 444 666 472 C 658 502 638 524 608 532 Z" fill="#ffffff" ${LINE}/>
+      <!-- Dainty Curved Front Westie Legs & Paws Resting Neatly on Cushion! -->
+      <path d="M 412 548 C 396 592 406 632 420 666 L 474 666 C 476 626 476 588 468 548 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 532 548 C 524 588 524 626 526 666 L 580 666 C 594 632 604 592 588 548 Z" fill="#ffffff" ${LINE}/>
+      <ellipse cx="442" cy="668" rx="44" ry="24" fill="#ffffff" ${LINE}/>
+      <ellipse cx="558" cy="668" rx="44" ry="24" fill="#ffffff" ${LINE}/>
+      <path d="M 428 666 L 428 688 M 454 666 L 454 688 M 546 666 L 546 688 M 572 666 L 572 688" fill="none" ${FINE}/>
 
-      <!-- Fluffy Terrier Body -->
-      <path d="M 374 442 C 344 514 350 618 398 660 C 454 680 546 680 602 660 C 650 618 656 514 626 442 Z" fill="#ffffff" ${LINE}/>
-      <!-- Fluffy Chest Patch -->
-      <path d="M 434 494 C 414 554 436 624 500 632 C 564 624 586 554 566 494 Z" fill="#ffffff" ${THIN}/>
+      <!-- Fancy Scalloped Royal Collar & Crown Shield Tag -->
+      <path d="M 384 432 Q 500 472 616 432 L 606 474 Q 554 504 500 492 Q 446 504 394 474 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="500" cy="512" r="36" fill="#ffffff" ${LINE}/>
+      <path d="M 478 524 L 482 500 L 494 510 L 500 492 L 506 510 L 518 500 L 522 524 Z" fill="#ffffff" ${FINE}/>
 
-      <!-- Dainty Front Paws -->
-      <ellipse cx="430" cy="656" rx="44" ry="28" fill="#ffffff" ${LINE}/>
-      <ellipse cx="570" cy="656" rx="44" ry="28" fill="#ffffff" ${LINE}/>
+      <!-- Pointy West Highland Terrier Ears -->
+      <path d="M 366 286 L 310 144 L 434 212 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 370 266 L 336 182 L 412 222 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 634 286 L 690 144 L 566 212 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 630 266 L 664 182 L 588 222 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Fancy Scalloped Royal Collar & Crown Tag -->
-      <path d="M 384 432 Q 500 470 616 432 L 606 474 Q 554 504 500 492 Q 446 504 394 474 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="508" r="34" fill="#ffffff" ${LINE}/>
-      <path d="M 480 518 L 484 496 L 494 506 L 500 490 L 506 506 L 516 496 L 520 518 Z" fill="#ffffff" ${THIN}/>
+      <!-- Fluffy Scruffy Westie Head with Cheek Tufts -->
+      <path d="M 358 308 C 358 234 416 196 500 196 C 584 196 642 234 642 308 L 678 332 L 646 360 L 666 388 L 622 406 C 602 442 556 456 500 452 C 444 456 398 442 378 406 L 334 388 L 354 360 L 322 332 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Pointy Westie Terrier Ears -->
-      <path d="M 366 286 L 314 148 L 434 214 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 370 266 L 340 184 L 412 222 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 634 286 L 686 148 L 566 214 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 630 266 L 660 184 L 588 222 Z" fill="#ffffff" ${THIN}/>
+      <!-- Ornate Jeweled Princess Tiara -->
+      <path d="M 412 206 L 396 122 L 452 158 L 500 88 L 548 158 L 604 122 L 588 206 Q 500 224 412 206 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 500 142 L 516 168 L 500 194 L 484 168 Z" fill="#ffffff" ${THIN}/>
+      <circle cx="444" cy="180" r="11" fill="#ffffff" ${FINE}/>
+      <circle cx="556" cy="180" r="11" fill="#ffffff" ${FINE}/>
 
-      <!-- Fluffy Scalloped Westie Terrier Head -->
-      <path d="M 358 312 C 358 238 416 198 500 198 C 584 198 642 238 642 312 C 674 334 670 384 632 396 C 626 434 574 452 500 450 C 426 452 374 434 368 396 C 330 384 326 334 358 312 Z" fill="#ffffff" ${LINE}/>
+      <!-- Sassy Lashed Cartoon Eyes, Cute Rosy Cheeks, Nose & Sweet Royal Smile -->
+      <ellipse cx="402" cy="360" rx="20" ry="12" fill="#ffffff" ${FINE}/>
+      <ellipse cx="598" cy="360" rx="20" ry="12" fill="#ffffff" ${FINE}/>
 
-      <!-- Jeweled Royal Tiara -->
-      <path d="M 418 206 L 402 122 L 456 158 L 500 96 L 544 158 L 598 122 L 582 206 Q 500 222 418 206 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="500" cy="166" r="18" fill="#ffffff" ${THIN}/>
-      <circle cx="446" cy="180" r="11" fill="#ffffff" ${THIN}/>
-      <circle cx="554" cy="180" r="11" fill="#ffffff" ${THIN}/>
+      ${pupEye(442, 312, { rx: 23, ry: 28, lx: 2, ly: 1, lashes: -1 })}
+      ${pupEye(558, 312, { rx: 23, ry: 28, lx: -2, ly: 1, lashes: 1 })}
 
-      <!-- Rosy Cheeks, Lashed Eyes, Nose & Sweet Royal Smile -->
-      <ellipse cx="404" cy="356" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-      <ellipse cx="596" cy="356" rx="22" ry="14" fill="#ffffff" ${THIN}/>
-
-      <ellipse cx="444" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="438" cy="307" r="7" fill="#ffffff"/>
-      <path d="M 424 298 L 406 288 M 434 290 L 422 276" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
-
-      <ellipse cx="556" cy="316" rx="18" ry="22" fill="#2b2236"/>
-      <circle cx="550" cy="307" r="7" fill="#ffffff"/>
-      <path d="M 576 298 L 594 288 M 566 290 L 578 276" fill="none" stroke="#2b2236" stroke-width="6" stroke-linecap="round"/>
-
-      <path d="M 476 352 C 476 338 524 338 524 352 C 524 366 508 376 500 376 C 492 376 476 366 476 352 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 468 394 Q 500 416 532 394" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
+      ${pupNose(500, 354, 42, 26)}
+      <path d="M 464 394 Q 500 420 536 394" fill="none" stroke="#2b2236" stroke-width="7" stroke-linecap="round"/>
     </svg>`
   },
 
+  // 19. MIGHTY SUPER PUP — Heroic Superhero Pup Soaring Diagonally Through the Sky!
   {
     id: 'paw-mighty-pups',
     theme: 'paw-patrol',
@@ -1491,67 +1666,72 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Big Comic Stars & Energy Bolts -->
-      <path d="M 136 144 L 154 184 L 198 190 L 164 218 L 174 260 L 136 238 L 98 260 L 108 218 L 74 190 L 118 184 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 852 132 L 870 172 L 914 178 L 880 206 L 890 248 L 852 226 L 814 248 L 824 206 L 790 178 L 834 172 Z" fill="#ffffff" ${LINE}/>
-      <polygon points="154,370 102,456 144,456 116,540 198,434 152,434" fill="#ffffff" ${THIN}/>
-      <polygon points="864,370 812,456 854,456 826,540 908,434 862,434" fill="#ffffff" ${THIN}/>
+      <!-- Comic Energy Bursts, Stars & Lightning Bolts -->
+      ${star(142, 166, 50, 22, LINE)}
+      ${star(864, 148, 44, 19, LINE)}
+      <path d="M 152 346 L 96 446 L 146 446 L 112 544 L 208 424 L 154 424 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 874 366 L 818 466 L 868 466 L 834 564 L 930 444 L 876 444 Z" fill="#ffffff" ${THIN}/>
 
       <!-- Fluffy Sky Clouds Below -->
-      <path d="M 88 712 C 58 712 46 670 80 654 C 80 616 130 598 164 620 C 192 588 260 600 268 640 C 302 646 310 694 282 710 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 690 712 C 660 712 648 670 682 654 C 682 616 732 598 766 620 C 794 588 862 600 870 640 C 904 646 912 694 884 710 Z" fill="#ffffff" ${LINE}/>
+      ${cloud(172, 694, 1.05)}
+      ${cloud(802, 696, 1.0)}
 
-      <!-- Billowing Flowing Superhero Cape! -->
-      <path d="M 412 412 C 294 434 190 524 148 632 C 216 648 286 632 346 594 C 360 638 418 656 490 618 C 562 656 640 638 654 594 C 714 632 784 648 852 632 C 810 524 706 434 588 412 Z" fill="#ffffff" ${LINE}/>
+      <!-- Dynamic Comic Speed Lines -->
+      <path d="M 106 604 L 222 536 M 148 642 L 258 578 M 724 274 L 826 214" fill="none" ${THIN}/>
 
-      <!-- Flying Super-Suit Back Legs & Boots -->
-      <path d="M 418 564 C 392 622 396 694 436 708 C 474 720 492 678 486 606 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 402 658 L 484 658 L 480 688 C 468 716 420 716 408 688 Z" fill="#ffffff" ${THIN}/>
+      <!-- Billowing Flowing Superhero Cape Streaming Diagonally Back-Left! -->
+      <path d="M 462 344 C 354 374 226 424 128 506 C 186 544 256 548 318 524 C 296 574 336 624 416 594 C 476 572 528 528 564 476 Z" fill="#ffffff" ${LINE}/>
 
-      <path d="M 582 564 C 608 622 604 694 564 708 C 526 720 508 678 514 606 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 516 658 L 598 658 L 592 688 C 580 716 532 716 520 688 Z" fill="#ffffff" ${THIN}/>
+      <!-- Trailing Flying Back Legs & Super Boots (Diagonal Soaring Pose!) -->
+      <path d="M 392 522 C 334 564 276 608 242 586 C 218 570 236 528 286 502 L 386 462 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 294 498 L 320 554 L 254 588 C 228 594 220 556 244 532 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Heroic Flying Front Arms / Paws -->
-      <path d="M 412 450 C 344 374 282 324 246 346 C 216 364 244 426 322 478 L 410 510 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 588 450 C 656 374 718 324 754 346 C 784 364 756 426 678 478 L 590 510 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 436 558 C 386 616 338 666 298 650 C 268 638 282 590 328 558 L 424 504 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 336 552 L 372 602 L 314 652 C 286 662 272 624 294 596 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Super-Suit Torso Body -->
-      <path d="M 402 426 C 384 494 396 588 446 626 L 554 626 C 604 588 616 494 598 426 Z" fill="#ffffff" ${LINE}/>
-      <!-- Utility Belt -->
-      <rect x="404" y="556" width="192" height="32" rx="12" fill="#ffffff" ${THIN}/>
-      <rect x="476" y="550" width="48" height="44" rx="10" fill="#ffffff" ${LINE}/>
+      <!-- Heroic Punching Front Right Arm Extended Up-Right Like Superman! -->
+      <path d="M 610 342 C 674 274 736 226 786 206 C 824 192 848 232 820 264 C 780 308 712 362 634 402 Z" fill="#ffffff" ${LINE}/>
+      <!-- Power Wrist Cuff -->
+      <path d="M 734 242 L 774 286 L 750 308 L 710 264 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Glowing Chest Lightning-Paw Shield Emblem -->
-      <path d="M 442 442 Q 500 426 558 442 L 550 518 Q 500 554 450 518 Z" fill="#ffffff" ${LINE}/>
-      <polygon points="508,448 476,494 500,494 486,534 526,484 502,484" fill="#ffffff" ${THIN}/>
+      <!-- Super-Suit Angled Hero Torso -->
+      <path d="M 380 484 C 414 412 496 356 592 346 C 638 394 614 496 544 544 C 468 596 382 560 380 484 Z" fill="#ffffff" ${LINE}/>
+      <!-- Utility Belt Across Waist -->
+      <path d="M 402 452 L 502 558 L 472 582 L 374 478 Z" fill="#ffffff" ${THIN}/>
+      <circle cx="446" cy="518" r="20" fill="#ffffff" ${LINE}/>
 
-      <!-- Pointy Superhero Pup Ears -->
-      <path d="M 372 260 L 298 112 L 434 194 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 374 242 L 326 150 L 412 204 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 628 260 L 702 112 L 566 194 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 626 242 L 674 150 L 588 204 Z" fill="#ffffff" ${THIN}/>
+      <!-- Glowing Lightning-Paw Chest Shield Emblem -->
+      <path d="${shieldD(548, 438, 102, 112)}" fill="#ffffff" ${LINE}/>
+      <path d="M 556 396 L 522 444 L 548 444 L 534 484 L 578 434 L 552 434 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Mighty Pup Head -->
-      <path d="M 358 298 C 358 220 416 178 500 178 C 584 178 642 220 642 298 C 642 378 586 426 500 426 C 414 426 358 378 358 298 Z" fill="#ffffff" ${LINE}/>
+      <!-- Tucked Energetic Near Front Paw -->
+      <path d="M 516 474 C 572 498 626 528 638 566 C 648 596 608 620 568 594 C 534 572 504 542 478 518 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 552 528 L 584 574 L 560 588 L 528 542 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Cool Superhero Domino Eye Mask! -->
-      <path d="M 352 272 C 378 242 436 246 500 268 C 564 246 622 242 648 272 C 638 320 582 340 534 328 C 516 322 508 310 500 310 C 492 310 484 322 466 328 C 418 340 362 320 352 272 Z" fill="#ffffff" ${LINE}/>
+      <!-- Pointy Superhero Pup Ears Swept Back in Flight -->
+      <path d="M 508 258 L 418 134 L 558 184 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 512 240 L 452 162 L 542 194 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 656 202 L 732 82 L 604 146 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 648 188 L 696 114 L 614 156 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Bright Eyes Inside Mask -->
-      <ellipse cx="442" cy="292" rx="28" ry="24" fill="#ffffff" ${THIN}/>
-      <ellipse cx="444" cy="292" rx="14" ry="18" fill="#2b2236"/>
-      <circle cx="439" cy="285" r="5" fill="#ffffff"/>
+      <!-- Heroic Mighty Pup Head (3/4 upward-right!) -->
+      <path d="M 488 264 C 488 182 548 142 630 148 C 708 154 756 200 752 272 C 770 296 772 332 746 360 C 718 392 664 410 598 404 C 522 396 488 344 488 264 Z" fill="#ffffff" ${LINE}/>
 
-      <ellipse cx="558" cy="292" rx="28" ry="24" fill="#ffffff" ${THIN}/>
-      <ellipse cx="556" cy="292" rx="14" ry="18" fill="#2b2236"/>
-      <circle cx="551" cy="285" r="5" fill="#ffffff"/>
+      <!-- Iconic Sculpted Domino Superhero Eye Mask! -->
+      <path d="M 504 236 C 538 206 592 214 648 234 C 696 212 738 214 756 244 C 750 292 706 310 666 296 C 652 290 644 278 636 278 C 628 278 620 290 604 296 C 556 310 510 286 504 236 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Nose & Heroic Grin -->
-      <path d="M 476 340 C 476 326 524 326 524 340 C 524 354 508 364 500 364 C 492 364 476 354 476 340 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 462 380 Q 500 408 538 380" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <!-- Bright Determined Hero Eyes Inside Mask -->
+      ${pupEye(596, 260, { rx: 22, ry: 25, lx: 5, ly: -1 })}
+      ${pupEye(698, 260, { rx: 20, ry: 24, lx: 4, ly: -1 })}
+
+      <!-- Sculpted Hero Snout, Nose & Confident Grin -->
+      ${pupNose(676, 308, 44, 28)}
+      <path d="M 616 346 Q 666 378 720 344" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 652 356 C 654 384 686 384 690 356 Z" fill="#ffffff" ${FINE}/>
     </svg>`
   },
 
+  // 20. SEA PATROLLER BOAT — Iconic Chunky Amphibious Rescue Ship with Crane & Lifebuoy!
   {
     id: 'paw-sea-patroller',
     theme: 'paw-patrol',
@@ -1561,48 +1741,48 @@ export const PAW_PATROL_PAGES = [
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
       <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
 
-      <!-- Cheerful Sun with Rays -->
-      <circle cx="144" cy="136" r="52" fill="#ffffff" ${LINE}/>
-      <path d="M 144 54 L 156 76 L 132 76 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 144 218 L 156 196 L 132 196 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 62 136 L 84 124 L 84 148 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 226 136 L 204 124 L 204 148 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 86 78 L 110 90 L 96 104 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 202 78 L 190 104 L 176 90 Z" fill="#ffffff" ${THIN}/>
+      <!-- Cheerful Sun & Fluffy Sky Cloud -->
+      <circle cx="136" cy="130" r="46" fill="#ffffff" ${LINE}/>
+      <path d="M 136 54 L 147 76 L 125 76 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 136 206 L 147 184 L 125 184 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 60 130 L 82 119 L 82 141 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 212 130 L 190 119 L 190 141 Z" fill="#ffffff" ${THIN}/>
+      ${cloud(816, 146, 0.85)}
 
-      <!-- Fluffy Sky Cloud -->
-      <path d="M 736 176 C 712 176 704 144 730 130 C 728 98 768 82 798 100 C 820 78 870 90 876 122 C 902 126 910 162 888 174 Z" fill="#ffffff" ${LINE}/>
-
-      <!-- Cute Cartoon Seagulls -->
-      <path d="M 272 220 Q 302 184 332 216 Q 362 184 392 220" fill="none" stroke="#2b2236" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 676 266 Q 700 236 724 262 Q 748 236 772 266" fill="none" stroke="#2b2236" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Cartoon Seagulls -->
+      <path d="M 264 206 Q 294 170 324 202 Q 354 170 384 206" fill="none" stroke="#2b2236" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 704 252 Q 726 224 748 248 Q 770 224 792 252" fill="none" stroke="#2b2236" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 
       <!-- Back Ocean Wave Layer -->
       <path d="M -10 584 Q 125 530 250 584 Q 375 638 500 584 Q 625 530 750 584 Q 880 638 1010 584 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
 
+      <!-- Working Deck Rescue Crane on Stern (Left Deck!) -->
+      <rect x="208" y="346" width="52" height="80" rx="10" fill="#ffffff" ${LINE}/>
+      <path d="M 218 358 L 138 268 L 166 244 L 254 338 Z" fill="#ffffff" ${LINE}/>
+      <circle cx="152" cy="256" r="18" fill="#ffffff" ${THIN}/>
+      <!-- Crane Cable & Rescue Hook -->
+      <path d="M 138 272 L 138 356" fill="none" ${THIN}/>
+      <path d="M 138 356 C 154 358 156 388 134 394 C 118 398 112 384 118 372" fill="none" ${LINE}/>
+
       <!-- Flagpole & Waving Paw Pennant Flag -->
-      <rect x="616" y="128" width="18" height="176" rx="8" fill="#ffffff" ${LINE}/>
-      <path d="M 634 136 Q 716 116 786 154 Q 718 192 634 218 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="688" cy="172" r="14" fill="#ffffff" ${THIN}/>
-      <circle cx="672" cy="154" r="6" fill="#ffffff" ${THIN}/>
-      <circle cx="688" cy="148" r="6" fill="#ffffff" ${THIN}/>
-      <circle cx="704" cy="154" r="6" fill="#ffffff" ${THIN}/>
+      <rect x="614" y="130" width="18" height="148" rx="8" fill="#ffffff" ${LINE}/>
+      <path d="M 632 138 Q 714 118 782 156 Q 716 194 632 218 Z" fill="#ffffff" ${LINE}/>
+      ${pawPrint(688, 174, 0.58, FINE)}
 
-      <!-- Radar Dome & Rescue Lightbar on Bridge -->
-      <rect x="444" y="218" width="94" height="36" rx="14" fill="#ffffff" ${LINE}/>
-      <rect x="478" y="220" width="26" height="32" fill="#ffffff" ${THIN}/>
+      <!-- Radar Lightbar on Curved Bridge Roof -->
+      <rect x="448" y="206" width="96" height="36" rx="14" fill="#ffffff" ${LINE}/>
+      <rect x="482" y="208" width="28" height="32" fill="#ffffff" ${THIN}/>
 
-      <!-- Upper Bridge Cabin -->
-      <path d="M 326 420 L 368 254 L 642 254 L 672 420 Z" fill="#ffffff" ${LINE}/>
-      <!-- Wide Captain's Bridge Windows -->
-      <path d="M 366 382 L 392 288 L 494 288 L 494 382 Z" fill="#ffffff" ${LINE}/>
-      <path d="M 516 382 L 516 288 L 618 288 L 636 382 Z" fill="#ffffff" ${LINE}/>
+      <!-- Elevated Curved Panoramic Captain's Bridge Cabin -->
+      <path d="M 332 422 C 344 334 374 244 434 244 L 614 244 C 668 244 686 334 694 422 Z" fill="#ffffff" ${LINE}/>
+      <!-- Panoramic Bridge Windows -->
+      <path d="M 374 378 C 384 316 404 278 446 278 L 516 278 L 516 378 Z" fill="#ffffff" ${LINE}/>
+      <path d="M 536 378 L 536 278 L 612 278 C 646 278 656 318 662 378 Z" fill="#ffffff" ${LINE}/>
 
-      <!-- Chunky Rescue Boat Hull -->
-      <path d="M 116 436 C 176 418 326 412 500 412 C 674 412 818 418 878 446 L 832 618 L 194 618 Z" fill="#ffffff" ${LINE}/>
-
-      <!-- Waterline Hull Stripe -->
-      <path d="M 142 504 L 860 504 L 844 562 L 166 562 Z" fill="#ffffff" ${LINE}/>
+      <!-- Iconic Chunky Amphibious Sea Patroller Hull -->
+      <path d="M 104 434 C 170 416 324 410 500 410 C 676 410 824 416 894 446 L 838 622 L 182 622 Z" fill="#ffffff" ${LINE}/>
+      <!-- Bold Waterline Hull Stripe -->
+      <path d="M 134 504 L 874 504 L 856 562 L 158 562 Z" fill="#ffffff" ${LINE}/>
 
       <!-- Circular Porthole Windows -->
       <circle cx="294" cy="462" r="28" fill="#ffffff" ${LINE}/>
@@ -1610,24 +1790,26 @@ export const PAW_PATROL_PAGES = [
       <circle cx="404" cy="462" r="28" fill="#ffffff" ${LINE}/>
       <circle cx="404" cy="462" r="14" fill="#ffffff" ${THIN}/>
 
-      <!-- Big Striped Lifebuoy Ring Hung on Hull -->
-      <circle cx="574" cy="498" r="56" fill="#ffffff" ${LINE}/>
-      <circle cx="574" cy="498" r="26" fill="#ffffff" ${LINE}/>
-      <path d="M 556 444 L 592 444 L 586 474 L 562 474 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 556 552 L 592 552 L 586 522 L 562 522 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 520 480 L 520 516 L 550 510 L 550 486 Z" fill="#ffffff" ${THIN}/>
-      <path d="M 628 480 L 628 516 L 598 510 L 598 486 Z" fill="#ffffff" ${THIN}/>
+      <!-- Big Striped Rescue Lifebuoy Ring Hung on Hull -->
+      <circle cx="566" cy="500" r="56" fill="#ffffff" ${LINE}/>
+      <circle cx="566" cy="500" r="26" fill="#ffffff" ${LINE}/>
+      <path d="M 548 446 L 584 446 L 578 476 L 554 476 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 548 554 L 584 554 L 578 524 L 554 524 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 512 482 L 512 518 L 542 512 L 542 488 Z" fill="#ffffff" ${THIN}/>
+      <path d="M 620 482 L 620 518 L 590 512 L 590 488 Z" fill="#ffffff" ${THIN}/>
 
-      <!-- Front Paw Shield on Boat Bow -->
-      <path d="M 702 448 Q 752 436 802 448 L 796 516 Q 752 548 708 516 Z" fill="#ffffff" ${LINE}/>
-      <circle cx="752" cy="498" r="14" fill="#ffffff" ${THIN}/>
-      <circle cx="734" cy="474" r="7" fill="#ffffff" ${THIN}/>
-      <circle cx="752" cy="466" r="7" fill="#ffffff" ${THIN}/>
-      <circle cx="770" cy="474" r="7" fill="#ffffff" ${THIN}/>
+      <!-- GIANT Bold PAW Patrol Shield Badge on Ship Bow! -->
+      <path d="${shieldD(754, 496, 114, 126)}" fill="#ffffff" ${LINE}/>
+      <path d="${shieldD(754, 496, 86, 98)}" fill="#ffffff" ${THIN}/>
+      ${pawPrint(754, 498, 0.94, FINE)}
 
-      <!-- Front Ocean Wave Layer (Boat Riding the Waves!) -->
-      <path d="M -10 644 Q 115 586 240 644 Q 365 702 490 644 Q 615 586 740 644 Q 875 702 1010 644 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
-      <!-- Foam Swirl Highlights on Wave -->
+      <!-- Chunky Amphibious Retractable Wheel-Pod Bumpers on Lower Hull -->
+      <rect x="236" y="582" width="112" height="52" rx="22" fill="#ffffff" ${LINE}/>
+      <rect x="444" y="582" width="112" height="52" rx="22" fill="#ffffff" ${LINE}/>
+      <rect x="652" y="582" width="112" height="52" rx="22" fill="#ffffff" ${LINE}/>
+
+      <!-- Big Curling Front Cartoon Ocean Waves -->
+      <path d="M -10 644 Q 115 584 240 644 Q 365 704 490 644 Q 615 584 740 644 Q 875 704 1010 644 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
       <path d="M -10 726 Q 160 676 330 726 Q 500 776 670 726 Q 840 676 1010 726 L 1010 810 L -10 810 Z" fill="#ffffff" ${LINE}/>
     </svg>`
   }
