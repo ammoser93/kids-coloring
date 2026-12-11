@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sparkle-color-v9';
+const CACHE_NAME = 'sparkle-color-v10';
 
 const ASSETS = [
   './',
@@ -10,6 +10,14 @@ const ASSETS = [
   './js/celebration.js',
   './js/colorByNumber.js',
   './js/pages.js',
+  './js/pages/themes.js',
+  './js/pages/fairytale.js',
+  './js/pages/gabby.js',
+  './js/pages/pawPatrol.js',
+  './js/pages/dannyGo.js',
+  './js/pages/princesses.js',
+  './js/pages/bluey.js',
+  './js/pages/animals.js',
   './js/palette.js',
   './js/sound.js',
   './js/storage.js',

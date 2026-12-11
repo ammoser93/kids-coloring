@@ -29,9 +29,10 @@ A kid-safe, ad-free, offline-ready creative & play PWA designed for kids up to a
   - 4 guided numbered coloring pages practicing numbers 1–6 and color matching
   - Gentle visual hint highlights and automatic confetti celebration on completion
 
-- [x] **7. Blank Sketchbook, Expanded Coloring Packs & Print**
+- [x] **7. Blank Sketchbook, Themed Coloring Packs (140 Pages) & Print**
   - Blank white Free Draw sketchbook mode
-  - 12 original hand-crafted coloring pages (Unicorn, Princess, Castle, Crown, Mermaid, Butterfly, Baby Dragon, Magic Cupcake, Fairy House, Royal Kitten, Princess Carriage, Space Unicorn)
+  - 140 original hand-crafted SVG coloring pages across 7 visual pre-reader themes (20 pages each): **Gabby's Dollhouse**, **Paw Patrol**, **Danny Go!**, **Disney Princesses**, **Bluey & Friends**, **Fairytale & Magic**, and **Cute Animals**
+  - Pre-reader visual Theme Shelf with custom colorful cartoon emblems so kids ages 3–6 can pick sections without reading
   - Clean one-tap **Print Page** support for coloring on real paper
 
 - [x] **8. Kid Art Gallery, Auto-Save & Multi-Kid Profiles**

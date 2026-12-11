@@ -1,4 +1,4 @@
-import { COLORING_PAGES } from './pages.js';
+import { COLORING_PAGES, COLORING_THEMES } from './pages.js';
 import { COLOR_BY_NUMBER_PAGES } from './colorByNumber.js';
 import { PALETTE, GLITTER_PALETTE, PATTERN_PALETTE, NEON_PALETTE, STICKERS } from './palette.js';
 import { ColoringEngine } from './canvasEngine.js';
@@ -42,6 +42,8 @@ const activeGameScore = document.getElementById('activeGameScore');
 const gameStage = document.getElementById('gameStage');
 
 const pageGrid = document.getElementById('pageGrid');
+const themeShelf = document.getElementById('themeShelf');
+const coloringScrollBody = document.getElementById('coloringScrollBody');
 const modeTabs = document.querySelectorAll('.mode-tab');
 
 const profileTriggers = document.querySelectorAll('.profile-trigger');
@@ -138,6 +140,7 @@ const GLOW_TOOLS = [
 ];
 
 let activeHomeTab = 'coloring'; // 'coloring' | 'numbers' | 'draw' | 'gallery'
+let activeColoringTheme = 'all';
 let activeSession = null; // { mode, id, title, emoji, cbnPage? }
 
 let activeTool = 'bucket';
@@ -168,6 +171,7 @@ function saveRouteState(viewName) {
     const payload = {
       view: viewName,
       tab: activeHomeTab,
+      colorTheme: activeColoringTheme,
       gameCat: activeGameCategory,
       gameId: viewName === 'gamePlay' ? activeGameId : null,
       session: viewName === 'studio' && activeSession
@@ -196,6 +200,9 @@ async function restoreLastRoute() {
         t.classList.toggle('active', isAct);
         t.setAttribute('aria-selected', String(isAct));
       });
+    }
+    if (saved.colorTheme && COLORING_THEMES.some((t) => t.id === saved.colorTheme)) {
+      activeColoringTheme = saved.colorTheme;
     }
     if (saved.gameCat) {
       activeGameCategory = saved.gameCat;
@@ -649,11 +656,53 @@ modeTabs.forEach((tab) => {
   });
 });
 
+function renderColoringThemes() {
+  if (!themeShelf) return;
+  themeShelf.hidden = activeHomeTab !== 'coloring';
+  if (themeShelf.hidden) return;
+
+  themeShelf.innerHTML = '';
+  COLORING_THEMES.forEach((theme) => {
+    const isAct = theme.id === activeColoringTheme;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `theme-tile${isAct ? ' active' : ''}`;
+    btn.style.setProperty('--theme-bg', theme.bg);
+    btn.style.setProperty('--theme-border', theme.border);
+    btn.style.setProperty('--theme-glow', theme.glow);
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(isAct));
+    btn.setAttribute('aria-label', theme.fullName);
+    btn.title = theme.fullName;
+    btn.innerHTML = `
+      <span class="theme-tile-icon" aria-hidden="true">${theme.iconSvg}</span>
+      <span class="theme-tile-label">${theme.label}</span>
+    `;
+    btn.addEventListener('click', () => {
+      if (activeColoringTheme === theme.id) return;
+      activeColoringTheme = theme.id;
+      sound.playPick(3);
+      renderColoringThemes();
+      renderHomeContent();
+      saveRouteState('coloringHome');
+      if (coloringScrollBody) coloringScrollBody.scrollTop = 0;
+      const activeBtn = themeShelf.querySelector('.theme-tile.active');
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+    themeShelf.appendChild(btn);
+  });
+}
+
 async function renderHomeContent() {
+  renderColoringThemes();
   pageGrid.innerHTML = '';
 
   if (activeHomeTab === 'coloring') {
-    COLORING_PAGES.forEach((page) => {
+    const visiblePages = activeColoringTheme === 'all'
+      ? COLORING_PAGES
+      : COLORING_PAGES.filter((p) => p.theme === activeColoringTheme);
+
+    visiblePages.forEach((page) => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'page-card';
