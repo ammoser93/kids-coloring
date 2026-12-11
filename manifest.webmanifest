@@ -1,7 +1,7 @@
 {
-  "name": "Sparkle Color — Kids Coloring Book",
-  "short_name": "Sparkle Color",
-  "description": "A magical, ad-free coloring book for kids with unicorns, princesses, castles, and rainbows.",
+  "name": "Sparkle Kids — Coloring & Mini Games",
+  "short_name": "Sparkle Kids",
+  "description": "A magical, ad-free coloring book and mini games world for kids.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

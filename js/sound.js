@@ -121,6 +121,42 @@ class SoundFX {
     osc.stop(now + 0.2);
   }
 
+  // Pure xylophone / marimba bar note at an exact frequency (Hz)
+  playNote(freq, duration = 0.42) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const overtone = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const overGain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    overtone.type = 'triangle';
+    overtone.frequency.setValueAtTime(freq * 2, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    overGain.gain.setValueAtTime(0.001, now);
+    overGain.gain.linearRampToValueAtTime(0.07, now + 0.01);
+    overGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.45);
+
+    osc.connect(gain);
+    overtone.connect(overGain);
+    gain.connect(ctx.destination);
+    overGain.connect(ctx.destination);
+
+    osc.start(now);
+    overtone.start(now);
+    osc.stop(now + duration + 0.02);
+    overtone.stop(now + duration * 0.5);
+  }
+
   // Soft swoosh for undo
   playUndo() {
     const ctx = this.ensureContext();

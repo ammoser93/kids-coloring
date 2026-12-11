@@ -52,18 +52,30 @@ body {
   display: none !important;
 }
 
-/* ---------- HOME VIEW ---------- */
+/* ---------- HUB, COLORING HOME & GAMES HOME VIEWS ---------- */
 
-.home-view {
+.hub-view,
+.home-view,
+.games-home-view {
+  overflow: hidden;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+}
+
+.scroll-body {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  padding: 4px 2px max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
 }
 
 .home-header {
+  flex-shrink: 0;
   max-width: 1120px;
   width: 100%;
-  margin: 4px auto 12px;
+  margin: 2px auto 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -132,11 +144,12 @@ body {
   transform: scale(0.95);
 }
 
-/* Mode Tabs */
+/* Mode Tabs (flex-shrink: 0 guarantees pills NEVER collapse when scrolling!) */
 .mode-tabs {
+  flex-shrink: 0;
   max-width: 1120px;
   width: 100%;
-  margin: 0 auto 14px;
+  margin: 0 auto 10px;
   display: flex;
   gap: 8px;
   overflow-x: auto;
@@ -1376,13 +1389,738 @@ body {
   }
 }
 
+/* ---------- MAIN KID LAUNCHER HUB ---------- */
+
+.hub-grid {
+  max-width: 920px;
+  width: 100%;
+  margin: auto;
+  padding: 12px 0 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-content: center;
+}
+
+.hub-app-card {
+  appearance: none;
+  border: 4px solid #ffffff;
+  border-radius: 32px;
+  padding: 26px 22px;
+  box-shadow: 0 14px 34px rgba(102, 51, 153, 0.16);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  color: var(--ink);
+  font-family: inherit;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+}
+
+.hub-card-coloring {
+  background: linear-gradient(150deg, #ffe2f3 0%, #fff7fc 52%, #efe4ff 100%);
+}
+
+.hub-card-games {
+  background: linear-gradient(150deg, #dff4ff 0%, #f6fbff 52%, #e6ffef 100%);
+}
+
+.hub-app-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 42px rgba(155, 109, 255, 0.24);
+}
+
+.hub-app-card:active {
+  transform: scale(0.96);
+}
+
+.hub-card-badge {
+  width: 112px;
+  height: 112px;
+  border-radius: 30px;
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(102, 51, 153, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.9rem;
+  letter-spacing: -4px;
+}
+
+.hub-card-text h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+}
+
+.hub-card-text p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (max-height: 460px) {
+  .hub-app-card {
+    flex-direction: row;
+    text-align: left;
+    padding: 16px 18px;
+  }
+  .hub-card-badge {
+    width: 78px;
+    height: 78px;
+    font-size: 2.1rem;
+    flex-shrink: 0;
+  }
+}
+
+/* ---------- MINI GAMES HUB GRID ---------- */
+
+.games-grid {
+  max-width: 1080px;
+  width: 100%;
+  margin: 4px auto 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .games-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+  }
+}
+
+.game-card {
+  appearance: none;
+  border: 3px solid #ffffff;
+  border-radius: 26px;
+  padding: 18px 14px;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  font-family: inherit;
+  color: var(--ink);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.game-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.game-card:active {
+  transform: scale(0.96);
+}
+
+.game-card-icon {
+  width: 78px;
+  height: 78px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 3px solid var(--card-accent, #ffe0f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  box-shadow: 0 6px 14px rgba(102, 51, 153, 0.12);
+}
+
+.game-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.game-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- MINI GAME PLAYER SHELL ---------- */
+
+.game-play-view {
+  overflow: hidden;
+  padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  gap: 8px;
+}
+
+.game-play-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.game-play-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 800;
+  font-size: clamp(1rem, 2.6vw, 1.35rem);
+  min-width: 0;
+}
+
+.game-score-pill {
+  background: #ffffff;
+  border: 2px solid #f0ddff;
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow: 0 3px 8px rgba(102, 51, 153, 0.12);
+}
+
+.game-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.game-mode-pills {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mini-pill {
+  appearance: none;
+  border: 2px solid #ffffff;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 3px 8px rgba(102, 51, 153, 0.12);
+  cursor: pointer;
+}
+
+.mini-pill[hidden] {
+  display: none !important;
+}
+
+.mini-pill.active {
+  background: linear-gradient(135deg, #ff6bb5, #9b6dff);
+  color: #ffffff;
+}
+
+.game-overlay-card {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 8px;
+  z-index: 10;
+}
+
+.game-overlay-card[hidden] {
+  display: none !important;
+}
+
+.overlay-emoji {
+  font-size: 3rem;
+}
+
+.game-overlay-card h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.game-overlay-card p {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ---------- GAME 1: RAINBOW BLOCK DROP (KID TETRIS) ---------- */
+
+.blockdrop-layout {
+  width: 100%;
+  height: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.blockdrop-board-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blockdrop-canvas {
+  max-height: 100%;
+  max-width: 100%;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 8 / 14;
+  border-radius: 20px;
+  border: 4px solid #ffffff;
+  box-shadow: 0 12px 28px rgba(102, 51, 153, 0.18);
+  touch-action: none;
+}
+
+.blockdrop-side {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.blockdrop-info-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.next-box {
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #ffffff;
+  border-radius: 18px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(102, 51, 153, 0.1);
+}
+
+.mini-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.next-canvas {
+  width: 72px;
+  height: 48px;
+  display: block;
+}
+
+.speed-toggle {
+  display: flex;
+  gap: 6px;
+}
+
+.blockdrop-controls {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dpad-btn {
+  appearance: none;
+  height: 58px;
+  border-radius: 20px;
+  border: 3px solid #ffffff;
+  background: #ffffff;
+  font-size: 1.7rem;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s ease;
+}
+
+.dpad-btn.rotate-btn {
+  background: linear-gradient(135deg, #ffe5f4, #efe3ff);
+}
+
+.dpad-btn.drop-btn {
+  background: linear-gradient(135deg, #dff5ff, #e6ffef);
+}
+
+.dpad-btn:active {
+  transform: scale(0.92);
+}
+
+@media (min-aspect-ratio: 11 / 10) {
+  .blockdrop-layout {
+    flex-direction: row;
+    gap: 18px;
+  }
+  .blockdrop-board-wrap {
+    flex: 0 1 auto;
+    height: 100%;
+    width: auto;
+  }
+  .blockdrop-side {
+    width: 240px;
+    gap: 14px;
+  }
+  .blockdrop-info-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .next-box {
+    justify-content: center;
+  }
+  .speed-toggle {
+    justify-content: center;
+  }
+  .blockdrop-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dpad-btn {
+    height: 64px;
+  }
+}
+
+/* ---------- GAME 2: UNICORN MEMORY MATCH ---------- */
+
+.memory-layout {
+  width: 100%;
+  height: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.memory-grid {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  perspective: 900px;
+}
+
+.memory-grid[data-pairs="6"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 620px;
+}
+
+.mem-card {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+}
+
+.mem-card-inner {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.36s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.mem-card.flipped .mem-card-inner,
+.mem-card.matched .mem-card-inner {
+  transform: rotateY(180deg);
+}
+
+.mem-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 22px;
+  border: 4px solid #ffffff;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+}
+
+.mem-back {
+  background: linear-gradient(135deg, #ff7cc3, #a875ff);
+  color: #ffffff;
+}
+
+.mem-front {
+  transform: rotateY(180deg);
+}
+
+.mem-card.matched .mem-front {
+  box-shadow: 0 0 0 3px #5be38c, var(--shadow-soft);
+}
+
+@media (max-height: 460px) {
+  .memory-grid {
+    max-width: 440px;
+    gap: 8px;
+  }
+  .memory-grid[data-pairs="6"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 640px;
+  }
+}
+
+/* ---------- GAME 3: RAINBOW BUBBLE POP ---------- */
+
+.canvas-game-wrap {
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  border: 4px solid #ffffff;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  position: relative;
+}
+
+.bubble-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* ---------- GAME 4: MAGIC SHAPE SORTER ---------- */
+
+.sorter-layout {
+  width: 100%;
+  height: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sorter-hint {
+  font-weight: 800;
+  font-size: clamp(0.92rem, 2.4vw, 1.15rem);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.sorter-slots,
+.sorter-tray {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sorter-slot,
+.sorter-token {
+  appearance: none;
+  border: 3px solid #ffffff;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 12px 8px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  touch-action: none;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.sorter-slot svg,
+.sorter-token svg {
+  width: min(86px, 16vw);
+  height: min(86px, 16vw);
+  max-height: 92px;
+}
+
+.sorter-slot.filled {
+  background: #f0fff5;
+  border-color: #5be38c;
+  transform: scale(1.03);
+}
+
+.sorter-token.selected {
+  border-color: #ff5ca8;
+  transform: translateY(-4px) scale(1.05);
+}
+
+.sorter-token.used {
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.token-name {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.sorter-ghost {
+  position: fixed;
+  width: 90px;
+  height: 90px;
+  transform: translate(-50%, -50%) scale(1.1);
+  pointer-events: none;
+  z-index: 250;
+  filter: drop-shadow(0 12px 20px rgba(102, 51, 153, 0.3));
+}
+
+/* ---------- GAME 5: CASTLE PATH MAZE ---------- */
+
+.maze-layout {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.maze-board-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.maze-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  border: 4px solid #ffffff;
+  box-shadow: var(--shadow-soft);
+  touch-action: none;
+  cursor: pointer;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .maze-canvas {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- GAME 6: SPARKLE XYLOPHONE ---------- */
+
+.xylo-layout {
+  width: 100%;
+  height: 100%;
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.xylo-status {
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  color: var(--ink);
+  text-align: center;
+}
+
+.xylo-bars {
+  flex: 1;
+  min-height: 180px;
+  max-height: 390px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(6px, 1.5vw, 14px);
+  padding: 8px 4px;
+}
+
+.xylo-bar {
+  appearance: none;
+  height: var(--bar-height, 100%);
+  border: 4px solid #ffffff;
+  border-radius: 26px;
+  background: var(--bar-color);
+  box-shadow: 0 10px 20px rgba(53, 35, 74, 0.2), inset 0 -8px 0 rgba(0, 0, 0, 0.14), inset 0 6px 10px rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.xylo-bar.active-hit,
+.xylo-bar:active {
+  transform: scale(0.94) translateY(4px);
+  filter: brightness(1.18);
+  box-shadow: 0 0 24px var(--bar-color), 0 4px 10px rgba(53, 35, 74, 0.25);
+}
+
+.xylo-peg {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.xylo-note {
+  font-family: inherit;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
 /* ---------- CLEAN PRINT VIEW (Prints ONLY the coloring page!) ---------- */
 
 @media print {
   body {
     background: #ffffff !important;
   }
+  .hub-view,
   .home-view,
+  .games-home-view,
+  .game-play-view,
   .float-top-left,
   .float-top-right,
   .float-bottom-left,

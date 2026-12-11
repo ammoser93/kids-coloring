@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ff6bb5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Sparkle Color" />
-  <title>Sparkle Color — Kids Coloring Book</title>
+  <meta name="apple-mobile-web-app-title" content="Sparkle Kids" />
+  <title>Sparkle Kids — Coloring &amp; Mini Games</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
@@ -15,28 +15,80 @@
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- HOME / MODE & PAGE PICKER VIEW -->
-    <section id="homeView" class="view home-view active" aria-label="Sparkle Color home">
+    <!-- ==================== 1. MAIN KID LAUNCHER HUB ==================== -->
+    <section id="hubView" class="view hub-view active" aria-label="Sparkle Kids home hub">
       <header class="home-header">
         <div class="brand">
           <img src="./icons/icon.svg" alt="" class="brand-icon" />
           <div>
-            <h1>Sparkle Color</h1>
-            <p class="subtitle">Pick a picture or magic canvas!</p>
+            <h1>Sparkle Kids</h1>
+            <p class="subtitle">Choose your adventure!</p>
           </div>
         </div>
         <div class="header-actions">
-          <button id="profileBtn" class="profile-pill" type="button" aria-label="Switch kid profile" title="Switch kid profile">
-            <span id="profileAvatar" aria-hidden="true">🦄</span>
-            <span id="profileName">Unicorn</span>
+          <button class="profile-pill profile-trigger" type="button" aria-label="Switch kid profile" title="Switch kid profile">
+            <span class="profile-avatar-text" aria-hidden="true">🦄</span>
+            <span class="profile-name-text">Unicorn</span>
           </button>
-          <button id="homeSoundBtn" class="icon-btn sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+          <button class="icon-btn sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
             <span class="sound-icon" aria-hidden="true">🔊</span>
           </button>
         </div>
       </header>
 
-      <!-- Cheerful Mode Tabs -->
+      <div class="scroll-body">
+        <main class="hub-grid" aria-label="Sub apps">
+          <button id="launchColoringBtn" class="hub-app-card hub-card-coloring" type="button">
+            <div class="hub-card-badge" aria-hidden="true">🦄🎨</div>
+            <div class="hub-card-text">
+              <h2>Coloring Book</h2>
+              <p>Unicorns, princesses, glitter, neon glow &amp; stickers!</p>
+            </div>
+          </button>
+
+          <button id="launchGamesBtn" class="hub-app-card hub-card-games" type="button">
+            <div class="hub-card-badge" aria-hidden="true">🧱🎮</div>
+            <div class="hub-card-text">
+              <h2>Mini Games</h2>
+              <p>Rainbow Block Drop, Memory, Bubbles, Shapes, Maze &amp; Music!</p>
+            </div>
+          </button>
+        </main>
+
+        <footer class="home-footer" aria-label="App version and updates">
+          <span id="versionFooter" class="version-text"></span>
+          <button id="refreshAppBtn" class="update-btn" type="button" title="Pull latest version">
+            <span aria-hidden="true">↻</span>
+            <span id="refreshBtnLabel">Update</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== 2. COLORING SUB-APP HOME ==================== -->
+    <section id="homeView" class="view home-view" aria-label="Coloring Book pages" hidden>
+      <header class="home-header">
+        <div class="brand">
+          <button id="coloringToHubBtn" class="icon-btn home-btn" type="button" aria-label="Back to Main Hub" title="Main Hub">
+            <span aria-hidden="true">🏠</span>
+          </button>
+          <div>
+            <h1>Coloring Book</h1>
+            <p class="subtitle">Pick a picture or magic canvas!</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="profile-pill profile-trigger" type="button" aria-label="Switch kid profile" title="Switch kid profile">
+            <span class="profile-avatar-text" aria-hidden="true">🦄</span>
+            <span class="profile-name-text">Unicorn</span>
+          </button>
+          <button class="icon-btn sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sticky Mode Tabs (never collapses when page grid scrolls!) -->
       <nav class="mode-tabs" role="tablist" aria-label="Coloring modes">
         <button class="mode-tab active" type="button" role="tab" data-tab="coloring" aria-selected="true">
           <span aria-hidden="true">🎨</span><span>Coloring</span>
@@ -52,21 +104,14 @@
         </button>
       </nav>
 
-      <!-- Dynamic Grid (Coloring pages / Color by Number / Glow & Draw / Saved Gallery) -->
-      <main class="page-grid" id="pageGrid" role="list"></main>
-
-      <footer class="home-footer" aria-label="App version and updates">
-        <span id="versionFooter" class="version-text"></span>
-        <button id="refreshAppBtn" class="update-btn" type="button" title="Pull latest version">
-          <span aria-hidden="true">↻</span>
-          <span id="refreshBtnLabel">Update</span>
-        </button>
-      </footer>
+      <!-- Scrollable Grid Container -->
+      <div class="scroll-body">
+        <main class="page-grid" id="pageGrid" role="list"></main>
+      </div>
     </section>
 
-    <!-- FULL-SCREEN COLORING STUDIO VIEW -->
+    <!-- ==================== 3. FULL-SCREEN COLORING STUDIO ==================== -->
     <section id="studioView" class="view studio-view" aria-label="Coloring studio" hidden>
-      <!-- Edge-to-edge canvas stage -->
       <main class="canvas-stage" aria-label="Coloring area">
         <div class="canvas-frame" id="canvasFrame">
           <canvas id="paintCanvas" width="1000" height="800" aria-label="Coloring canvas"></canvas>
@@ -76,10 +121,10 @@
         </div>
       </main>
 
-      <!-- Floating Top-Left: Home -->
+      <!-- Floating Top-Left: Back to Coloring Pages -->
       <div class="float-top-left">
         <button id="backBtn" class="icon-btn home-btn" type="button" aria-label="Back to pictures" title="Pictures">
-          <span aria-hidden="true">🏠</span>
+          <span aria-hidden="true">🎨</span>
         </button>
       </div>
 
@@ -123,7 +168,7 @@
         </button>
       </div>
 
-      <!-- Floating Bottom-Left: Clickable Tools & Stickers Menu Button -->
+      <!-- Floating Bottom-Left: Clickable Tools & Stickers Menu -->
       <div class="float-bottom-left" id="toolFabWrap">
         <button
           id="toolMenuBtn"
@@ -148,7 +193,6 @@
 
         <div class="tool-grid" id="toolGrid"></div>
 
-        <!-- Brush / Sticker Size Selector -->
         <div class="tool-subrow" id="sizeRow">
           <span class="subrow-label">Size</span>
           <div class="size-pills" id="sizePills">
@@ -158,7 +202,6 @@
           </div>
         </div>
 
-        <!-- Stay Inside the Lines Toggle (Coloring mode only) -->
         <div class="tool-subrow" id="stayLinesRow">
           <label class="toggle-row" for="stayLinesCheckbox">
             <span>🛡️ Stay Inside Lines</span>
@@ -167,7 +210,6 @@
           </label>
         </div>
 
-        <!-- Glow Symmetry Mode (Glow mode only) -->
         <div class="tool-subrow" id="symmetryRow" hidden>
           <span class="subrow-label">Magic Mirror</span>
           <div class="sym-pills" id="symmetryPills">
@@ -177,13 +219,12 @@
           </div>
         </div>
 
-        <!-- Sticker Picker Grid (shown when Sticker tool is active) -->
         <div class="sticker-section" id="stickerSection" hidden>
           <div class="sticker-grid" id="stickerGrid"></div>
         </div>
       </div>
 
-      <!-- Floating Bottom-Right: Clickable Color Menu Button -->
+      <!-- Floating Bottom-Right: Clickable Color Menu -->
       <div class="float-bottom-right" id="colorFabWrap">
         <button
           id="colorMenuBtn"
@@ -215,14 +256,64 @@
         <div class="palette-grid" id="paletteContainer" role="radiogroup" aria-label="Colors"></div>
       </div>
 
-      <!-- Floating Bottom Center: Numbered Color Bar (Color-by-Number mode only) -->
+      <!-- Floating Bottom Center: Numbered Color Bar (Color-by-Number mode) -->
       <div id="cbnBar" class="cbn-bar" hidden role="radiogroup" aria-label="Pick a number color"></div>
 
-      <!-- Invisible click-away scrim when any floating menu is open -->
       <div id="popoverScrim" class="popover-scrim" hidden></div>
     </section>
 
-    <!-- CLEAR CONFIRMATION MODAL -->
+    <!-- ==================== 4. MINI GAMES SUB-APP HOME ==================== -->
+    <section id="gamesHomeView" class="view games-home-view" aria-label="Mini Games" hidden>
+      <header class="home-header">
+        <div class="brand">
+          <button id="gamesToHubBtn" class="icon-btn home-btn" type="button" aria-label="Back to Main Hub" title="Main Hub">
+            <span aria-hidden="true">🏠</span>
+          </button>
+          <div>
+            <h1>Mini Games</h1>
+            <p class="subtitle">Tap a game to play!</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="profile-pill profile-trigger" type="button" aria-label="Switch kid profile" title="Switch kid profile">
+            <span class="profile-avatar-text" aria-hidden="true">🦄</span>
+            <span class="profile-name-text">Unicorn</span>
+          </button>
+          <button class="icon-btn sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="scroll-body">
+        <main class="games-grid" id="gamesGrid" role="list"></main>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MINI GAME PLAYER STAGE ==================== -->
+    <section id="gamePlayView" class="view game-play-view" aria-label="Playing mini game" hidden>
+      <header class="game-play-bar">
+        <button id="gameBackBtn" class="icon-btn home-btn" type="button" aria-label="Back to Mini Games" title="All Games">
+          <span aria-hidden="true">🎮</span>
+        </button>
+        <div class="game-play-heading">
+          <span id="activeGameTitle">Rainbow Block Drop</span>
+          <span id="activeGameScore" class="game-score-pill">⭐ 0</span>
+        </div>
+        <div class="header-actions">
+          <button id="gameRestartBtn" class="icon-btn" type="button" aria-label="Restart game" title="Play Again">
+            <span aria-hidden="true">🔄</span>
+          </button>
+          <button class="icon-btn sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="gameStage" class="game-stage"></main>
+    </section>
+
+    <!-- ==================== SHARED MODALS ==================== -->
     <div id="clearModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
       <div class="modal-card">
         <div class="modal-emoji" aria-hidden="true">🌈✨</div>
@@ -234,10 +325,9 @@
       </div>
     </div>
 
-    <!-- KID PROFILES MODAL -->
     <div id="profileModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
       <div class="modal-card profile-modal-card">
-        <h2 id="profileModalTitle">Who is Coloring? 🎨</h2>
+        <h2 id="profileModalTitle">Who is Playing? ✨</h2>
         <div class="profile-list" id="profileList"></div>
 
         <form id="addProfileForm" class="add-profile-form">
@@ -254,7 +344,6 @@
       </div>
     </div>
 
-    <!-- ARTWORK LIGHTBOX MODAL (for viewing/downloading/deleting saved art) -->
     <div id="artModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="artModalTitle">
       <div class="modal-card art-modal-card">
         <h2 id="artModalTitle">My Painting</h2>

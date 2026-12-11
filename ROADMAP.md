@@ -1,8 +1,8 @@
-# Sparkle Color — Feature Roadmap
+# Sparkle Kids — Feature Roadmap
 
-A kid-safe, ad-free, offline-ready creative PWA designed for kids up to age 6, featuring unicorns, princesses, castles, fairies, and magical worlds.
+A kid-safe, ad-free, offline-ready creative & play PWA designed for kids up to age 6, featuring unicorns, princesses, castles, fairies, and gentle mini-games.
 
-## Coloring Sub-App (Complete!)
+## Main Hub & Coloring Sub-App
 
 - [x] **1. Core PWA & Tap-to-Fill Coloring Book**
   - Installable offline-first PWA (`manifest.webmanifest` + Network-First Service Worker)
@@ -39,19 +39,15 @@ A kid-safe, ad-free, offline-ready creative PWA designed for kids up to age 6, f
   - Automatic work-in-progress saving per page and per child
   - Icon-based kid profiles with customizable names & avatars
 
----
+- [x] **9. Main Kid Launcher / Home Hub**
+  - Cheerful top-level launcher screen where kids pick between sub-apps (**Coloring Book 🎨** and **Mini Games 🎮**)
+  - Shared Kid Profiles, consistent Back-to-Hub navigation, and fixed sticky top tabs so navigation never collapses on scroll
 
-## Upcoming Sub-Apps & Platform Features (Planned — Not Started Yet)
-
-- [ ] **9. Main Kid Launcher / Home Hub**
-  - Friendly top-level home screen where kids pick which "sub-app" they want to play (**Coloring Book 🎨**, **Mini Games 🎮**, and room for future sub-apps like Music/Puzzles)
-  - Big visual sub-app cards with a consistent kid-safe **Back to Hub** button and shared Kid Profiles across all sub-apps
-
-- [ ] **10. Mini Games Sub-App**
-  - A gentle, ad-free collection of touch-friendly mini-games tailored for ages 3–6:
-    - **Rainbow Block Drop (Kid-Friendly Tetris):** Slow, stress-free falling colorful blocks with big Left / Right / Rotate / Drop controls, sparkling row clears, and cheerful encouragement instead of harsh game-overs
-    - **Unicorn Memory Match:** Flip cute themed cards (unicorns, crowns, castles, stars) with easy (2×3) and medium (3×4) boards
-    - **Rainbow Bubble Pop:** Tap floating sparkles and bubbles with optional color/number callouts
-    - **Magic Shape Sorter:** Drag and snap glowing shapes onto matching castle/crown silhouettes
-    - **Castle Path Maze:** Trace a finger path to help a unicorn or princess reach her castle
-    - **Sparkle Xylophone / Follow-the-Notes:** Free-play musical rainbow keys plus a gentle Simon-Says memory melody mode
+- [x] **10. Mini Games Sub-App**
+  - Six ad-free, touch-friendly mini-games designed for ages 3–6:
+    - **Rainbow Block Drop:** Kid-friendly Tetris with gentle speed, ghost block preview, big touch controls, sparkling row clears, and zero-stress replay
+    - **Unicorn Memory Match:** Flip themed cards with Easy (2×3) and Big Kid (3×4) boards
+    - **Rainbow Bubble Pop:** Tap floating rainbow & golden star bubbles on a dreamy sky canvas
+    - **Magic Shape Sorter:** Drag (or tap) glowing shapes to snap into matching silhouettes
+    - **Castle Path Maze:** Finger-trace a path to guide the unicorn to the princess castle (Easy 5×5 & Big Kid 7×7)
+    - **Sparkle Xylophone:** Free-play 8-bar rainbow xylophone + gentle Follow-Me memory melody game

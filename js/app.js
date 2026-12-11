@@ -5,6 +5,7 @@ import { ColoringEngine } from './canvasEngine.js';
 import { sound } from './sound.js';
 import { BUILD_INFO } from './version.js';
 import { launchConfetti, showToast } from './celebration.js';
+import { MINI_GAMES } from './games/index.js';
 import {
   PROFILE_AVATARS,
   getProfiles,
@@ -20,14 +21,30 @@ import {
 } from './storage.js';
 
 // --- DOM References ---
+const hubView = document.getElementById('hubView');
 const homeView = document.getElementById('homeView');
 const studioView = document.getElementById('studioView');
+const gamesHomeView = document.getElementById('gamesHomeView');
+const gamePlayView = document.getElementById('gamePlayView');
+
+const launchColoringBtn = document.getElementById('launchColoringBtn');
+const launchGamesBtn = document.getElementById('launchGamesBtn');
+const coloringToHubBtn = document.getElementById('coloringToHubBtn');
+const gamesToHubBtn = document.getElementById('gamesToHubBtn');
+
+const gamesGrid = document.getElementById('gamesGrid');
+const gameBackBtn = document.getElementById('gameBackBtn');
+const gameRestartBtn = document.getElementById('gameRestartBtn');
+const activeGameTitle = document.getElementById('activeGameTitle');
+const activeGameScore = document.getElementById('activeGameScore');
+const gameStage = document.getElementById('gameStage');
+
 const pageGrid = document.getElementById('pageGrid');
 const modeTabs = document.querySelectorAll('.mode-tab');
 
-const profileBtn = document.getElementById('profileBtn');
-const profileAvatar = document.getElementById('profileAvatar');
-const profileName = document.getElementById('profileName');
+const profileTriggers = document.querySelectorAll('.profile-trigger');
+const profileAvatarEls = document.querySelectorAll('.profile-avatar-text');
+const profileNameEls = document.querySelectorAll('.profile-name-text');
 
 const paintCanvas = document.getElementById('paintCanvas');
 const lineCanvas = document.getElementById('lineCanvas');
@@ -136,6 +153,94 @@ let selectedNewAvatar = PROFILE_AVATARS[0];
 let viewingArtwork = null;
 let fillPitchCounter = 0;
 let autoSaveTimer = null;
+let activeGameInstance = null;
+
+// --- View Router (Hub <-> Coloring <-> Studio <-> Mini Games <-> Game Player) ---
+const ALL_VIEWS = [hubView, homeView, studioView, gamesHomeView, gamePlayView];
+
+function showView(target) {
+  if (target !== studioView) {
+    closePopovers();
+    flushAutoSave();
+    studioView.classList.remove('glow-mode');
+  }
+  if (target !== gamePlayView && activeGameInstance) {
+    activeGameInstance.destroy();
+    activeGameInstance = null;
+    gameStage.innerHTML = '';
+  }
+  ALL_VIEWS.forEach((v) => {
+    v.hidden = v !== target;
+  });
+}
+
+launchColoringBtn.addEventListener('click', () => {
+  sound.playSparkle();
+  showView(homeView);
+  renderHomeContent();
+});
+
+launchGamesBtn.addEventListener('click', () => {
+  sound.playSparkle();
+  showView(gamesHomeView);
+});
+
+coloringToHubBtn.addEventListener('click', () => {
+  sound.playPick(1);
+  showView(hubView);
+});
+
+gamesToHubBtn.addEventListener('click', () => {
+  sound.playPick(1);
+  showView(hubView);
+});
+
+// --- Mini Games Sub-App ---
+function renderGamesGrid() {
+  gamesGrid.innerHTML = '';
+  MINI_GAMES.forEach((game) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'game-card';
+    card.style.background = game.bg;
+    card.style.setProperty('--card-accent', game.accent);
+    card.setAttribute('role', 'listitem');
+    card.innerHTML = `
+      <div class="game-card-icon" aria-hidden="true">${game.emoji}</div>
+      <h3>${game.title}</h3>
+      <p>${game.subtitle}</p>
+    `;
+    card.addEventListener('click', () => openMiniGame(game));
+    gamesGrid.appendChild(card);
+  });
+}
+
+function openMiniGame(game) {
+  showView(gamePlayView);
+  activeGameTitle.textContent = `${game.emoji} ${game.title}`;
+  activeGameScore.textContent = '⭐ 0';
+  tryLockLandscape();
+  sound.playSparkle();
+
+  gameStage.innerHTML = '';
+  activeGameInstance = game.mount(gameStage, {
+    sound,
+    onScoreChange: (label) => {
+      activeGameScore.textContent = label;
+    }
+  });
+}
+
+gameBackBtn.addEventListener('click', () => {
+  sound.playPick(2);
+  showView(gamesHomeView);
+});
+
+gameRestartBtn.addEventListener('click', () => {
+  if (activeGameInstance && typeof activeGameInstance.restart === 'function') {
+    activeGameInstance.restart();
+  }
+});
 
 // --- Service Worker Registration (Offline PWA + Auto-Update) ---
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
@@ -248,8 +353,8 @@ soundBtns.forEach((btn) => {
 // --- Multi-Kid Profiles ---
 function syncProfileHeader() {
   const profile = getActiveProfile();
-  profileAvatar.textContent = profile.avatar;
-  profileName.textContent = profile.name;
+  profileAvatarEls.forEach((el) => { el.textContent = profile.avatar; });
+  profileNameEls.forEach((el) => { el.textContent = profile.name; });
 }
 
 function renderProfileModal() {
@@ -290,10 +395,12 @@ function renderProfileModal() {
   });
 }
 
-profileBtn.addEventListener('click', () => {
-  renderProfileModal();
-  profileModal.hidden = false;
-  sound.playPick(2);
+profileTriggers.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    renderProfileModal();
+    profileModal.hidden = false;
+    sound.playPick(2);
+  });
 });
 
 closeProfileModalBtn.addEventListener('click', () => {
@@ -715,9 +822,7 @@ function pulseCbnHint(expectedNum) {
 
 // --- Open Studio Modes ---
 function enterStudioUI(mode) {
-  closePopovers();
-  homeView.hidden = true;
-  studioView.hidden = false;
+  showView(studioView);
   studioView.classList.toggle('glow-mode', mode === 'glow');
 
   const isCbn = mode === 'colorByNumber';
@@ -762,17 +867,13 @@ async function openBlankStudio(mode, id, title, emoji) {
   await engine.loadBlankCanvas(mode, draft);
 }
 
-function showHome() {
-  closePopovers();
-  flushAutoSave();
-  studioView.hidden = true;
-  studioView.classList.remove('glow-mode');
-  homeView.hidden = false;
+function showColoringHome() {
+  showView(homeView);
   sound.playPick(2);
   if (activeHomeTab === 'gallery') renderHomeContent();
 }
 
-backBtn.addEventListener('click', showHome);
+backBtn.addEventListener('click', showColoringHome);
 
 // --- Auto-Save Drafts per Kid Profile ---
 function scheduleAutoSave() {
@@ -978,3 +1079,5 @@ syncSoundUI();
 syncFullscreenUI();
 renderStickerGrid();
 renderHomeContent();
+renderGamesGrid();
+showView(hubView);
