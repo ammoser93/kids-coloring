@@ -6,7 +6,6 @@ import { sound } from './sound.js';
 const homeView = document.getElementById('homeView');
 const studioView = document.getElementById('studioView');
 const pageGrid = document.getElementById('pageGrid');
-const currentPageTitle = document.getElementById('currentPageTitle');
 
 const paintCanvas = document.getElementById('paintCanvas');
 const lineCanvas = document.getElementById('lineCanvas');
@@ -15,6 +14,7 @@ const fxLayer = document.getElementById('fxLayer');
 
 const paletteContainer = document.getElementById('paletteContainer');
 const activeColorSwatch = document.getElementById('activeColorSwatch');
+const activeColorName = document.getElementById('activeColorName');
 
 const backBtn = document.getElementById('backBtn');
 const undoBtn = document.getElementById('undoBtn');
@@ -22,13 +22,23 @@ const redoBtn = document.getElementById('redoBtn');
 const clearBtn = document.getElementById('clearBtn');
 const soundBtns = document.querySelectorAll('.sound-btn');
 
+const colorMenuBtn = document.getElementById('colorMenuBtn');
+const colorPopover = document.getElementById('colorPopover');
+const closeColorBtn = document.getElementById('closeColorBtn');
+
+const optionsMenuBtn = document.getElementById('optionsMenuBtn');
+const optionsPopover = document.getElementById('optionsPopover');
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+const fullscreenLabel = document.getElementById('fullscreenLabel');
+const popoverScrim = document.getElementById('popoverScrim');
+
 const clearModal = document.getElementById('clearModal');
 const cancelClearBtn = document.getElementById('cancelClearBtn');
 const confirmClearBtn = document.getElementById('confirmClearBtn');
 
 const engine = new ColoringEngine(paintCanvas, lineCanvas);
 
-let activeColor = PALETTE[0].hex;
+let activeColor = PALETTE[0];
 let fillPitchCounter = 0;
 
 // --- Service Worker Registration (Offline PWA) ---
@@ -38,12 +48,84 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
 }
 
+// --- Best-effort Landscape Lock + Fullscreen (works on Android Chrome / installed Android PWA) ---
+function tryLockLandscape() {
+  if (screen.orientation && typeof screen.orientation.lock === 'function') {
+    screen.orientation.lock('landscape').catch(() => {});
+  }
+}
+
+const canFullscreen = Boolean(document.documentElement.requestFullscreen);
+if (canFullscreen) {
+  fullscreenBtn.hidden = false;
+}
+
+function syncFullscreenUI() {
+  if (!canFullscreen) return;
+  fullscreenLabel.textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
+}
+
+fullscreenBtn.addEventListener('click', async () => {
+  closePopovers();
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+      tryLockLandscape();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch {
+    // Ignore on browsers that disallow programmatic fullscreen
+  }
+  syncFullscreenUI();
+});
+
+document.addEventListener('fullscreenchange', syncFullscreenUI);
+
+// --- Floating Clickable Menus (Colors & Options) ---
+function closePopovers() {
+  colorPopover.hidden = true;
+  optionsPopover.hidden = true;
+  popoverScrim.hidden = true;
+  colorMenuBtn.setAttribute('aria-expanded', 'false');
+  optionsMenuBtn.setAttribute('aria-expanded', 'false');
+}
+
+function toggleColorMenu() {
+  const willOpen = colorPopover.hidden;
+  closePopovers();
+  if (willOpen) {
+    colorPopover.hidden = false;
+    popoverScrim.hidden = false;
+    colorMenuBtn.setAttribute('aria-expanded', 'true');
+    sound.playPick(2);
+  }
+}
+
+function toggleOptionsMenu() {
+  const willOpen = optionsPopover.hidden;
+  closePopovers();
+  if (willOpen) {
+    optionsPopover.hidden = false;
+    popoverScrim.hidden = false;
+    optionsMenuBtn.setAttribute('aria-expanded', 'true');
+    sound.playPick(1);
+  }
+}
+
+colorMenuBtn.addEventListener('click', toggleColorMenu);
+closeColorBtn.addEventListener('click', closePopovers);
+optionsMenuBtn.addEventListener('click', toggleOptionsMenu);
+popoverScrim.addEventListener('click', closePopovers);
+
 // --- Sound Toggle UI ---
 function syncSoundUI() {
   const icon = sound.muted ? '🔇' : '🔊';
   soundBtns.forEach((btn) => {
     const span = btn.querySelector('.sound-icon');
     if (span) span.textContent = icon;
+    const label = btn.querySelector('.sound-label');
+    if (label) label.textContent = sound.muted ? 'Sound Off' : 'Sound On';
     btn.setAttribute('aria-pressed', String(sound.muted));
   });
 }
@@ -76,7 +158,7 @@ function renderPageGrid() {
   });
 }
 
-// --- Build Color Palette ---
+// --- Build Clickable Color Palette Grid ---
 function renderPalette() {
   paletteContainer.innerHTML = '';
   PALETTE.forEach((swatch, index) => {
@@ -89,14 +171,11 @@ function renderPalette() {
     btn.title = swatch.name;
     if (swatch.light) btn.dataset.light = 'true';
 
-    const isSelected = swatch.hex === activeColor;
-    btn.classList.toggle('selected', isSelected);
-    btn.setAttribute('aria-checked', String(isSelected));
-
     btn.addEventListener('click', () => {
-      activeColor = swatch.hex;
+      activeColor = swatch;
       updateSelectedColorUI();
       sound.playPick(index);
+      closePopovers();
     });
 
     paletteContainer.appendChild(btn);
@@ -105,10 +184,12 @@ function renderPalette() {
 }
 
 function updateSelectedColorUI() {
-  activeColorSwatch.style.background = activeColor;
+  activeColorSwatch.style.background = activeColor.hex;
+  activeColorName.textContent = activeColor.name;
+
   const buttons = paletteContainer.querySelectorAll('.color-btn');
   buttons.forEach((btn, i) => {
-    const selected = PALETTE[i].hex === activeColor;
+    const selected = PALETTE[i].hex === activeColor.hex;
     btn.classList.toggle('selected', selected);
     btn.setAttribute('aria-checked', String(selected));
   });
@@ -116,14 +197,16 @@ function updateSelectedColorUI() {
 
 // --- Navigation between Home and Studio ---
 async function openPage(page) {
-  currentPageTitle.textContent = `${page.emoji} ${page.title}`;
+  closePopovers();
   homeView.hidden = true;
   studioView.hidden = false;
+  tryLockLandscape();
   sound.playSparkle();
   await engine.loadSvgPage(page.svg);
 }
 
 function showHome() {
+  closePopovers();
   studioView.hidden = true;
   homeView.hidden = false;
   sound.playPick(2);
@@ -134,18 +217,21 @@ backBtn.addEventListener('click', showHome);
 // --- Undo / Redo / Clear ---
 engine.onHistoryChange = ({ canUndo, canRedo }) => {
   undoBtn.disabled = !canUndo;
-  redoBtn.disabled = !canRedo;
+  redoBtn.hidden = !canRedo;
 };
 
 undoBtn.addEventListener('click', () => {
+  closePopovers();
   if (engine.undo()) sound.playUndo();
 });
 
 redoBtn.addEventListener('click', () => {
+  closePopovers();
   if (engine.redo()) sound.playPick(4);
 });
 
 clearBtn.addEventListener('click', () => {
+  closePopovers();
   clearModal.hidden = false;
   sound.playPick(1);
 });
@@ -190,15 +276,17 @@ function spawnSparkles(clientX, clientY, colorHex) {
 
 paintCanvas.addEventListener('pointerdown', (e) => {
   e.preventDefault();
+  closePopovers();
   const pt = engine.clientToCanvas(e.clientX, e.clientY);
-  const filled = engine.fillAt(pt.x, pt.y, activeColor);
+  const filled = engine.fillAt(pt.x, pt.y, activeColor.hex);
   if (filled) {
     sound.playFill(fillPitchCounter++);
-    spawnSparkles(e.clientX, e.clientY, activeColor);
+    spawnSparkles(e.clientX, e.clientY, activeColor.hex);
   }
 });
 
 // --- Boot ---
 syncSoundUI();
+syncFullscreenUI();
 renderPageGrid();
 renderPalette();
