@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff6bb5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sparkle Color" />
+  <title>Sparkle Color — Kids Coloring Book</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- HOME / PAGE PICKER VIEW -->
+    <section id="homeView" class="view home-view active" aria-label="Choose a coloring page">
+      <header class="home-header">
+        <div class="brand">
+          <img src="./icons/icon.svg" alt="" class="brand-icon" />
+          <div>
+            <h1>Sparkle Color</h1>
+            <p class="subtitle">Tap a picture to start coloring!</p>
+          </div>
+        </div>
+        <button id="homeSoundBtn" class="icon-btn sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+          <span class="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+      </header>
+
+      <main class="page-grid" id="pageGrid" role="list">
+        <!-- Populated dynamically from pages.js -->
+      </main>
+    </section>
+
+    <!-- COLORING WORKSPACE VIEW -->
+    <section id="studioView" class="view studio-view" aria-label="Coloring studio" hidden>
+      <header class="studio-toolbar">
+        <div class="toolbar-group">
+          <button id="backBtn" class="pill-btn home-btn" type="button" aria-label="Back to pictures" title="Pictures">
+            <span aria-hidden="true">🏠</span>
+            <span class="btn-label">Pictures</span>
+          </button>
+        </div>
+
+        <div class="toolbar-title" id="currentPageTitle">Magic Unicorn</div>
+
+        <div class="toolbar-group">
+          <button id="undoBtn" class="icon-btn" type="button" aria-label="Undo" title="Undo" disabled>
+            <span aria-hidden="true">↩️</span>
+          </button>
+          <button id="redoBtn" class="icon-btn" type="button" aria-label="Redo" title="Redo" disabled>
+            <span aria-hidden="true">↪️</span>
+          </button>
+          <button id="clearBtn" class="icon-btn danger-soft" type="button" aria-label="Start over" title="Start over">
+            <span aria-hidden="true">✨</span>
+          </button>
+          <button id="studioSoundBtn" class="icon-btn sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="studio-body">
+        <main class="canvas-stage">
+          <div class="canvas-frame" id="canvasFrame">
+            <canvas id="paintCanvas" width="1000" height="800" aria-label="Coloring canvas"></canvas>
+            <canvas id="lineCanvas" width="1000" height="800" aria-hidden="true"></canvas>
+            <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+          </div>
+        </main>
+
+        <aside class="palette-dock" aria-label="Color palette">
+          <div class="active-tool-badge" aria-label="Paint bucket tool">
+            <span class="tool-swatch" id="activeColorSwatch"></span>
+            <span class="tool-emoji" aria-hidden="true">🪣</span>
+          </div>
+          <div class="palette-scroll" id="paletteContainer" role="radiogroup" aria-label="Pick a color">
+            <!-- Populated dynamically from palette.js -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KID-FRIENDLY CLEAR CONFIRMATION MODAL -->
+    <div id="clearModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+      <div class="modal-card">
+        <div class="modal-emoji" aria-hidden="true">🌈✨</div>
+        <h2 id="clearModalTitle">Start this picture fresh?</h2>
+        <div class="modal-actions">
+          <button id="cancelClearBtn" class="pill-btn secondary-btn" type="button">Keep Coloring</button>
+          <button id="confirmClearBtn" class="pill-btn primary-btn" type="button">Yes, Fresh Page!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

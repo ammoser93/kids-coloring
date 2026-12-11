@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8ad4"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#60c5ff"/>
+    </linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff07c"/>
+      <stop offset="100%" stop-color="#ffae34"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Rainbow arc -->
+  <path d="M 86 356 A 170 170 0 0 1 426 356" fill="none" stroke="#ff5c8a" stroke-width="34" stroke-linecap="round"/>
+  <path d="M 118 356 A 138 138 0 0 1 394 356" fill="none" stroke="#ffcb47" stroke-width="34" stroke-linecap="round"/>
+  <path d="M 150 356 A 106 106 0 0 1 362 356" fill="none" stroke="#5be38c" stroke-width="34" stroke-linecap="round"/>
+  <path d="M 182 356 A 74 74 0 0 1 330 356" fill="none" stroke="#53b8ff" stroke-width="34" stroke-linecap="round"/>
+  <!-- Cute paint palette / cloud base -->
+  <ellipse cx="146" cy="368" rx="68" ry="48" fill="#ffffff"/>
+  <ellipse cx="256" cy="376" rx="88" ry="52" fill="#ffffff"/>
+  <ellipse cx="366" cy="368" rx="68" ry="48" fill="#ffffff"/>
+  <!-- Golden unicorn horn / magic star -->
+  <polygon points="256,74 226,204 286,204" fill="url(#horn)" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Sparkles -->
+  <path d="M 118 122 L 128 148 L 154 158 L 128 168 L 118 194 L 108 168 L 82 158 L 108 148 Z" fill="#fff7a8"/>
+  <path d="M 398 106 L 406 126 L 426 134 L 406 142 L 398 162 L 390 142 L 370 134 L 390 126 Z" fill="#fff7a8"/>
+  <!-- Color dots on cloud -->
+  <circle cx="176" cy="372" r="22" fill="#ff5c8a"/>
+  <circle cx="230" cy="382" r="22" fill="#ffcb47"/>
+  <circle cx="284" cy="382" r="22" fill="#5be38c"/>
+  <circle cx="338" cy="372" r="22" fill="#a855f7"/>
+</svg>
