@@ -156,8 +156,97 @@ let viewingArtwork = null;
 let fillPitchCounter = 0;
 let autoSaveTimer = null;
 let activeGameInstance = null;
+let activeGameId = null;
 let activeGameCategory = 'all';
 let activeGameLoadToken = 0;
+
+// --- Persist & Restore Active Route (survives iOS/Android background PWA eviction!) ---
+const ROUTE_KEY = 'sparkle-last-route-v1';
+
+function saveRouteState(viewName) {
+  try {
+    const payload = {
+      view: viewName,
+      tab: activeHomeTab,
+      gameCat: activeGameCategory,
+      gameId: viewName === 'gamePlay' ? activeGameId : null,
+      session: viewName === 'studio' && activeSession
+        ? { mode: activeSession.mode, id: activeSession.id, title: activeSession.title, emoji: activeSession.emoji }
+        : null,
+      savedAt: Date.now()
+    };
+    localStorage.setItem(ROUTE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+async function restoreLastRoute() {
+  try {
+    const raw = localStorage.getItem(ROUTE_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    // Only restore recent sessions (within 30 minutes)
+    if (!saved || Date.now() - (saved.savedAt || 0) > 30 * 60 * 1000) return false;
+
+    if (saved.tab) {
+      activeHomeTab = saved.tab;
+      modeTabs.forEach((t) => {
+        const isAct = t.dataset.tab === activeHomeTab;
+        t.classList.toggle('active', isAct);
+        t.setAttribute('aria-selected', String(isAct));
+      });
+    }
+    if (saved.gameCat) {
+      activeGameCategory = saved.gameCat;
+      renderGameCategoryTabs();
+      renderGamesGrid();
+    }
+
+    if (saved.view === 'coloringHome') {
+      showView(homeView);
+      renderHomeContent();
+      return true;
+    }
+    if (saved.view === 'gamesHome') {
+      showView(gamesHomeView);
+      return true;
+    }
+    if (saved.view === 'gamePlay' && saved.gameId) {
+      const game = MINI_GAMES.find((g) => g.id === saved.gameId);
+      if (game) {
+        openMiniGame(game);
+        return true;
+      }
+    }
+    if (saved.view === 'studio' && saved.session) {
+      const s = saved.session;
+      if (s.mode === 'coloring') {
+        const page = COLORING_PAGES.find((p) => p.id === s.id);
+        if (page) { await openColoringPage(page); return true; }
+      } else if (s.mode === 'colorByNumber') {
+        const page = COLOR_BY_NUMBER_PAGES.find((p) => p.id === s.id);
+        if (page) { await openColorByNumberPage(page); return true; }
+      } else if (s.mode === 'glow' || s.mode === 'blank') {
+        await openBlankStudio(s.mode, s.id, s.title, s.emoji);
+        return true;
+      }
+    }
+  } catch {
+    // Ignore invalid saved route
+  }
+  return false;
+}
+
+// Immediately flush coloring draft before iOS/Android suspends or evicts the PWA
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    flushAutoSave();
+  } else {
+    syncViewportHeight();
+  }
+});
+window.addEventListener('pagehide', flushAutoSave);
 
 // --- View Router (Hub <-> Coloring <-> Studio <-> Mini Games <-> Game Player) ---
 const ALL_VIEWS = [hubView, homeView, studioView, gamesHomeView, gamePlayView];
@@ -171,11 +260,17 @@ function showView(target) {
   if (target !== gamePlayView && activeGameInstance) {
     activeGameInstance.destroy();
     activeGameInstance = null;
+    activeGameId = null;
     gameStage.innerHTML = '';
   }
   ALL_VIEWS.forEach((v) => {
     v.hidden = v !== target;
   });
+
+  if (target === hubView) saveRouteState('hub');
+  else if (target === homeView) saveRouteState('coloringHome');
+  else if (target === gamesHomeView) saveRouteState('gamesHome');
+  syncViewportHeight();
 }
 
 launchColoringBtn.addEventListener('click', () => {
@@ -244,7 +339,9 @@ function renderGamesGrid() {
 
 async function openMiniGame(game) {
   const token = ++activeGameLoadToken;
+  activeGameId = game.id;
   showView(gamePlayView);
+  saveRouteState('gamePlay');
   activeGameTitle.textContent = `${game.emoji} ${game.title}`;
   activeGameScore.textContent = '⭐ 0';
   tryLockLandscape();
@@ -279,18 +376,45 @@ gameRestartBtn.addEventListener('click', () => {
   }
 });
 
-// --- Service Worker Registration (Offline PWA + Auto-Update) ---
+// --- Viewport Height Sync (fixes cold-launch / orientation off-screen buttons on iOS & Android PWAs) ---
+function syncViewportHeight() {
+  const vv = window.visualViewport;
+  const h = vv ? vv.height : window.innerHeight;
+  if (h > 100) {
+    document.documentElement.style.setProperty('--app-h', `${Math.round(h)}px`);
+  }
+}
+
+syncViewportHeight();
+window.addEventListener('resize', syncViewportHeight);
+window.addEventListener('orientationchange', () => {
+  syncViewportHeight();
+  setTimeout(syncViewportHeight, 120);
+  setTimeout(syncViewportHeight, 360);
+});
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', syncViewportHeight);
+}
+window.addEventListener('pageshow', () => {
+  syncViewportHeight();
+  setTimeout(syncViewportHeight, 120);
+});
+
+// --- Service Worker Registration (Offline PWA + Safe Auto-Update) ---
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   const hadController = Boolean(navigator.serviceWorker.controller);
   let reloadingForUpdate = false;
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || reloadingForUpdate) return;
+    // Only auto-reload when safely on the Main Hub so we never interrupt active coloring/games
+    if (!hadController || reloadingForUpdate || hubView.hidden) return;
     reloadingForUpdate = true;
     window.location.reload();
   });
 
   window.addEventListener('load', () => {
+    syncViewportHeight();
+    setTimeout(syncViewportHeight, 200);
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
@@ -910,6 +1034,7 @@ function pulseCbnHint(expectedNum) {
 // --- Open Studio Modes ---
 function enterStudioUI(mode) {
   showView(studioView);
+  saveRouteState('studio');
   studioView.classList.toggle('glow-mode', mode === 'glow');
 
   const isCbn = mode === 'colorByNumber';
@@ -1169,4 +1294,6 @@ renderStickerGrid();
 renderHomeContent();
 renderGameCategoryTabs();
 renderGamesGrid();
-showView(hubView);
+restoreLastRoute().then((restored) => {
+  if (!restored) showView(hubView);
+});

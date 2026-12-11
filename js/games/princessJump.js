@@ -1,9 +1,10 @@
 import { launchConfetti, showToast } from '../celebration.js';
 import { bindHoldButton } from './touchInput.js';
 
-// Princess Jump: Randomized kid-friendly "Mini Mario" side-scrolling platformer!
-const VIEW_W = 860;
-const VIEW_H = 440;
+// Princess Jump: Full-bleed viewport-adaptive randomized "Mini Mario" platformer!
+// Keeps constant virtual world height (WORLD_H) and adapts virtual width dynamically to the screen aspect ratio
+// so it NEVER stretches in landscape and ALWAYS fills the full screen in both orientations!
+const WORLD_H = 440;
 const GROUND_Y = 376;
 const GRAVITY = 0.62;
 const JUMP_V = -12.6;
@@ -13,7 +14,7 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
   container.innerHTML = `
     <div class="mario-layout">
       <div class="mario-stage-wrap">
-        <canvas class="mario-canvas" width="${VIEW_W}" height="${VIEW_H}" aria-label="Princess Jump game"></canvas>
+        <canvas class="mario-canvas" aria-label="Princess Jump game"></canvas>
         <div class="game-overlay-card" hidden>
           <div class="overlay-emoji">🏰🎉</div>
           <h3>Castle Reached!</h3>
@@ -32,6 +33,7 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     </div>
   `;
 
+  const wrap = container.querySelector('.mario-stage-wrap');
   const canvas = container.querySelector('.mario-canvas');
   const ctx = canvas.getContext('2d');
   const overlay = container.querySelector('.game-overlay-card');
@@ -39,6 +41,8 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
   const replayBtn = container.querySelector('.replay-btn');
 
   const keys = { left: false, right: false };
+  let viewW = 860;
+  let scale = 1;
   let levelNum = 1;
   let totalStars = 0;
   let worldWidth = 2800;
@@ -55,11 +59,22 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
   let particles = [];
   let goalX = 2520;
 
+  function resize() {
+    const rect = wrap.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    scale = (rect.height * dpr) / WORLD_H;
+    viewW = Math.max(320, (rect.width / rect.height) * WORLD_H);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  }
+
   function generateLevel() {
     won = false;
     overlay.hidden = true;
     cameraX = 0;
-    worldWidth = 2400 + Math.min(levelNum, 5) * 260;
+    worldWidth = 2500 + Math.min(levelNum, 5) * 260;
     goalX = worldWidth - 220;
 
     player = {
@@ -70,7 +85,7 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       vx: 0,
       vy: 0,
       onGround: false,
-      jumpsLeft: 2, // Magical double-jump flutter so young kids always feel heroic!
+      jumpsLeft: 2,
       facing: 1,
       invuln: 0
     };
@@ -81,19 +96,16 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     slimes = [];
     particles = [];
 
-    // Fluffy background clouds
     clouds = [];
     for (let x = 80; x < worldWidth; x += 240 + Math.random() * 140) {
       clouds.push({ x, y: 50 + Math.random() * 100, s: 0.75 + Math.random() * 0.5 });
     }
 
-    // Randomized friendly course segments (platforms, bouncy mushrooms, stars, cute slimes)
     let cursorX = 260;
     while (cursorX < goalX - 240) {
       const pattern = Math.floor(Math.random() * 4);
 
       if (pattern === 0) {
-        // Staircase of pastel platforms with stars above
         const pw = 135;
         const p1y = GROUND_Y - 92;
         const p2y = GROUND_Y - 172;
@@ -104,7 +116,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
         stars.push({ x: cursorX + 265, y: p2y - 34, collected: false });
         cursorX += 370;
       } else if (pattern === 1) {
-        // Bouncy pink mushroom trampoline up to a high rainbow cloud platform!
         const mx = cursorX + 30;
         mushrooms.push({ x: mx, y: GROUND_Y - 34, w: 56, h: 34, bounceAnim: 0 });
         platforms.push({ x: cursorX + 120, y: GROUND_Y - 190, w: 170, h: 24, color: '#54c6ff' });
@@ -113,7 +124,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
         stars.push({ x: cursorX + 235, y: GROUND_Y - 228, collected: false });
         cursorX += 350;
       } else if (pattern === 2) {
-        // Ground slime patrol + overhead reward platform
         slimes.push({
           x: cursorX + 90,
           y: GROUND_Y - 34,
@@ -129,7 +139,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
         stars.push({ x: cursorX + 150, y: GROUND_Y - 152, collected: false });
         cursorX += 310;
       } else {
-        // Arch of collectible stars along a gentle hopping run
         for (let i = 0; i < 3; i++) {
           stars.push({ x: cursorX + i * 56, y: GROUND_Y - 64 - (i === 1 ? 38 : 0), collected: false });
         }
@@ -187,7 +196,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     player.y += player.vy;
     player.onGround = false;
 
-    // Ground collision
     if (player.y + player.h >= GROUND_Y) {
       player.y = GROUND_Y - player.h;
       player.vy = 0;
@@ -195,7 +203,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       player.jumpsLeft = 2;
     }
 
-    // One-way platform landing (kid-friendly: can jump UP through bottom!)
     if (player.vy >= 0) {
       for (const p of platforms) {
         if (
@@ -212,7 +219,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       }
     }
 
-    // Bouncy Mushroom Trampolines
     for (const m of mushrooms) {
       if (m.bounceAnim > 0) m.bounceAnim -= 0.1;
       if (
@@ -230,7 +236,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       }
     }
 
-    // Collect golden stars
     for (const s of stars) {
       if (s.collected) continue;
       const dist = Math.hypot((player.x + player.w / 2) - s.x, (player.y + player.h / 2) - s.y);
@@ -243,7 +248,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       }
     }
 
-    // Cute hopping slimes (bonk on top for bonus stars; side touch gently bounces you away!)
     if (player.invuln > 0) player.invuln -= 1;
     for (const sl of slimes) {
       if (sl.squished) continue;
@@ -266,7 +270,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
           sound.playSparkle();
           spawnBurst(sl.x + sl.w / 2, sl.y, '#c79bff');
         } else if (player.invuln === 0) {
-          // Friendly boing bounce-back (never frustrating!)
           player.vy = -8;
           player.x = Math.max(10, player.x - player.facing * 36);
           player.invuln = 35;
@@ -275,7 +278,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       }
     }
 
-    // Update sparkle particles
     for (let i = particles.length - 1; i >= 0; i--) {
       const pt = particles[i];
       pt.x += pt.vx;
@@ -284,11 +286,10 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       if (pt.life <= 0) particles.splice(i, 1);
     }
 
-    // Smooth camera tracking
-    const targetCam = Math.max(0, Math.min(worldWidth - VIEW_W, player.x - VIEW_W * 0.34));
+    const maxCam = Math.max(0, worldWidth - viewW);
+    const targetCam = Math.max(0, Math.min(maxCam, player.x - viewW * 0.34));
     cameraX += (targetCam - cameraX) * 0.14;
 
-    // Check Castle Goal!
     if (player.x + player.w >= goalX) {
       won = true;
       totalStars += 5;
@@ -302,26 +303,27 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
   }
 
   function draw() {
-    // Dreamy fairytale sky
-    const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const sky = ctx.createLinearGradient(0, 0, 0, WORLD_H);
     sky.addColorStop(0, '#c8eaff');
     sky.addColorStop(0.65, '#f5e8ff');
     sky.addColorStop(1, '#ffeaf6');
     ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    ctx.fillRect(0, 0, viewW + 4, WORLD_H);
 
-    // Sun
+    // Sun pinned smoothly near top-right of screen
     ctx.fillStyle = '#ffe066';
     ctx.beginPath();
-    ctx.arc(760, 74, 38, 0, Math.PI * 2);
+    ctx.arc(viewW - 76, 68, 36, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.save();
     ctx.translate(-cameraX, 0);
 
-    // Clouds (parallax-soft)
     ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
     for (const c of clouds) {
+      if (c.x < cameraX - 120 || c.x > cameraX + viewW + 120) continue;
       ctx.beginPath();
       ctx.arc(c.x, c.y, 24 * c.s, 0, Math.PI * 2);
       ctx.arc(c.x + 24 * c.s, c.y - 8 * c.s, 28 * c.s, 0, Math.PI * 2);
@@ -329,13 +331,11 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       ctx.fill();
     }
 
-    // Grassy Ground + pastel dirt
     ctx.fillStyle = '#5be38c';
     ctx.fillRect(0, GROUND_Y, worldWidth, 22);
     ctx.fillStyle = '#d4a373';
-    ctx.fillRect(0, GROUND_Y + 22, worldWidth, VIEW_H - GROUND_Y);
+    ctx.fillRect(0, GROUND_Y + 22, worldWidth, WORLD_H - GROUND_Y);
 
-    // Floating Platforms
     for (const p of platforms) {
       ctx.fillStyle = p.color;
       ctx.beginPath();
@@ -346,7 +346,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       ctx.stroke();
     }
 
-    // Bouncy Mushrooms
     for (const m of mushrooms) {
       const squash = m.bounceAnim * 6;
       ctx.fillStyle = '#fff3e0';
@@ -362,7 +361,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       ctx.fill();
     }
 
-    // Collectible Stars
     ctx.font = '32px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -371,7 +369,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       if (!s.collected) ctx.fillText('⭐', s.x, s.y + bob);
     }
 
-    // Cute Slimes
     for (const sl of slimes) {
       if (sl.squished) continue;
       ctx.fillStyle = '#a855f7';
@@ -390,7 +387,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
       ctx.fill();
     }
 
-    // Princess Castle Goal Flag
     ctx.strokeStyle = '#ffd43b';
     ctx.lineWidth = 6;
     ctx.beginPath();
@@ -407,7 +403,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     ctx.font = '92px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
     ctx.fillText('🏰', goalX + 100, GROUND_Y - 42);
 
-    // Sparkle Particles
     for (const pt of particles) {
       ctx.globalAlpha = pt.life;
       ctx.fillStyle = pt.color;
@@ -417,7 +412,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     }
     ctx.globalAlpha = 1;
 
-    // Princess / Unicorn Hero!
     ctx.save();
     ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
     if (player.facing < 0) ctx.scale(-1, 1);
@@ -435,7 +429,6 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     rafId = requestAnimationFrame(loop);
   }
 
-  // Multi-touch friendly hold buttons (pointer-captured, immune to mobile long-press drop!)
   const unbinds = [];
   container.querySelectorAll('[data-hold]').forEach((btn) => {
     const dir = btn.dataset.hold;
@@ -468,6 +461,9 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     generateLevel();
   });
 
+  const ro = new ResizeObserver(resize);
+  ro.observe(wrap);
+  resize();
   generateLevel();
   rafId = requestAnimationFrame(loop);
 
@@ -480,6 +476,7 @@ export function mountPrincessJump(container, { sound, onScoreChange }) {
     },
     destroy() {
       cancelAnimationFrame(rafId);
+      ro.disconnect();
       unbinds.forEach((fn) => fn());
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);

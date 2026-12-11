@@ -26,7 +26,7 @@ body {
   padding: 0;
   width: 100%;
   height: 100%;
-  height: 100dvh;
+  height: var(--app-h, 100dvh);
   overflow: hidden;
   font-family: "Fredoka", "Nunito", "Comic Sans MS", "Segoe UI Rounded", system-ui, -apple-system, sans-serif;
   color: var(--ink);
@@ -36,9 +36,11 @@ body {
 }
 
 .app-shell {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  height: 100%;
-  position: relative;
+  height: var(--app-h, 100%);
+  overflow: hidden;
 }
 
 .view {
@@ -549,7 +551,7 @@ body {
 .float-top-right,
 .float-bottom-left,
 .float-bottom-right {
-  position: fixed;
+  position: absolute;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -669,7 +671,7 @@ body {
 /* ---------- CLICKABLE POPOVER MENUS ---------- */
 
 .popover-scrim {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 35;
   background: rgba(53, 35, 74, 0.14);
@@ -680,7 +682,7 @@ body {
 }
 
 .floating-popover {
-  position: fixed;
+  position: absolute;
   z-index: 40;
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(12px);
@@ -1115,7 +1117,7 @@ body {
 /* ---------- COLOR BY NUMBER FLOATING BAR ---------- */
 
 .cbn-bar {
-  position: fixed;
+  position: absolute;
   bottom: max(10px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
@@ -1710,14 +1712,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  container-type: size;
 }
 
 .blockdrop-canvas {
-  max-height: 100%;
-  max-width: 100%;
-  height: 100%;
-  width: auto;
-  aspect-ratio: 8 / 14;
+  width: min(100cqw, calc(100cqh * 8 / 14));
+  height: min(100cqh, calc(100cqw * 14 / 8));
   border-radius: 20px;
   border: 4px solid #ffffff;
   box-shadow: 0 12px 28px rgba(102, 51, 153, 0.18);
@@ -1814,9 +1814,9 @@ body {
     gap: 18px;
   }
   .blockdrop-board-wrap {
-    flex: 0 1 auto;
+    flex: 1 1 0;
     height: 100%;
-    width: auto;
+    min-width: 0;
   }
   .blockdrop-side {
     width: 240px;
@@ -2053,26 +2053,17 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  container-type: size;
 }
 
 .maze-canvas {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: 100%;
-  aspect-ratio: 1 / 1;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
   border-radius: 24px;
   border: 4px solid #ffffff;
   box-shadow: var(--shadow-soft);
   touch-action: none;
   cursor: pointer;
-}
-
-@media (max-aspect-ratio: 1 / 1) {
-  .maze-canvas {
-    width: 100%;
-    height: auto;
-  }
 }
 
 /* ---------- GAME 6: SPARKLE XYLOPHONE ---------- */
@@ -2293,25 +2284,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  container-type: size;
 }
 
 .snake-canvas {
-  max-width: 100%;
-  max-height: 100%;
-  height: 100%;
-  width: auto;
-  aspect-ratio: 1 / 1;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
   border-radius: 22px;
   border: 4px solid #ffffff;
   box-shadow: var(--shadow-soft);
   touch-action: none;
-}
-
-@media (max-aspect-ratio: 1 / 1) {
-  .snake-canvas {
-    width: min(100%, 360px);
-    height: auto;
-  }
 }
 
 .snake-side {
@@ -2340,9 +2322,9 @@ body {
     gap: 18px;
   }
   .snake-board-wrap {
-    flex: 0 1 auto;
+    flex: 1 1 0;
     height: 100%;
-    width: auto;
+    min-width: 0;
   }
   .snake-side {
     width: 240px;
@@ -2350,11 +2332,11 @@ body {
   }
 }
 
-/* Princess Jump ("Mini Mario") */
+/* Princess Jump ("Mini Mario") — Full-bleed viewport-adaptive */
 .mario-layout {
+  position: relative;
   width: 100%;
   height: 100%;
-  max-width: 960px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2367,20 +2349,16 @@ body {
   flex: 1;
   min-height: 0;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mario-canvas {
-  max-width: 100%;
-  max-height: 100%;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 860 / 440;
   border-radius: 22px;
   border: 4px solid #ffffff;
   box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.mario-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
   touch-action: none;
 }
 
@@ -2411,6 +2389,41 @@ body {
   font-weight: 900;
   background: linear-gradient(135deg, #ff7cc3, #a875ff);
   color: #ffffff;
+}
+
+/* On short horizontal phones, float translucent Mario controls over the full-bleed canvas! */
+@media (max-height: 460px) {
+  .game-play-view {
+    padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    gap: 5px;
+  }
+  .game-play-bar .icon-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.15rem;
+  }
+  .mario-controls {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    padding: 0;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .mario-left-pad,
+  .mario-controls .dpad-btn {
+    pointer-events: auto;
+  }
+  .mario-controls .dpad-btn {
+    height: 52px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(4px);
+  }
+  .mario-controls .jump-btn {
+    background: linear-gradient(135deg, rgba(255, 124, 195, 0.9), rgba(168, 117, 255, 0.9));
+  }
 }
 
 /* Peek-a-Boo Pop */
@@ -2620,26 +2633,17 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  container-type: size;
 }
 
 .ispy-canvas {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: 100%;
-  aspect-ratio: 900 / 560;
+  width: min(100cqw, calc(100cqh * 900 / 560));
+  height: min(100cqh, calc(100cqw * 560 / 900));
   border-radius: 22px;
   border: 4px solid #ffffff;
   box-shadow: var(--shadow-soft);
   touch-action: none;
   cursor: pointer;
-}
-
-@media (max-aspect-ratio: 900 / 560) {
-  .ispy-canvas {
-    width: 100%;
-    height: auto;
-  }
 }
 
 /* Dress-Up Studio & Cupcake Maker */
@@ -2661,13 +2665,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  container-type: size;
 }
 
 .dressup-stage {
-  max-width: 100%;
-  max-height: 100%;
-  height: 100%;
-  aspect-ratio: 1 / 1;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
   background: #ffffff;
   border-radius: 26px;
   border: 4px solid #ffffff;
@@ -2755,9 +2758,9 @@ body {
     gap: 18px;
   }
   .creative-stage-wrap {
-    flex: 0 1 auto;
+    flex: 1 1 0;
     height: 100%;
-    width: auto;
+    min-width: 0;
   }
   .creative-controls {
     width: 340px;
@@ -2771,7 +2774,6 @@ body {
 .flappy-layout {
   width: 100%;
   height: 100%;
-  max-width: 920px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2784,29 +2786,18 @@ body {
   flex: 1;
   min-height: 0;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.flappy-canvas {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: 100%;
-  aspect-ratio: 800 / 480;
   border-radius: 22px;
   border: 4px solid #ffffff;
   box-shadow: var(--shadow-soft);
-  touch-action: none;
-  cursor: pointer;
+  overflow: hidden;
 }
 
-@media (max-aspect-ratio: 800 / 480) {
-  .flappy-canvas {
-    width: 100%;
-    height: auto;
-  }
+.flappy-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
 }
 
 /* Magic Rainbow Piano */
