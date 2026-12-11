@@ -2,6 +2,7 @@ import { COLORING_PAGES } from './pages.js';
 import { PALETTE } from './palette.js';
 import { ColoringEngine } from './canvasEngine.js';
 import { sound } from './sound.js';
+import { BUILD_INFO } from './version.js';
 
 const homeView = document.getElementById('homeView');
 const studioView = document.getElementById('studioView');
@@ -36,15 +37,71 @@ const clearModal = document.getElementById('clearModal');
 const cancelClearBtn = document.getElementById('cancelClearBtn');
 const confirmClearBtn = document.getElementById('confirmClearBtn');
 
+const versionFooter = document.getElementById('versionFooter');
+const refreshAppBtn = document.getElementById('refreshAppBtn');
+const refreshBtnLabel = document.getElementById('refreshBtnLabel');
+
 const engine = new ColoringEngine(paintCanvas, lineCanvas);
 
 let activeColor = PALETTE[0];
 let fillPitchCounter = 0;
 
-// --- Service Worker Registration (Offline PWA) ---
+// --- Service Worker Registration (Offline PWA + Auto-Update) ---
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloadingForUpdate = false;
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloadingForUpdate) return;
+    reloadingForUpdate = true;
+    window.location.reload();
+  });
+
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
+  });
+}
+
+// --- Home Footer: Build Version + One-Tap Online Update ---
+function renderVersionFooter() {
+  if (!versionFooter) return;
+  versionFooter.textContent = `${BUILD_INFO.version} • ${BUILD_INFO.updatedAt}`;
+}
+
+if (refreshAppBtn) {
+  refreshAppBtn.addEventListener('click', async () => {
+    refreshAppBtn.disabled = true;
+    refreshBtnLabel.textContent = 'Updating...';
+
+    // Check connectivity first so we never wipe offline cache when offline
+    try {
+      const probe = await fetch(`./js/version.js?t=${Date.now()}`, { cache: 'no-store' });
+      if (!probe.ok) throw new Error('Offline');
+    } catch {
+      refreshBtnLabel.textContent = 'Offline';
+      setTimeout(() => {
+        refreshBtnLabel.textContent = 'Update';
+        refreshAppBtn.disabled = false;
+      }, 2000);
+      return;
+    }
+
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+    } catch {
+      // Proceed to reload even if cache cleanup partially fails
+    }
+
+    window.location.reload();
   });
 }
 
@@ -286,6 +343,7 @@ paintCanvas.addEventListener('pointerdown', (e) => {
 });
 
 // --- Boot ---
+renderVersionFooter();
 syncSoundUI();
 syncFullscreenUI();
 renderPageGrid();

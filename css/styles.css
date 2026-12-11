@@ -170,6 +170,56 @@ body {
   color: var(--ink);
 }
 
+.home-footer {
+  max-width: 1120px;
+  width: 100%;
+  margin: auto auto 4px;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
+.version-text {
+  font-weight: 600;
+}
+
+.update-btn {
+  appearance: none;
+  border: 1px solid rgba(111, 91, 135, 0.25);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.update-btn:hover:not(:disabled) {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.update-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.update-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 /* ---------- BUTTONS ---------- */
 
 .icon-btn,
