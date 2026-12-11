@@ -12,6 +12,7 @@ import {
   getActiveProfile,
   setActiveProfileId,
   addOrUpdateProfile,
+  deleteProfile,
   saveDraft,
   loadDraft,
   deleteDraft,
@@ -260,28 +261,52 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
 }
 
-// --- Version Footer & Safe One-Tap Update ---
+// --- Version Footer & Safe One-Tap Cache-Busting Update ---
 function renderVersionFooter() {
   if (!versionFooter) return;
   versionFooter.textContent = `${BUILD_INFO.version} • ${BUILD_INFO.updatedAt}`;
 }
 
+function checkPostUpdateBanner() {
+  // Clean cache-busting query param from URL bar if present
+  const url = new URL(window.location.href);
+  if (url.searchParams.has('updated')) {
+    url.searchParams.delete('updated');
+    window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+  }
+
+  const prevVersion = sessionStorage.getItem('sparkle-prev-version');
+  if (prevVersion) {
+    sessionStorage.removeItem('sparkle-prev-version');
+    if (prevVersion !== BUILD_INFO.version) {
+      showToast(`✨ Updated to ${BUILD_INFO.version}!`);
+    } else {
+      showToast(`✅ Up to date (${BUILD_INFO.version})`);
+    }
+  }
+}
+
 if (refreshAppBtn) {
   refreshAppBtn.addEventListener('click', async () => {
     refreshAppBtn.disabled = true;
-    refreshBtnLabel.textContent = 'Updating...';
+    refreshBtnLabel.textContent = 'Checking...';
 
     try {
       const probe = await fetch(`./js/version.js?t=${Date.now()}`, { cache: 'no-store' });
       if (!probe.ok) throw new Error('Offline');
+      await probe.text();
     } catch {
       refreshBtnLabel.textContent = 'Offline';
+      showToast('Offline — using saved app');
       setTimeout(() => {
         refreshBtnLabel.textContent = 'Update';
         refreshAppBtn.disabled = false;
       }, 2000);
       return;
     }
+
+    refreshBtnLabel.textContent = 'Updating...';
+    sessionStorage.setItem('sparkle-prev-version', BUILD_INFO.version);
 
     try {
       if ('caches' in window) {
@@ -293,10 +318,12 @@ if (refreshAppBtn) {
         await Promise.all(regs.map((r) => r.unregister()));
       }
     } catch {
-      // Proceed to reload
+      // Proceed to cache-busted reload
     }
 
-    window.location.reload();
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set('updated', String(Date.now()));
+    window.location.replace(nextUrl.toString());
   });
 }
 
@@ -363,6 +390,9 @@ function renderProfileModal() {
   profileList.innerHTML = '';
 
   profiles.forEach((p) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'profile-choice-wrap';
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `profile-choice${p.id === active.id ? ' active' : ''}`;
@@ -377,7 +407,28 @@ function renderProfileModal() {
       if (activeHomeTab === 'gallery') renderHomeContent();
       sound.playPick(3);
     });
-    profileList.appendChild(btn);
+    wrap.appendChild(btn);
+
+    if (profiles.length > 1) {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'profile-del-btn';
+      del.textContent = '✕';
+      del.title = `Delete ${p.name}`;
+      del.setAttribute('aria-label', `Delete ${p.name}`);
+      del.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (deleteProfile(p.id)) {
+          syncProfileHeader();
+          renderProfileModal();
+          if (activeHomeTab === 'gallery') renderHomeContent();
+          sound.playUndo();
+        }
+      });
+      wrap.appendChild(del);
+    }
+
+    profileList.appendChild(wrap);
   });
 
   avatarPicker.innerHTML = '';
@@ -1074,6 +1125,7 @@ paintCanvas.addEventListener('pointercancel', handlePointerEnd);
 
 // --- Boot ---
 renderVersionFooter();
+checkPostUpdateBanner();
 syncProfileHeader();
 syncSoundUI();
 syncFullscreenUI();

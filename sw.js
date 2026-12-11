@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sparkle-color-v5';
+const CACHE_NAME = 'sparkle-color-v6';
 
 const ASSETS = [
   './',

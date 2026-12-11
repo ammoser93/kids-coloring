@@ -78,6 +78,20 @@ export function addOrUpdateProfile({ id, name, avatar }) {
   return created;
 }
 
+export function deleteProfile(id) {
+  const profiles = getProfiles();
+  if (profiles.length <= 1) return false;
+
+  const remaining = profiles.filter((p) => p.id !== id);
+  if (remaining.length === profiles.length) return false;
+
+  saveProfiles(remaining);
+  if (getActiveProfileId() === id) {
+    setActiveProfileId(remaining[0].id);
+  }
+  return true;
+}
+
 // --- IndexedDB for Drafts & Gallery Artworks ---
 let dbPromise = null;
 
